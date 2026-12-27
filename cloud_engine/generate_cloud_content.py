@@ -99,13 +99,25 @@ def gemini_json(prompt):
         return None
 
 
-def gemini_tts_to_wav(text, out_wav):
-    """Primary signature voice: Google Gemini 2.5 Flash Preview TTS."""
+def gemini_tts_to_wav(text, out_wav, mood="warm, upbeat, and natural like chatting with a friend"):
+    """Primary signature voice: Google Gemini 2.5 Flash Preview TTS with full Director's Acting Prompt."""
     if not GEMINI_KEY:
         return False
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={GEMINI_KEY}"
+    director_prompt = (
+        "### AUDIO PROFILE: YantraQ AI Host\n"
+        "A friendly, sharp, relatable 25-year-old Indian tech creator sharing a genuine opportunity on Instagram Reels.\n\n"
+        "### DIRECTOR'S NOTES:\n"
+        f"- Mood & energy: {mood}.\n"
+        "- Sound 100% human, relaxed, and conversational, like leaving a crisp voice note for a smart friend.\n"
+        "- NEVER sound like a corporate ad, newsreader, or robotic AI narrator.\n"
+        "- Use natural Indian English pronunciation, soft breath pauses on commas and ellipses (...), gentle smile in the voice, and subtle pitch lift on hooks.\n"
+        "- Keep pacing unhurried, clear, and easy to understand even with light background music.\n\n"
+        "### TRANSCRIPT:\n"
+        f"{text}"
+    )
     body = {
-        "contents": [{"parts": [{"text": f"Speak warmly, clearly, and energetically in a natural modern Indian English brand voice: {text}"}]}],
+        "contents": [{"parts": [{"text": director_prompt}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {
@@ -127,12 +139,14 @@ def gemini_tts_to_wav(text, out_wav):
         tmp_pcm = out_wav + ".pcm"
         with open(tmp_pcm, "wb") as f:
             f.write(pcm)
+        # Warm human vocal EQ mastering chain
+        af_chain = "highpass=f=85,equalizer=f=210:width_type=q:w=1.2:g=1.8,equalizer=f=3600:width_type=q:w=1.4:g=2.0,acompressor=threshold=-18dB:ratio=2.4:attack=12:release=140"
         subprocess.run([
             "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-            "-i", tmp_pcm, "-ar", "48000", "-ac", "2", out_wav
+            "-i", tmp_pcm, "-af", af_chain, "-ar", "48000", "-ac", "2", out_wav
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         os.remove(tmp_pcm)
-        print(f"[TTS] Google Gemini ({GEMINI_VOICE}) OK")
+        print(f"[TTS] Google Gemini ({GEMINI_VOICE}) humanized OK")
         return True
     except Exception as e:
         print(f"[WARN] Gemini TTS fallback to edge-tts: {e}")
