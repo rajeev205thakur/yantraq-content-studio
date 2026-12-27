@@ -497,81 +497,103 @@ def make_default_dhwani_spec(lang):
 
 def run_daily():
     d = load_data()
-    today = datetime.now(IST).strftime("%Y-%m-%d")
-    ts = datetime.now(IST).strftime("%Y%m%d_%H%M")
-    used = [p.get("language") for p in d.get("posts", []) if p.get("pillar") == "Dhwani V2 Hiring"][:6]
-    next_lang = next((l for l in LANGS if l not in used), LANGS[0])
+    now_ist = datetime.now(IST)
+    today = now_ist.strftime("%Y-%m-%d")
+    ts = now_ist.strftime("%Y%m%d_%H%M")
+    all8_done = os.path.isfile(os.path.join(ROOT, ".gemini_pack2_done")) and os.path.isfile(os.path.join(ROOT, ".gemini_pack3_done"))
 
-    # 1. AI/Tech Viral Reel
-    ai_spec = gemini_json(
-        "Create 1 viral 25-32s Instagram Reel storyboard about a fresh, genuinely interesting AI or Indic AI fact for GenZ India. "
-        "CRITICAL RULES: Max 3-6 punchy words per screen field (NO walls of text!). Max 5 hashtags! Natural conversational voice_script (contractions, ellipses ..., warm friend vibe, say 'Yantra Q A I' once). "
-        "Strict JSON: {\"title\":\"...\",\"badge\":\"2-3 WORDS\",\"hook_big\":\"3-5 WORDS MAX\",\"stat_label\":\"2-3 WORDS\",\"stat_big\":\"SHORT STAT\",\"sub_short\":\"4-6 WORDS\",\"chips\":[\"3 WORDS\",\"3 WORDS\",\"3 WORDS\"],\"trust\":[\"3-4 WORDS\",\"3-4 WORDS\",\"3-4 WORDS\"],\"cta_headline\":\"2-4 WORDS\",\"cta_label\":\"FOLLOW @yantraq.ai\",\"voice_script\":\"...\",\"caption\":\"...\",\"suggested_song\":\"...\"}. No em-dashes."
-    ) or {
-        "title": f"AI Fact ({today}): Why Human Voices Win",
-        "badge": "AI REALITY CHECK",
-        "hook_big": "Why AI Still\nSounds Fake.",
-        "stat_label": "THE REAL SECRET",
-        "stat_big": "REAL HUMANS",
-        "sub_short": "Accents beat synthetic audio",
-        "chips": ["Natural pauses", "Real emotions", "Indian dialects"],
-        "trust": ["Human expertise matters", "Better Indic speech", "Powered by creators"],
-        "cta_headline": "Save & Share!",
-        "cta_label": "FOLLOW @yantraq.ai",
-        "voice_script": "Ever notice how some A I voices just sound... kinda creepy? Here's why. Machines don't naturally get Indian pauses, warmth, or everyday slang. Only real human speech teaches A I how we actually talk! Follow Yantra Q A I for more bite-sized A I drops. The Geometry of Possibility.",
-        "caption": "Why some AI voices still sound robotic (and how real Indian speakers fix it).\n\nNatural pauses, warmth, and local dialects cannot be faked by synthetic text.\n\nFollow @yantraq.ai for daily AI drops!\n\nThe Geometry of Possibility.\n\n#IndicAI #VoiceAI #AIUpdates #TechIndia #YantraQAI",
-        "suggested_song": "Chill Lo-Fi Tech Beat (Original Voice 100%, Music 12%)",
+    # 1. DAILY: Generate 2 fresh AI / Research / Global Tech Update Feed Posts (1080x1350 PNG)
+    batch_prompt = (
+        "You are a sharp editorial researcher for YantraQ AI (@yantraq.ai, Indian AI data & language company). "
+        "Suggest 2 genuinely interesting, verified, eye-opening AI / research / global tech updates for today (English, short, engaging, GenZ-friendly). "
+        "STRICT RULES: NO exact rupee amounts, NO AI/voice model badges on cards, max 5 hashtags per caption, short pointed captions (3-5 crisp lines), zero em-dashes or en-dashes. "
+        "Strict JSON: {\"posts\": [{\"title\":\"...\",\"badge\":\"2-3 WORDS\",\"hook_big\":\"3-5 WORDS\",\"stat_big\":\"SHORT STAT\",\"sub_short\":\"4-7 WORDS\",\"caption\":\"...\",\"source\":\"...\",\"suggested_song\":\"...\"}]}"
+    )
+    batch = gemini_json(batch_prompt) or {
+        "posts": [
+            {
+                "title": f"AI Update ({today}): Why Local Voice Data Matters",
+                "badge": "INDIC AI UPDATE",
+                "hook_big": "Real Accents\nBuild Real AI.",
+                "stat_big": "22+ Languages",
+                "sub_short": "Human voices beat synthetic text",
+                "caption": "AI models still struggle with real Indian accents and everyday slang.\n\n• Human voice data fixes tone & natural pauses\n• Regional languages unlock AI for millions\n\nFollow @yantraq.ai for daily AI drops!\nThe Geometry of Possibility.\n\n#IndicAI #VoiceAI #AIUpdates #TechIndia #YantraQAI",
+                "source": "Public AI Research",
+                "suggested_song": "Minimal Tech Ambient Instrumental",
+            },
+            {
+                "title": f"Tech Brief ({today}): Open-Source AI Momentum",
+                "badge": "GLOBAL AI BRIEF",
+                "hook_big": "Smaller Models.\nSmarter Reach.",
+                "stat_big": "2026 Shift",
+                "sub_short": "Efficient AI runs everywhere now",
+                "caption": "Efficient open-weight AI models are making smart tools faster and cheaper worldwide.\n\n• Runs smoothly on everyday phones\n• Better support for non-English speakers\n\nFollow @yantraq.ai for daily AI insights!\nThe Geometry of Possibility.\n\n#OpenSourceAI #FutureTech #AIResearch #GenZTech #YantraQAI",
+                "source": "Public Open-Source AI Updates",
+                "suggested_song": "Clean Futuristic Lo-Fi Beat",
+            },
+        ]
     }
+    for idx, pspec in enumerate(batch.get("posts", [])[:2]):
+        png_rel = f"media/daily_{ts}_post{idx+1}.png"
+        render_viral_cover_and_post(
+            os.path.join(ROOT, png_rel),
+            clean_text(pspec.get("badge", "AI UPDATE")),
+            clean_text(pspec.get("hook_big", "AI Moves Fast.")),
+            clean_text(pspec.get("sub_short", "Daily AI & research brief")),
+            clean_text(pspec.get("stat_big", "AI INSIGHT")),
+            "FOLLOW @yantraq.ai",
+            size=(1080, 1350),
+        )
+        d["posts"].insert(0, {
+            "id": f"daily_{ts}_p{idx+1}",
+            "date": today,
+            "title": clean_text(pspec.get("title", f"AI Update {idx+1}")),
+            "format": "Feed Post (1080x1350 PNG)",
+            "pillar": "AI & Tech Updates",
+            "language": "English",
+            "status": "pending",
+            "source": clean_text(pspec.get("source", "Public AI Research")),
+            "cta_url": "https://yantraqai.com",
+            "suggested_song": clean_text(pspec.get("suggested_song", "Minimal Lo-Fi")),
+            "caption": clean_text(pspec.get("caption", "")),
+            "media": png_rel,
+            "reel_media": "",
+        })
 
-    ai_cover = f"media/v2_{ts}_ai_cover.png"
-    ai_mp4 = f"media/v2_{ts}_ai.mp4"
-    render_viral_5beat_reel(os.path.join(ROOT, ai_mp4), os.path.join(ROOT, ai_cover), ai_spec)
-    d["posts"].insert(0, {
-        "id": f"v2_{ts}_ai",
-        "date": today,
-        "title": clean_text(ai_spec["title"]),
-        "format": "Viral 5-Beat Voiced Reel + Cover",
-        "pillar": "AI & Tech Insight",
-        "language": "English",
-        "status": "pending",
-        "source": "YantraQ V2 Viral Cloud Engine",
-        "cta_url": "https://yantraqai.com",
-        "suggested_song": clean_text(ai_spec.get("suggested_song", "Upbeat Lo-Fi")),
-        "caption": clean_text(ai_spec["caption"]),
-        "media": ai_cover,
-        "reel_media": ai_mp4,
-    })
-
-    # 2. Dhwani V2 Regional Viral Reel (ZERO direct prices! No-English-Needed Hook!)
-    dh_spec = gemini_json(
-        f"Create 1 viral 28-36s Instagram hiring Reel storyboard for Project Dhwani V2 targeting native {next_lang} speakers in India (homemakers, housewives, students, freelancers, gig workers). "
-        "CRITICAL NO-PRICE RULE: NEVER mention Rs. 1,500, 1500, Rs. 750, 750, or ANY exact rupee/money figure! Say 'Attractive Pay Rate', 'Full details inside the form', and mention 'We keep launching more simple paid remote projects too!' "
-        "HERO HOOK: 'Don't know English? No problem at all! Just speak your own mother tongue on any simple everyday topic!' "
-        f"LANGUAGE RULE: voice_script should use warm natural {next_lang} (or light conversational blend) ONLY for single-language hiring, while on-screen screen text uses crisp Romanized {next_lang}/English (max 3-6 words per beat, ZERO Unicode matra breaks!). Zero registration fee, 18+, no experience, new contributors only. "
-        "Max 5 hashtags! Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
-    ) or make_default_dhwani_spec(next_lang)
-
-    dh_cover = f"media/v2_{ts}_{next_lang.lower()}_cover.png"
-    dh_mp4 = f"media/v2_{ts}_{next_lang.lower()}.mp4"
-    render_viral_5beat_reel(os.path.join(ROOT, dh_mp4), os.path.join(ROOT, dh_cover), dh_spec)
-    d["posts"].insert(0, {
-        "id": f"v2_{ts}_{next_lang.lower()}",
-        "date": today,
-        "title": clean_text(dh_spec["title"]),
-        "format": "Viral 5-Beat Voiced Reel + Cover",
-        "pillar": "Dhwani V2 Hiring",
-        "language": next_lang,
-        "status": "pending",
-        "source": "Official YantraQ AI Opening",
-        "cta_url": APPLY_URL,
-        "suggested_song": clean_text(dh_spec.get("suggested_song", "Regional Indie Lo-Fi")),
-        "caption": clean_text(dh_spec["caption"]),
-        "media": dh_cover,
-        "reel_media": dh_mp4,
-    })
+    # 2. EVERY 3 DAYS (ONLY after all 8 Dhwani V2 languages complete!): 1 ~40s Informational Gemini Reel
+    if all8_done and (now_ist.timetuple().tm_yday % 3 == 0):
+        ai_spec = gemini_json(
+            "Create 1 engaging ~38-42s informational Instagram Reel storyboard about a trending global AI, research, or Indic tech topic for India. "
+            "RULES: Max 3-6 punchy words per visual field (ZERO walls of text!). Short pointed caption, max 5 hashtags, zero exact rupee figures, zero AI model names on screen, natural conversational voice_script (say 'YantraQ AI' once clearly). "
+            "Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
+        )
+        if ai_spec:
+            ai_cover = f"media/v2_{ts}_ai_cover.png"
+            ai_mp4 = f"media/v2_{ts}_ai.mp4"
+            tmp_wav = os.path.join(ROOT, f"media/_{ts}_probe.wav")
+            if gemini_tts_to_wav(ai_spec["voice_script"], tmp_wav):
+                os.remove(tmp_wav)
+                render_viral_5beat_reel(os.path.join(ROOT, ai_mp4), os.path.join(ROOT, ai_cover), ai_spec)
+                d["posts"].insert(0, {
+                    "id": f"v2_{ts}_ai",
+                    "date": today,
+                    "title": clean_text(ai_spec["title"]),
+                    "format": "Informational Voiced Reel + Cover",
+                    "pillar": "AI & Tech Insight",
+                    "language": "English",
+                    "status": "pending",
+                    "source": "Public AI Research",
+                    "cta_url": "https://yantraqai.com",
+                    "suggested_song": clean_text(ai_spec.get("suggested_song", "Upbeat Lo-Fi")),
+                    "caption": clean_text(ai_spec["caption"]),
+                    "media": ai_cover,
+                    "reel_media": ai_mp4,
+                })
+            else:
+                print("[SKIP REEL] Gemini TTS unavailable today; ZERO robotic fallback used!")
 
     save_data(d)
-    print(f"[DAILY V2] Generated 2 viral voiced Reels + covers (AI + {next_lang})")
+    print(f"[DAILY] Generated 2 AI/Research Posts (all8_done={all8_done})")
 
 
 def run_issue(title, body):
