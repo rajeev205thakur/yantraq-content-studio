@@ -97,8 +97,18 @@
     display:inline-flex; align-items:center; justify-content:center; gap:4px; flex:1; min-width:92px;
   }
   .btn.save{background:var(--orange-soft); border-color:var(--orange); color:var(--orange)}
-  .btn.pub{background:var(--ok); border-color:var(--ok); color:#fff; flex:1.3}
-  .btn.rej{background:#FDF1EF; border-color:#EFC5BF; color:var(--err)}
+  .btn.pub{background:var(--ok); border-color:var(--ok); color:#fff; flex:1.1}
+  .btn.brw{background:var(--royal); border-color:var(--royal); color:#fff; flex:1.1}
+  .btn.rej{background:#FDF1EF; border-color:#EFC5BF; color:var(--err); flex:.9}
+  .guide-box{
+    background:#F4F8FE; border:1px solid #C5D7EE; border-left:4px solid var(--royal);
+    border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.45; color:var(--navy);
+  }
+  .guide-box.self{background:#FFF8EF; border-color:#F3CFA7; border-left-color:var(--orange)}
+  .guide-box ol{margin:5px 0 6px 18px; padding:0}
+  .guide-box li{margin-bottom:3px}
+  .badge.rejected{background:var(--err)}
+  .badge.browser_approved{background:var(--royal)}
   .panel{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px}
   .res-card{border:1px solid var(--line); border-radius:14px; padding:13px; background:#F9FBFF; margin-top:10px}
   .res-score{display:inline-block; background:var(--navy); color:#fff; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px}
@@ -131,7 +141,7 @@
 
 <div class="wrap">
   <div class="cloud-note" id="cloud-info">
-    <b>Works anywhere on 4G/5G/Wi-Fi (no PC needed!):</b> Edit caption &amp; song, tap <b>PNG / Reel MP4</b> to download, post on Instagram with native trending audio, then tap <b>Mark Live</b> or <b>Reject</b> (moves to Unpublished). Tip: tap <b>Add to Home Screen</b> to install as an app!
+    <b>3 Simple Actions Per Card:</b> (1) <b>Self Post</b> = Download &amp; step-by-step guide to upload yourself, (2) <b>Browser Upload</b> = Give permission to Antigravity &amp; see exactly what it will do, (3) <b>Reject</b> = Moves directly to <b>Rejected</b>. Works anywhere 24x7!
   </div>
   <div class="stats" id="stats"></div>
   <div class="toolbar" id="tabs"></div>
@@ -178,17 +188,37 @@ function renderStats(){
   const days = (c('pending')/2).toFixed(1);
   document.getElementById('stats').innerHTML = `
     <div class="scard"><div class="snum o">${c('pending')}</div><div class="slbl">Ready Buffer (${days}d)</div></div>
-    <div class="scard"><div class="snum b">${c('published')}</div><div class="slbl">Published</div></div>
-    <div class="scard"><div class="snum r">${c('unpublished')}</div><div class="slbl">Unpublished</div></div>
-    <div class="scard"><div class="snum">${(DATA.research||[]).length}</div><div class="slbl">AI Ideas</div></div>
+    <div class="scard"><div class="snum b">${c('browser_approved')}</div><div class="slbl">Browser Allowed</div></div>
+    <div class="scard"><div class="snum g">${c('published')}</div><div class="slbl">Published</div></div>
+    <div class="scard"><div class="snum r">${c('rejected')+c('unpublished')}</div><div class="slbl">Rejected</div></div>
   `;
 }
 
 function renderTabs(){
-  const defs = [['pending','Ready Buffer'],['ask','Ask Antigravity'],['published','Published'],['unpublished','Unpublished'],['all','All'],['radar','AI Radar']];
+  const defs = [['pending','Ready Buffer'],['browser_approved','Browser Allowed'],['published','Published'],['rejected','Rejected'],['ask','Ask Antigravity'],['radar','AI Radar'],['all','All']];
   document.getElementById('tabs').innerHTML = defs.map(([k,l])=>
     `<button class="ftab ${FILTER===k?'active':''}" onclick="FILTER='${k}';renderAll()">${l}</button>`
   ).join('');
+}
+
+let OPEN_GUIDE = {};
+function toggleGuide(id, kind){ OPEN_GUIDE[id] = (OPEN_GUIDE[id]===kind) ? null : kind; renderMain(); }
+
+function authorizeBrowser(id){
+  const st = getState();
+  const p = DATA.posts.find(x=>x.id===id);
+  const cap = document.getElementById('cap-'+id).value;
+  const song = document.getElementById('song-'+id).value;
+  p.status = 'browser_approved'; p.caption = cap; p.suggested_song = song;
+  st[id] = { status:'browser_approved', caption: cap, suggested_song: song, updated: new Date().toISOString() };
+  saveState(st);
+  toast('Browser permission granted! Action log saved.');
+  const title = `[BROWSER UPLOAD OK] ${p.title.slice(0,55)}`;
+  const body = `Approved for Antigravity browser upload to @yantraq.ai!\n\nPost ID: ${p.id}\nSong Note: ${song}\nCaption:\n${cap}`;
+  const ghUrl = 'https://github.com/rajeev205thakur/yantraq-content-studio/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  OPEN_GUIDE[id] = 'browser';
+  window.open(ghUrl, '_blank');
+  renderAll();
 }
 
 function toggleMedia(id,mode){ VIEW_MODE[id]=mode; renderMain(); }
@@ -275,10 +305,14 @@ function renderMain(){
     return;
   }
   rv.style.display='none'; g.style.display='grid';
-  const allMatched = DATA.posts.filter(p=>FILTER==='all'?true:p.status===FILTER);
+  const allMatched = DATA.posts.filter(p=> {
+    if(FILTER==='all') return true;
+    if(FILTER==='rejected') return (p.status==='rejected' || p.status==='unpublished');
+    return p.status===FILTER;
+  });
   const ps = (FILTER==='pending') ? allMatched.slice(0, 4) : allMatched;
-  if(!ps.length){ g.innerHTML=`<div class="panel" style="grid-column:1/-1;text-align:center"><b>No items in "${FILTER}".</b></div>`; return; }
-  const qBanner = (FILTER==='pending') ? `<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:6px 4px 2px;font-size:12.5px;color:var(--slate)"><span><b>Showing ${ps.length} of ${allMatched.length} ready posts</b> (Mark Live or Reject to bring in the next one!)</span>${allMatched.length < 4 ? '<span style="color:var(--orange);font-weight:700">Refills daily at 10 AM IST</span>' : ''}</div>` : '';
+  if(!ps.length){ g.innerHTML=`<div class="panel" style="grid-column:1/-1;text-align:center"><b>No items in "${FILTER.replace('_',' ')}".</b></div>`; return; }
+  const qBanner = (FILTER==='pending') ? `<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:6px 4px 2px;font-size:12.5px;color:var(--slate)"><span><b>Showing ${ps.length} of ${allMatched.length} ready posts</b> (Choose Self Post, Browser Upload, or Reject!)</span>${allMatched.length < 4 ? '<span style="color:var(--orange);font-weight:700">Refills daily at 10 AM IST</span>' : ''}</div>` : '';
   g.innerHTML = qBanner + ps.map(p=>{
     const hasBoth = !!p.reel_media && !p.media.endsWith('.mp4');
     const mode = VIEW_MODE[p.id] || (p.media.endsWith('.mp4') ? 'reel' : 'post');
@@ -290,14 +324,38 @@ function renderMain(){
       <button class="sw-btn ${mode==='reel'?'active':''}" onclick="toggleMedia('${p.id}','reel')">Watch Reel MP4</button>
     </div>` : '';
     const rdl = p.reel_media ? `<a class="btn save" download href="${p.reel_media}">Reel MP4</a>` : '';
-    const restore = p.status==='unpublished' ? `<button class="btn" onclick="setStatus('${p.id}','pending')">Restore</button>` : '';
+    const restore = (p.status==='rejected' || p.status==='unpublished' || p.status==='browser_approved') ? `<button class="btn" onclick="setStatus('${p.id}','pending')">Restore</button>` : '';
+    const badgeLbl = p.status==='pending' ? 'ready' : p.status==='browser_approved' ? 'browser ok' : (p.status==='unpublished' ? 'rejected' : p.status);
+    const guideKind = OPEN_GUIDE[p.id];
+    const selfGuide = guideKind==='self' ? `<div class="guide-box self">
+      <b>Self Post Steps (When Posting Yourself):</b>
+      <ol>
+        <li>Tap <b>PNG</b> or <b>Reel MP4</b> above to save the file to your phone.</li>
+        <li>Tap <b>Copy Caption</b> (zero exact prices, Link in Bio CTA ready!).</li>
+        <li>Open Instagram <b>@yantraq.ai</b> &rarr; tap <b>+</b> &rarr; choose Reel or Post.</li>
+        <li>Optional: add trending audio at <b>8-12% volume</b> (keep original Gemini voice at 100%).</li>
+        <li>Paste caption, pick Cover frame, tap <b>Share</b>, then tap <b>Mark Published</b> below!</li>
+      </ol>
+      <button class="btn pub" style="width:100%" onclick="setStatus('${p.id}','published')">Done! Mark Published</button>
+    </div>` : '';
+    const brwGuide = guideKind==='browser' ? `<div class="guide-box">
+      <b>Browser Permission: What Antigravity Will Do:</b>
+      <ol>
+        <li>Stage approved Reel MP4 + Cover PNG into the secure browser upload box.</li>
+        <li>Open your already-signed-in <b>@yantraq.ai</b> Instagram tab.</li>
+        <li>Click <b>Create &rarr; Select Reel</b>, pick <b>9:16 Original</b> aspect ratio.</li>
+        <li>Paste your exact approved caption, check cover &amp; zero price rule, click <b>Share</b>.</li>
+        <li>Verify it appears on the <b>@yantraq.ai</b> grid and report back live status!</li>
+      </ol>
+      <button class="btn brw" style="width:100%" onclick="authorizeBrowser('${p.id}')">Confirm &amp; Log Browser Permission</button>
+    </div>` : '';
     return `<div class="card">
       <div class="media-box">${med}</div>
       ${sw}
       <div class="cbody">
         <div class="meta-row">
           <span class="meta">${p.pillar} &bull; ${p.language}</span>
-          <span class="badge ${p.status}">${p.status==='pending'?'ready':p.status}</span>
+          <span class="badge ${p.status==='unpublished'?'rejected':p.status}">${badgeLbl}</span>
         </div>
         <div class="ctitle">${p.title}</div>
         <div>
@@ -315,10 +373,13 @@ function renderMain(){
           ${rdl}
         </div>
         <div class="row">
-          <button class="btn pub" onclick="setStatus('${p.id}','published')">Mark Live</button>
-          <button class="btn rej" onclick="setStatus('${p.id}','unpublished')">Reject</button>
+          <button class="btn pub" onclick="toggleGuide('${p.id}','self')">Self Post</button>
+          <button class="btn brw" onclick="toggleGuide('${p.id}','browser')">Browser OK</button>
+          <button class="btn rej" onclick="setStatus('${p.id}','rejected')">Reject</button>
           ${restore}
         </div>
+        ${selfGuide}
+        ${brwGuide}
       </div>
     </div>`;
   }).join('');
@@ -343,7 +404,7 @@ function setStatus(id, status){
   p.status = status; p.caption = cap; p.suggested_song = song;
   st[id] = { status, caption: cap, suggested_song: song, updated: new Date().toISOString() };
   saveState(st);
-  toast(status==='published' ? 'Moved to Published!' : status==='unpublished' ? 'Rejected -> Unpublished!' : 'Restored to Ready!');
+  toast(status==='published' ? 'Marked Published!' : status==='rejected' ? 'Moved straight to Rejected!' : status==='browser_approved' ? 'Browser Upload Allowed!' : 'Restored to Ready!');
   renderAll();
 }
 
