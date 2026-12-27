@@ -182,7 +182,7 @@ function renderStats(){
 }
 
 function renderTabs(){
-  const defs = [['pending','Ready Buffer'],['published','Published'],['unpublished','Unpublished'],['all','All'],['radar','AI Radar']];
+  const defs = [['pending','Ready Buffer'],['ask','Ask Antigravity'],['published','Published'],['unpublished','Unpublished'],['all','All'],['radar','AI Radar']];
   document.getElementById('tabs').innerHTML = defs.map(([k,l])=>
     `<button class="ftab ${FILTER===k?'active':''}" onclick="FILTER='${k}';renderAll()">${l}</button>`
   ).join('');
@@ -190,8 +190,73 @@ function renderTabs(){
 
 function toggleMedia(id,mode){ VIEW_MODE[id]=mode; renderMain(); }
 
+function sendToAntigravity(){
+  const kind = document.getElementById('ag-kind').value;
+  const lang = document.getElementById('ag-lang').value;
+  const note = (document.getElementById('ag-note').value||'').trim();
+  const form = (document.getElementById('ag-form').value||'').trim();
+  if(!note){ toast('Please type or speak your instruction first!'); return; }
+  const title = `[${kind}] ${lang}: ${note.slice(0,55)}`;
+  const body = `### Request Type\n${kind}\n\n### Language / Project\n${lang}\n\n### Instruction for Antigravity\n${note}\n\n### Form / Link (optional)\n${form || 'N/A'}\n\n---\n_Queued from YQ Mobile Content Studio_`;
+  const url = 'https://github.com/rajeev205thakur/yantraq-content-studio/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  const hist = JSON.parse(localStorage.getItem('yq_ag_queue_v1')||'[]');
+  hist.unshift({ title, kind, lang, note, at: new Date().toLocaleString() });
+  localStorage.setItem('yq_ag_queue_v1', JSON.stringify(hist.slice(0,20)));
+  window.open(url, '_blank');
+  toast('Opening GitHub Issue queue! Tap Submit once.');
+  renderMain();
+}
+
 function renderMain(){
   const g=document.getElementById('grid'), rv=document.getElementById('radar-view');
+  if(FILTER==='ask'){
+    g.style.display='none'; rv.style.display='block';
+    const hist = JSON.parse(localStorage.getItem('yq_ag_queue_v1')||'[]');
+    rv.innerHTML = `<div class="panel">
+      <h2 style="margin:0 0 6px;font-size:17px">Ask Antigravity (New Post / Reel / Edit)</h2>
+      <div style="font-size:12.5px;color:var(--slate);line-height:1.45;margin-bottom:12px">
+        Type (or use your phone keyboard's mic!) what you want created or changed. Tapping <b>Send Instruction</b> opens a pre-filled request in your private GitHub queue. Once submitted, the <b>Antigravity Inbox Runner</b> picks it up automatically, generates the asset, and pushes it straight back here!
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <div><label class="fld">Request Type</label>
+          <select id="ag-kind" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;background:#F9FBFF">
+            <option>New Post (PNG)</option>
+            <option>New Animated Reel (MP4)</option>
+            <option>New Regional Meme / Emoji Post</option>
+            <option>Edit Caption / Song / Design</option>
+            <option>New Project / Job Opening</option>
+            <option>AI / Tech Research Topic</option>
+          </select>
+        </div>
+        <div><label class="fld">Language / Focus</label>
+          <select id="ag-lang" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;background:#F9FBFF">
+            <option>Auto (Highest Gap Language)</option>
+            <option>Malayalam</option>
+            <option>Gujarati</option>
+            <option>Bengali</option>
+            <option>Tamil</option>
+            <option>Kannada</option>
+            <option>Telugu</option>
+            <option>Marathi</option>
+            <option>Punjabi</option>
+            <option>English (AI / Tech Update)</option>
+            <option>Hinglish</option>
+          </select>
+        </div>
+      </div>
+      <label class="fld">Your Instruction (speak or type in Hinglish / English)</label>
+      <textarea id="ag-note" style="min-height:120px;margin-bottom:10px" placeholder="Example: Create a funny Marathi meme Reel for Project Dhwani V2 with ₹1,500/2 hrs pay rate and upbeat vibe..."></textarea>
+      <label class="fld">Optional Form / Reference Link</label>
+      <input id="ag-form" class="song-input" style="background:#F9FBFF;border-color:var(--line);margin-bottom:12px" placeholder="https://docs.google.com/forms/...">
+      <div class="row">
+        <button class="btn pub" onclick="sendToAntigravity()">Send Instruction to Antigravity</button>
+        <a class="btn save" target="_blank" href="https://github.com/rajeev205thakur/yantraq-content-studio/issues">View Live Queue</a>
+      </div>
+      <div style="font-size:11px;color:#6B80A0;margin-top:10px">Note: Your instruction is saved 24x7 on GitHub even if your PC is off. Antigravity processes the queue automatically whenever running on your computer.</div>
+      ${hist.length ? `<h3 style="margin:18px 0 6px;font-size:14px">Recent Requests Sent From This Phone</h3>` + hist.map(h=>`<div class="res-card"><b style="font-size:12px;color:var(--orange)">${h.kind} &bull; ${h.lang}</b><div style="font-size:13.5px;margin-top:3px">${h.note}</div><div style="font-size:11px;color:#6B80A0;margin-top:4px">${h.at}</div></div>`).join('') : ''}
+    </div>`;
+    return;
+  }
   if(FILTER==='radar'){
     g.style.display='none'; rv.style.display='block';
     rv.innerHTML = `<div class="panel"><h2 style="margin:0 0 6px;font-size:17px">AI &amp; Indic Tech Research Radar</h2>
