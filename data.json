@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T19:30:00+05:30",
+  "updated_at": "2026-12-27T19:45:34+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -141,6 +141,36 @@
   ],
   "research": [
     {
+      "id": "res_20261227_1945_2",
+      "date": "2026-12-27",
+      "score": 90,
+      "category": "Viral GenAI Marketing",
+      "title": "Tiger T37 goes viral: How Chennai businesses used AI-generated reels to boost their online reach",
+      "angle": "How a viral tiger escape turned into an instant AI marketing masterclass.",
+      "source": "Reels & Ad Trends https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwSjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB?oc=5",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261227_1945_1",
+      "date": "2026-12-27",
+      "score": 92,
+      "category": "Indian AI Sovereignty",
+      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities",
+      "angle": "India is building its own foundational AI powerhouse right now.",
+      "source": "Google News AI India https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261227_1945_0",
+      "date": "2026-12-27",
+      "score": 95,
+      "category": "AI Voice & Hardware",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "angle": "Watch how local AI just got 4.5x faster on standard phones.",
+      "source": "Hugging Face Blog https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "status": "idea"
+    },
+    {
       "id": "res_indicshift_2026",
       "date": "2026-12-27",
       "score": 96,
@@ -240,5 +270,71 @@
       "source": "Hugging Face Daily Papers / arXiv:2610.21150",
       "status": "idea"
     }
+  ],
+  "live_intel": [
+    {
+      "source": "Hugging Face Blog",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+    },
+    {
+      "source": "Hugging Face Blog",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+    },
+    {
+      "source": "Hugging Face Blog",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    },
+    {
+      "source": "Hugging Face Blog",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+    },
+    {
+      "source": "OpenAI News",
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds"
+    },
+    {
+      "source": "OpenAI News",
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    },
+    {
+      "source": "OpenAI News",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates"
+    },
+    {
+      "source": "OpenAI News",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities - Press Information Bureau",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "Open-sourcing Sarvam 30B & 105B models - Sarvam AI",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "Meet PRATHAM, the Indian Army’s Homegrown 10-Billion-Parameter LLM - Analytics India Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOHMxUTZhUFkwZ2c0djdQOEJOVFlFa2RJYW9VWHNYTWVtbGZXeXI2cXlkRU1QTktwUzdMQk1wVGc4Vkh2aHZtTTlZVzhPYUVWMWJORU1rNXBNSUxESGdmS2M4WUFxOGdLUFJkbnpLeGVPb1dfaWNqeFIzMl8xN1hxZkpzU1RJU2dLV21hM2N1QU1rMDBxM1RjZUh3azRJbGllczVmZ09RNkp1Zw?oc=5"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "How to run AI workloads on mixed GPUs quickly and affordably - IBM Research",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aQXU2djF5UjRFc3FCdDlhNjM0YkdtdEI0MmE4aWEwbjlvZnBHUGptVXFXaTdybkxkMm5rekVFYVc2bUxHd3plc0prTzllalhJb1BkM3U2SDNqZ2xXLVRrb2NmdmU5Zw?oc=5"
+    }
+  ],
+  "reel_hooks_bank": [
+    "We tested the new open AI model everyone is whispering about, and the results broke the internet...",
+    "Most creators are ignoring this exact AI upgrade, but here is why your next Reel needs it..."
   ]
 }
