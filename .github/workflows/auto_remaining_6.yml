@@ -1,0 +1,73 @@
+name: Auto Render Remaining 6 Languages (After Quota Reset)
+
+on:
+  schedule:
+    # Runs daily at 08:15 UTC = 1:45 PM IST (right after Google AI Studio midnight PT reset!)
+    # Safely skips already-rendered Gemini-verified packs and halts cleanly if quota hits 429 (ZERO robotic fallback!)
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-render:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg, Noto Indic fonts, Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+          pip install --quiet pillow
+
+      - name: Probe Gemini TTS quota & render next unfinished pack (max 3 voices/day!)
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, urllib.request, urllib.error
+          k = os.environ["GEMINI_API_KEY"]
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={k}"
+          body = {"contents":[{"parts":[{"text":"Say: Hi!"}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Sulafat"}}}}}
+          req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type":"application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  print("QUOTA_OK", r.status)
+          except urllib.error.HTTPError as e:
+              print("QUOTA_NOT_READY", e.code, e.reason)
+              sys.exit(0)
+
+          marker2 = ".gemini_pack2_done"
+          marker3 = ".gemini_pack3_done"
+          if not os.path.isfile(marker2):
+              print("Running QA-fixed Pack 2 (Tamil, Kannada, Bengali) in pure Gemini voices...")
+              subprocess.run(["python", "cloud_engine/render_tn_kn_bn_pack.py"], check=True)
+              open(marker2, "w").write("done\n")
+          elif not os.path.isfile(marker3):
+              print("Running QA-fixed Pack 3 (Marathi, Telugu, Punjabi) in pure Gemini voices...")
+              subprocess.run(["python", "cloud_engine/render_mr_te_pa_pack.py"], check=True)
+              open(marker3, "w").write("done\n")
+          else:
+              print("ALL 6 REMAINING LANGUAGES ALREADY RENDERED IN GEMINI VOICES!")
+          PY
+
+      - name: Commit & push if new Gemini packs were rendered
+        run: |
+          git config user.name "YantraQ Cloud Bot"
+          git config user.email "yq.aiteam@gmail.com"
+          git add data.json media/ .gemini_pack2_done .gemini_pack3_done 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: auto-render QA-fixed regional Gemini pack after quota reset"
+            git pull --rebase --autostash origin main
+            git push
+          else
+            echo "Nothing new to commit."
+          fi
