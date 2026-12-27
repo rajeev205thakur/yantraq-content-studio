@@ -32,8 +32,9 @@ os.makedirs(MEDIA, exist_ok=True)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_VOICE = os.environ.get("YANTRAQ_GEMINI_VOICE", "Sulafat")
-EDGE_VOICE = "en-IN-NeerjaExpressiveNeural"
+GEMINI_VOICE_POOL = ["Orus", "Sulafat", "Leda", "Aoede", "Charon", "Puck"]
+GEMINI_VOICE = os.environ.get("YANTRAQ_GEMINI_VOICE", "Orus")
+EDGE_VOICE = "en-IN-PrabhatNeural"
 
 # Bright airy Orange / Blue / White palette (official LinkedIn cover match)
 ICE = (245, 248, 253)
@@ -116,19 +117,21 @@ def gemini_json(prompt):
     return None
 
 
-def gemini_tts_to_wav(text, out_wav, mood="warm, witty, smiling, relatable Indian creator"):
+def gemini_tts_to_wav(text, out_wav, mood="warm, witty, smiling, relatable Indian creator", voice_override=None):
     if not GEMINI_KEY:
         return False
+    chosen_voice = voice_override or GEMINI_VOICE
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={GEMINI_KEY}"
     director_prompt = (
         "### AUDIO PROFILE: YantraQ AI Creator\n"
-        "A relatable, sharp 25-year-old Indian tech creator chatting naturally on a voice note for Instagram Reels.\n\n"
+        "A relatable, sharp Indian creator chatting naturally on a voice note for Instagram Reels.\n\n"
+        "CRITICAL PRONUNCIATION FOR 'YantraQ AI':\n"
+        "- Pronounce 'YantraQ AI' smoothly and proudly as 'YUN-truh-Q A-I' (first word rhymes with Sanskrit 'Yantra', crisp 'Q', clear 'A I').\n\n"
         "### DIRECTOR'S NOTES:\n"
         f"- Vibe: {mood}.\n"
         "- Sound 100% real and human, like telling a smart friend about something exciting over chai.\n"
         "- NEVER sound robotic, salesy, corporate, or like a newsreader.\n"
-        "- Use soft natural pauses at commas and ellipses (...), subtle smile in tone, and natural Indian English rhythm.\n"
-        "- Pronounce 'YantraQ AI' warmly and clearly as 'Yantra Q A I' and 'Dhwani V2' naturally.\n\n"
+        "- Use soft natural pauses at commas and ellipses (...), subtle smile in tone, and natural rhythm.\n\n"
         "### TRANSCRIPT:\n"
         f"{text}"
     )
@@ -136,7 +139,7 @@ def gemini_tts_to_wav(text, out_wav, mood="warm, witty, smiling, relatable India
         "contents": [{"parts": [{"text": director_prompt}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}},
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": chosen_voice}}},
         },
     }
     req = urllib.request.Request(
@@ -156,16 +159,17 @@ def gemini_tts_to_wav(text, out_wav, mood="warm, witty, smiling, relatable India
             "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         os.remove(tmp_pcm)
-        print(f"[TTS] Google Gemini ({GEMINI_VOICE}) humanized OK")
+        print(f"[TTS] Google Gemini ({chosen_voice}) humanized OK")
         return True
     except Exception as e:
         print(f"[WARN] Gemini TTS fallback: {e}")
         return False
 
 
-def synthesize_voice(text, out_wav):
-    if gemini_tts_to_wav(text, out_wav):
-        return f"Google Gemini TTS ({GEMINI_VOICE})"
+def synthesize_voice(text, out_wav, voice_override=None):
+    chosen = voice_override or GEMINI_VOICE_POOL[datetime.now(IST).timetuple().tm_yday % len(GEMINI_VOICE_POOL)]
+    if gemini_tts_to_wav(text, out_wav, voice_override=chosen):
+        return f"Google Gemini TTS ({chosen})"
     import edge_tts
     tmp_mp3 = out_wav + ".mp3"
     async def _run():
