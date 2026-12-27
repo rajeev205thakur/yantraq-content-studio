@@ -9,6 +9,7 @@ import base64
 import json
 import math
 import os
+import re
 import subprocess
 import time
 import urllib.request
@@ -74,8 +75,28 @@ def pick_font(kind, size):
 
 
 def assert_clean(txt, label):
-    for bad in ("1500", "1,500", "750", "\u2014", "\u2013", "GEMINI:", "Gemini", "Puck", "Sulafat", "Charon"):
-        assert bad.lower() not in txt.lower(), f"BANNED '{bad}' in public text {label}!"
+    if not isinstance(txt, str):
+        return
+    for bad_pat in (
+        r"\b1500\b", r"\b1,500\b", r"\b750\b", r"₹", r"\bRs\.?\b", r"\bINR\b",
+        r"\u2014", r"\u2013", r"\bma'am\b", r"\bGEMINI:", r"\bedge-tts\b",
+        r"\b(?:Puck|Sulafat|Charon|Leda|Orus|Aoede|Achird)\b",
+    ):
+        assert not re.search(bad_pat, txt, flags=re.IGNORECASE), f"BANNED '{bad_pat}' in {label}!"
+
+
+def assert_pack_clean(sp):
+    for k, v in sp.items():
+        if k in ("voice", "glyph", "glyph_font", "theme", "id", "beats", "lang_note", "mood"):
+            continue
+        if isinstance(v, str):
+            assert_clean(v, f"{sp['id']}.{k}")
+        elif isinstance(v, list):
+            for idx, item in enumerate(v):
+                if isinstance(item, str):
+                    assert_clean(item, f"{sp['id']}.{k}[{idx}]")
+                elif isinstance(item, tuple) and isinstance(item[0], str):
+                    assert_clean(item[0], f"{sp['id']}.{k}[{idx}]")
 
 
 def ease_out_back(x):
@@ -212,81 +233,62 @@ def compute_rms_per_frame(wav_path, fps):
     return [min(1.0, v / (mx * 0.72)) for v in rms] if mx > 0 else rms
 
 
-EDGE_FALLBACK = {
-    "tamil": ("ta-IN-ValluvarNeural", "+4%", "+0Hz"),
-    "kannada": ("kn-IN-SapnaNeural", "+3%", "+1Hz"),
-    "bengali": ("bn-IN-BashkarNeural", "+3%", "+0Hz"),
-}
-
-
 def synth_voice(text, voice, lang_note, mood, out_wav, theme_key="tamil"):
+    """STRICTLY Gemini humanized audio ONLY. Stops cleanly on quota error instead of robotic fallback!"""
+    assert GEMINI_KEY, "GEMINI_API_KEY missing!"
     af = (
         "highpass=f=80,equalizer=f=220:width_type=q:w=1.2:g=1.6,"
         "equalizer=f=3400:width_type=q:w=1.4:g=1.5,"
         "acompressor=threshold=-20dB:ratio=2.2:attack=15:release=150"
     )
-    if GEMINI_KEY:
-        prompt = (
-            "### AUDIO PROFILE: Real Human Creator for YantraQ AI\n"
-            f"{lang_note}\n\n"
-            f"{PRON_GUIDE}\n\n"
-            "### DIRECTOR'S ACTING NOTES:\n"
-            f"- Persona & Emotion: {mood}\n"
-            "- Sound 100% real, human, warm, and unscripted, like a genuine creator talking to a friend.\n"
-            "- Natural breathing pauses at commas/ellipses, subtle smile, relaxed rhythm.\n"
-            "- NEVER sound robotic, monotone, formal, or salesy. Do NOT speak bracketed cues aloud.\n\n"
-            "### TRANSCRIPT:\n"
-            f"{text}"
-        )
-        body = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "responseModalities": ["AUDIO"],
-                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
-            },
-        }
-        for attempt in range(2):
-            try:
-                req = urllib.request.Request(
-                    TTS_URL, data=json.dumps(body).encode("utf-8"),
-                    headers={"Content-Type": "application/json"}, method="POST"
-                )
-                with urllib.request.urlopen(req, timeout=85) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-                tmp_pcm = out_wav + ".pcm"
-                with open(tmp_pcm, "wb") as f:
-                    f.write(pcm)
-                subprocess.run([
-                    "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-                    "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
-                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                os.remove(tmp_pcm)
-                r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", out_wav],
-                                   capture_output=True, text=True, check=True)
-                dur = float(json.loads(r.stdout)["format"]["duration"])
-                print(f"[TTS OK] {theme_key} primary dur={dur:.2f}s")
-                return dur, "primary"
-            except Exception as e:
-                print(f"[TTS WARN] {theme_key} attempt {attempt+1}: {e}")
-                if attempt == 0:
-                    time.sleep(22)
-
-    # Graceful native regional neural fallback (when free-tier 429 limit hit!)
-    import asyncio, edge_tts
-    ev, rate, pitch = EDGE_FALLBACK[theme_key]
-    tmp_mp3 = out_wav + ".mp3"
-    async def _run():
-        await edge_tts.Communicate(text, ev, rate=rate, pitch=pitch).save(tmp_mp3)
-    asyncio.run(_run())
-    subprocess.run(["ffmpeg", "-y", "-i", tmp_mp3, "-af", af, "-ar", "48000", "-ac", "2", out_wav],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    os.remove(tmp_mp3)
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", out_wav],
-                       capture_output=True, text=True, check=True)
-    dur = float(json.loads(r.stdout)["format"]["duration"])
-    print(f"[TTS FALLBACK OK] {theme_key} native dur={dur:.2f}s")
-    return dur, "fallback"
+    prompt = (
+        "### AUDIO PROFILE: Real Human Creator for YantraQ AI\n"
+        f"{lang_note}\n\n"
+        f"{PRON_GUIDE}\n\n"
+        "### DIRECTOR'S ACTING NOTES:\n"
+        f"- Persona & Emotion: {mood}\n"
+        "- Sound 100% real, human, warm, and unscripted, like a genuine creator talking to a friend.\n"
+        "- Natural breathing pauses at commas/ellipses, subtle smile, relaxed rhythm.\n"
+        "- NEVER sound robotic, monotone, formal, or salesy. Do NOT speak bracketed cues aloud.\n\n"
+        "### TRANSCRIPT:\n"
+        f"{text}"
+    )
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+        },
+    }
+    last_err = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                TTS_URL, data=json.dumps(body).encode("utf-8"),
+                headers={"Content-Type": "application/json"}, method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=85) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            tmp_pcm = out_wav + ".pcm"
+            with open(tmp_pcm, "wb") as f:
+                f.write(pcm)
+            subprocess.run([
+                "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
+                "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            os.remove(tmp_pcm)
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", out_wav],
+                               capture_output=True, text=True, check=True)
+            dur = float(json.loads(r.stdout)["format"]["duration"])
+            print(f"[TTS OK] {theme_key} primary dur={dur:.2f}s")
+            return dur, "primary"
+        except Exception as e:
+            last_err = e
+            wait_s = 25 * (attempt + 1)
+            print(f"[TTS WARN] {theme_key} attempt {attempt+1}: {e} (sleeping {wait_s}s)")
+            time.sleep(wait_s)
+    raise RuntimeError(f"Gemini TTS unavailable for {theme_key} (NO robotic fallback allowed!): {last_err}")
 
 
 def build_mixed_audio(voice_wav, dur, out_m4a):
@@ -304,7 +306,7 @@ def build_mixed_audio(voice_wav, dur, out_m4a):
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run([
         "ffmpeg", "-y", "-i", voice_wav, "-i", bg_wav,
-        "-filter_complex", "[0:a]volume=1.08[v];[1:a]volume=0.45[b];[v][b]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[out]",
+        "-filter_complex", "[0:a]apad=pad_dur=0.65,volume=1.08[v];[1:a]volume=0.45[b];[v][b]amix=inputs=2:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9[out]",
         "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out_m4a
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     os.remove(bg_wav)
@@ -335,7 +337,7 @@ def render_post(sp, out_png):
     pw = int(d.textlength(sp["post_badge"], font=pf)) + 40
     d.rounded_rectangle([64, 172, 64 + pw, 220], radius=24, fill=ORANGE)
     d.text((84, 183), sp["post_badge"], font=pf, fill=WHITE)
-    draw_wrapped(d, sp["post_title"], pick_font("bold", 64), NAVY, 64, 248, 628, gap=10, align="left")
+    draw_wrapped(d, sp["post_title"], pick_font("bold", 54), NAVY, 64, 256, 628, gap=14, align="left")
     d.line([(64, 430), (420, 430)], fill=ORANGE, width=6)
     draw_wrapped(d, sp["post_hook"], pick_font("italic", 33), acc, 64, 462, W - 128, gap=10, align="left")
     draw_wrapped(d, sp["post_sub"], pick_font("reg", 26), SLATE, 64, 548, W - 128, gap=10, align="left")
@@ -416,7 +418,7 @@ def render_reel(sp, voice_wav, audio_m4a, total, out_mp4):
         img = draw_bg(W, H, tk, t=t)
         d = ImageDraw.Draw(img)
 
-        # STRICTLY CLEAN BRAND HEADER — NO AI/MODEL/VOICE BADGE!
+        # STRICTLY CLEAN BRAND HEADER (NO AI/MODEL/VOICE BADGE!)
         lw = paste_logo(img, 68, 68, target_h=54)
         d.line([(68 + lw + 16, 72), (68 + lw + 16, 118)], fill=ORANGE, width=3)
         d.text((68 + lw + 30, 70), "YANTRAQ AI", font=pick_font("bold", 26), fill=NAVY)
@@ -517,15 +519,15 @@ PACKS = [
         "theme": "tamil",
         "glyph": "\u0ba4",
         "glyph_font": "ta",
-        "voice": "Puck",
+        "voice": "Pallavi" if False else "Sulafat",
         "lang_label": "Tamil",
         "lang_note": "Speak completely natural, warm, friendly everyday Tamil (conversational Chennai/Madurai vibe, NOT formal newsreader Tamil!).",
-        "mood": "friendly, upbeat, genuine young Tamil creator talking casually to homemakers, students, and friends over filter coffee. Natural pauses, real smile, zero robotic tone.",
+        "mood": "warm, smiling, genuine young Tamil woman talking casually to homemakers, students, and friends over filter coffee. Natural pauses, real smile, zero robotic tone.",
         "script": (
             "வணக்கம்! இங்கிலீஷ் தெரியலையா? கவலையே படாதீங்க! "
             "YantraQ AI கொண்டு வந்திருக்கு ப்ராஜெக்ட் த்வனி வி டூ. "
             "வீட்ல ஃப்ரீயா இருக்குற நேரத்துல, உங்க போன்ல, உங்க சொந்த தமிழ் மொழியில எந்த ஒரு சிம்பிள் டாபிக் பத்தியும் பேசினா போதும்! "
-            "வீட்டுப் பெண்கள், ஸ்டூடண்ட்ஸ், ஃப்ரீலான்சர்ஸ் யாரும் ஜாயின் பண்ணலாம். "
+            "குடும்பப் பெண்கள், ஸ்டூடண்ட்ஸ், ஃப்ரீலான்சர்ஸ் யாரு வேணாலும் ஜாயின் பண்ணலாம். "
             "அசத்தலான பேமெண்ட் இருக்கு, ரெஜிஸ்ட்ரேஷன் ஃபீ எதுவுமே இல்ல, முன் அனுபவமும் தேவையில்ல! "
             "இதே மாதிரி இன்னும் நிறைய சிம்பிள் பெய்ட் ப்ராஜெக்ட்ஸும் வந்துட்டு இருக்கு. "
             "புதியவர்களுக்கு மட்டும்! கமெண்ட்ல தமிழ்னு போடுங்க, இல்லனா பயோல இருக்குற ஃபார்மை இப்போ ஃபில் பண்ணுங்க!"
@@ -534,15 +536,15 @@ PACKS = [
         "post_badge": "TAMIL SPECIAL  |  VEETLA WFH",
         "post_title": "English Theriyalaya?\nKavalai Illa!",
         "post_hook": "Unga sondha Tamil mozhiyila chinna topic pesina pothum!",
-        "post_sub": "Project Dhwani V2 muliyama veetla irundhe phone la saralamaana paid voice recording work!",
+        "post_sub": "Project Dhwani V2 muliyama veetla irundhe phone la sulabamaana paid voice recording work!",
         "post_cards": [
-            ("Attractive Pay", "Full payout & project details form kulla irukku!", ORANGE),
-            ("Simple Topic", "Filter coffee, cinema, daily life... edhuvum!", (176, 74, 24)),
-            ("Innum Projects", "Join once, get future simple paid gigs too!", ORANGE),
+            ("Attractive Pay", "Full payout & project details form la irukku!", ORANGE),
+            ("Simple Topic", "Filter coffee, cinema, daily life... edhu venalum!", (176, 74, 24)),
+            ("Innum Projects", "Join once, stay notified for future simple paid gigs!", ORANGE),
         ],
-        "post_bar": "No Experience Needed   |   Zero Fee   |   18+ Tamil Speakers",
+        "post_bar": "No Experience   |   Zero Fee   |   18+ Tamil Speakers",
         "post_info_title": "EPPADI APPLY PANRATHU? (NEW CONTRIBUTORS ONLY)",
-        "post_info_body": "Comment TAMIL pannunga illana bio la irukkura Google Form ah ippo fill pannunga! Unga Tamil friends kitta share pannunga.",
+        "post_info_body": "Comment la TAMIL nu podunga illana bio la irukkura Google Form ah ippo fill pannunga! Friends kitta share pannunga.",
         "cover_badge": "ENGLISH THERIYALAYA?",
         "cover_hook": "Kavalaiye\nPadatheenga!",
         "cover_pill": "Tamil Pothum!",
@@ -562,11 +564,11 @@ PACKS = [
         "caption": (
             "English theriyalaya? Kavalaiye padatheenga! Unga sondha Tamil mozhiyila oru simple everyday topic pathi pesinale pothum!\n\n"
             "Project Dhwani V2 by YantraQ AI (Tamil Native Speakers):\n"
-            "- Veetla irundhe phone la romba simple solo voice recording\n"
-            "- Attractive pay rate (full details form kulla irukku!)\n"
-            "- Homemakers, students, freelancers & gig workers yarunalum join pannalam (18+)\n"
-            "- Zero registration fee | Mun anubavam thevai illa\n"
-            "- New contributors only | Idhe pola innum pala simple paid remote projects varuthu!\n\n"
+            "• Veetla irundhe quiet room la phone muliyama simple solo voice recording\n"
+            "• Attractive pay rate (full details form la irukku!)\n"
+            "• Homemakers, students, freelancers & gig workers yarunalum join pannalam (18+)\n"
+            "• Zero registration fee | Mun anubavam thevai illa\n"
+            "• New contributors only (previous Dhwani V1 paid contributors not eligible) | More simple paid remote projects coming too!\n\n"
             f"Comment TAMIL or fill form via Link in Bio:\n{APPLY_URL}\n\n"
             "Unga Tamil friends kitta share pannunga!\n\n"
             "The Geometry of Possibility.\n\n"
@@ -586,25 +588,25 @@ PACKS = [
         "script": (
             "ನಮಸ್ಕಾರ! ಇಂಗ್ಲಿಷ್ ಬರಲ್ವಾ? ಏನೂ ಪ್ರಾಬ್ಲಮ್ ಇಲ್ಲ! "
             "YantraQ AI ತಂದಿದೆ ಪ್ರಾಜೆಕ್ಟ್ ಧ್ವನಿ ವಿ ಟೂ. "
-            "ಟ್ರಾಫಿಕ್ ಟೆನ್ಶನ್ ಇಲ್ಲದೆ, ಮನೆಯಲ್ಲಿ ಫ್ರೀ ಟೈಮ್ ಇರುವಾಗ ನಿಮ್ಮ ಫೋನಿನಲ್ಲೇ, ನಿಮ್ಮದೇ ಕನ್ನಡ ಭಾಷೆಯಲ್ಲಿ ಯಾವುದೇ ಸಿಂಪಲ್ ವಿಷಯ ಮಾತಾಡಿದರೆ ಸಾಕು! "
+            "ಟ್ರಾಫಿಕ್ ಟೆನ್ಶನ್ ಇಲ್ಲದೆ, ಮನೆಯಲ್ಲಿ ಫ್ರೀ ಟೈಮ್ ಇರುವಾಗ ನಿಮ್ಮ ಫೋನಿನಲ್ಲೇ, ನಿಮ್ಮದೇ ಕನ್ನಡ ಭಾಷೆಯಲ್ಲಿ ಯಾವುದೇ ಸಿಂಪಲ್ ವಿಷಯದ ಬಗ್ಗೆ ಮಾತಾಡಿದರೆ ಸಾಕು! "
             "ಗೃಹಿಣಿಯರು, ವಿದ್ಯಾರ್ಥಿಗಳು, ಫ್ರೀಲ್ಯಾನ್ಸರ್ಗಳು ಯಾರು ಬೇಕಾದರೂ ಜಾಯಿನ್ ಆಗಬಹುದು. "
             "ತುಂಬಾ ಆಕರ್ಷಕ ಪೇಮೆಂಟ್ ಇದೆ, ಯಾವುದೇ ರೆಜಿಸ್ಟ್ರೇಶನ್ ಫೀ ಇಲ್ಲ, ಅನುಭವವೂ ಬೇಡ! "
             "ಮುಂದೆ ಇನ್ನೂ ಹೆಚ್ಚು ಸಿಂಪಲ್ ಪೇಯ್ಡ್ ಪ್ರಾಜೆಕ್ಟ್ಸ್ ಬರುತ್ತಿವೆ. "
-            "ಹೊಸ ಕಾಂಟ್ರಿಬ್ಯೂಟರ್ಗಳಿಗೆ ಮಾತ್ರ! ಕಮೆಂಟ್ನಲ್ಲಿ ಕನ್ನಡ ಎಂದು ಬರೆಯಿರಿ, ಅಥವಾ ಬಯೋನಲ್ಲಿ ಇರುವ ಫಾರ್ಮ್ ಈಗಲೇ ಫಿಲ್ ಮಾಡಿ!"
+            "ಹೊಸ ಕಾಂಟ್ರಿಬ್ಯೂಟರ್ಗಳಿಗೆ ಮಾತ್ರ! ಕಮೆಂಟ್ ನಲ್ಲಿ ಕನ್ನಡ ಎಂದು ಬರೆಯಿರಿ, ಅಥವಾ ಬಯೋನಲ್ಲಿ ಇರುವ ಫಾರ್ಮ್ ಈಗಲೇ ಫಿಲ್ ಮಾಡಿ!"
         ),
         "title": "KANNADA SPECIAL: English Baralva? Yenu Problem Illa!",
         "post_badge": "KANNADA SPECIAL  |  MANEYALLI WFH",
         "post_title": "English Baralva?\nProblem Illa!",
-        "post_hook": "Traffic tension beda! Nimmade Kannadadalli simple topic maathadi!",
+        "post_hook": "Traffic tension beda! Nimmade Kannadadalli simple topic bagge maathadi!",
         "post_sub": "Project Dhwani V2 jothe maneyindale phone nalli sarala paid voice recording kelasa!",
         "post_cards": [
-            ("Attractive Pay", "Full payout & project details form olage ide!", ORANGE),
+            ("Attractive Pay", "Full payout & project details form alli ide!", ORANGE),
             ("Simple Topic", "Dose, coffee, santhe, daily life... yavudadaru!", (46, 72, 148)),
-            ("Innu Projects", "Join once, get future simple paid gigs too!", ORANGE),
+            ("Innu Projects", "Join once, stay notified for future simple paid gigs!", ORANGE),
         ],
-        "post_bar": "No Experience Needed   |   Zero Fee   |   18+ Kannada Speakers",
+        "post_bar": "No Experience   |   Zero Fee   |   18+ Kannada Speakers",
         "post_info_title": "HEGE APPLY MAADODU? (NEW CONTRIBUTORS ONLY)",
-        "post_info_body": "Comment KANNADA maadi athava bio nalli iro Google Form annu eegale fill maadi! Nimma Kannada friends ge share maadi.",
+        "post_info_body": "KANNADA antha comment maadi athava bio nalli iro Google Form annu eegale fill maadi! Friends ge share maadi.",
         "cover_badge": "ENGLISH BARALVA?",
         "cover_hook": "Yenu Problem\nIlla!",
         "cover_pill": "Kannada Saaku!",
@@ -615,20 +617,20 @@ PACKS = [
         "who_title": "ELLARIGU SUPER AVAKASHA!",
         "who_items": [("Homemakers & Ladies", ORANGE), ("Students & Freelancers", (46, 72, 148)), ("Silent Room + Phone", ORANGE), ("Free Time Alli WFH!", (46, 72, 148))],
         "offer_title": "YANTRAQ AI SPECIAL!",
-        "offer_items": [("Attractive Pay Rate!", ORANGE), ("Zero Registration Fee", (46, 72, 148)), ("Innu Projects Barutte!", ORANGE), ("Full Details Form Alli!", (46, 72, 148))],
+        "offer_items": [("Attractive Pay Rate!", ORANGE), ("Zero Registration Fee", (46, 72, 148)), ("Innu Projects Baruttave!", ORANGE), ("Full Details Form Alli!", (46, 72, 148))],
         "cta_head": "Eegale Fill Maadi!",
         "cta_btn": "APPLY | LINK IN BIO",
         "cta_comment": 'Comment "KANNADA" for Link!',
         "cta_share": "New Contributors Only | Share Maadi!",
         "beats": [(0.18, "hook"), (0.35, "intro"), (0.58, "who"), (0.80, "offer"), (1.0, "cta")],
         "caption": (
-            "English baralva? Yenu problem illa! Traffic tension illade nimmade Kannada bhasheyalli simple topic maathadidre saaku!\n\n"
+            "English baralva? Yenu problem illa! Traffic tension illade nimmade Kannada bhasheyalli simple topic bagge maathadidre saaku!\n\n"
             "Project Dhwani V2 by YantraQ AI (Kannada Native Speakers):\n"
-            "- Maneyindale phone nalli tumba simple solo voice recording\n"
-            "- Attractive pay rate (full details form olage ide!)\n"
-            "- Homemakers, students, freelancers & gig workers ge super avakasha (18+)\n"
-            "- Zero registration fee | Yavude experience beda\n"
-            "- New contributors only | Munde innu hecchu simple paid remote projects baruttave!\n\n"
+            "• Maneyindale quiet room nalli phone mulaka simple solo voice recording\n"
+            "• Attractive pay rate (full details form alli ide!)\n"
+            "• Homemakers, students, freelancers & gig workers ge super avakasha (18+)\n"
+            "• Zero registration fee | Yavude experience beda\n"
+            "• New contributors only (previous Dhwani V1 paid contributors not eligible) | More simple paid remote projects baruttave!\n\n"
             f"Comment KANNADA or fill form via Link in Bio:\n{APPLY_URL}\n\n"
             "Nimma Kannada friends ge ee reel share maadi!\n\n"
             "The Geometry of Possibility.\n\n"
@@ -641,32 +643,32 @@ PACKS = [
         "theme": "bengali",
         "glyph": "\u09ac",
         "glyph_font": "bn",
-        "voice": "Charon",
+        "voice": "Aoede",
         "lang_label": "Bengali",
         "lang_note": "Speak completely natural, warm, friendly everyday Bengali (conversational Kolkata/West Bengal adda tone, NOT formal newsreader Bengali!).",
-        "mood": "warm, calm, reassuring friendly Bengali guy chatting over evening cha to homemakers, students, and freelancers. Authentic Bengali intonation, genuine warmth.",
+        "mood": "warm, graceful, reassuring young Bengali woman chatting over evening cha to homemakers, students, and freelancers. Authentic Bengali intonation, genuine warmth.",
         "script": (
             "কেমন আছেন? ইংরেজি বলতে পারেন না? কোনো সমস্যাই নেই! "
             "YantraQ AI নিয়ে এসেছে প্রজেক্ট ধ্বনি ভি টু। "
             "ঘরে বসে ফ্রি সময়ে নিজের ফোনে, আপনার মাতৃভাষা বাংলায় যেকোনো সাধারণ বিষয়ে গল্প করার মতো কথা বললেই হবে! "
             "গৃহবধূ, স্টুডেন্ট, ফ্রিল্যান্সার, সবাই সহজেই যোগ দিতে পারেন। "
-            "দারুণ আকর্ষণীয় পেমেন্ট আছে, কোনো রেজিস্ট্রেশন ফি নেই, আর কোনো অভিজ্ঞতারও দরকার নেই! "
+            "খুব ভালো পেমেন্ট আছে, কোনো রেজিস্ট্রেশন ফি নেই, আর কোনো অভিজ্ঞতারও দরকার নেই! "
             "এরকম আরও অনেক সহজ পেইড প্রজেক্ট সামনে আসছে। "
-            "শুধু নতুন কন্ট্রিবিউটরদের জন্য! কমেন্টে বাংলা লিখুন, অথবা বায়োর ফর্মটা এখনই ফিলাপ করুন!"
+            "শুধু নতুন কন্ট্রিবিউটরদের জন্য! কমেন্টে BENGALI লিখুন, অথবা বায়োর ফর্মটা এখনই ফিলাপ করুন!"
         ),
         "title": "BENGALI SPECIAL: Ingreji Janen Na? Kono Somossa Nei!",
         "post_badge": "BENGALI SPECIAL  |  GHORE BOSHE WFH",
         "post_title": "Ingreji Janen Na?\nChinta Nei!",
         "post_hook": "Nijer matribhasha Bangla te jekono simple topic e kotha bollei hobe!",
-        "post_sub": "Project Dhwani V2 er sathe ghore boshe phone ei shohoj paid voice recording kaj!",
+        "post_sub": "Project Dhwani V2 er sathe ghore boshe phone ei shohoj paid voice recording er kaj!",
         "post_cards": [
-            ("Attractive Pay", "Full payout & project details form er bhetore!", ORANGE),
+            ("Attractive Pay", "Full payout & project details form ei paben!", ORANGE),
             ("Simple Topic", "Cha-muri, pujo, para'r adda... jekono kichu!", (21, 70, 138)),
-            ("Aro Projects", "Join once, get future simple paid gigs too!", ORANGE),
+            ("Aro Projects", "Join once, stay notified for future simple paid gigs!", ORANGE),
         ],
-        "post_bar": "No Experience Needed   |   Zero Fee   |   18+ Bengali Speakers",
+        "post_bar": "No Experience   |   Zero Fee   |   18+ Bengali Speakers",
         "post_info_title": "KIBHABE APPLY KORBEN? (NEW CONTRIBUTORS ONLY)",
-        "post_info_body": "Comment BENGALI korun ba bio te dewa Google Form ta ekhoni fill korun! Bangla bondhuder sathe share korun.",
+        "post_info_body": "Comment e BENGALI likhun ba bio te dewa Google Form ta ekhoni fill korun! Bangali bondhuder sathe share korun.",
         "cover_badge": "INGREJI JANEN NA?",
         "cover_hook": "Kono Somossa\nNei!",
         "cover_pill": "Shudhu Bangla!",
@@ -686,13 +688,13 @@ PACKS = [
         "caption": (
             "Ingreji bolte paren na? Kono somossa nei! Nijer matribhasha Bangla te jekono simple everyday topic e kotha bollei hobe!\n\n"
             "Project Dhwani V2 by YantraQ AI (Bengali Native Speakers):\n"
-            "- Ghore boshe nijer phone ei khub shohoj solo voice recording\n"
-            "- Attractive pay rate (full details form er bhetore paben!)\n"
-            "- Homemakers, students, freelancers & gig workers der jonno darun sujog (18+)\n"
-            "- Zero registration fee | Kono experience er proyojon nei\n"
-            "- New contributors only | Amra aro onek shohoj paid remote projects niye aschi!\n\n"
+            "• Ghore boshe shanto room e nijer phone ei shohoj solo voice recording\n"
+            "• Attractive pay rate (full details form e paben!)\n"
+            "• Homemakers, students, freelancers & gig workers der jonno darun sujog (18+)\n"
+            "• Zero registration fee | Kono experience er proyojon nei\n"
+            "• New contributors only (previous Dhwani V1 paid contributors not eligible) | Aro onek shohoj paid remote projects asche!\n\n"
             f"Comment BENGALI or fill form via Link in Bio:\n{APPLY_URL}\n\n"
-            "Bangla bhalobashe emon ekjon bondhu ke tag korun!\n\n"
+            "Bangali bondhuder sathe share korun!\n\n"
             "The Geometry of Possibility.\n\n"
             "#ProjectDhwani #Bengali #WorkFromHomeKolkata #BanglaVoice #YantraQAI"
         ),
@@ -708,9 +710,7 @@ def main():
     new_entries = []
     for idx, sp in enumerate(PACKS):
         print(f"\n=== RENDERING {sp['id']} ===")
-        assert_clean(sp["script"], sp["id"] + "_script")
-        assert_clean(sp["caption"], sp["id"] + "_caption")
-        assert_clean(sp["title"], sp["id"] + "_title")
+        assert_pack_clean(sp)
 
         v_wav = os.path.join(MEDIA, f"_{sp['id']}.wav")
         a_m4a = os.path.join(MEDIA, f"_{sp['id']}.m4a")
