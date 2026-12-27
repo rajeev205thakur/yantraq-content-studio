@@ -1,12 +1,17 @@
-"""100% Zero-PC Cloud Content Engine for YantraQ AI (@yantraq.ai).
+"""YantraQ AI V2 Viral Cloud Content Engine (Zero-PC, Research-Backed 2026 Playbook).
 Runs on GitHub Actions Ubuntu runners:
-  - Daily 10:00 AM IST: 2 fresh drafts (AI/Tech + Dhwani V2 priority language)
+  - Daily 10:00 AM IST: 2 fresh drafts (AI/Tech + Dhwani V2 rotating Professional/Meme/Reel)
   - Every 4 hours IST: AI Research Radar refresh
-  - On GitHub Issue opened by rajeev205thakur: custom Post / Meme / Voiced Reel / Edit
+  - On GitHub Issue opened by rajeev205thakur: custom Post / Meme / Viral Voiced Reel / Edit
 
-Voice Priority:
-  1. Google Gemini 2.5 Flash Preview TTS (GEMINI_API_KEY -> voice: Sulafat / Zephyr / Kore)
-  2. Automatic Fallback: edge-tts en-IN-NeerjaExpressiveNeural (studio Indian English)
+V2 Viral Reel Rules (from viral_reels_playbook.md):
+  - ZERO transcript walls on screen! Strictly 3-6 punchy words per visual beat.
+  - Fast 5-beat storyboard (Hook -> Stat/Curiosity -> 3 Micro Cards -> Trust Signal -> CTA).
+  - Separate scroll-stopping Cover Thumbnail (1080x1920, title locked inside central 4:5 grid safe zone).
+  - Max 5 focused hashtags (2026 Instagram SEO rule; no #reels/#viral spam).
+  - Humanized voice: Google Gemini 2.5 Flash Preview TTS (Sulafat + Director's Acting Prompt)
+    with warm vocal EQ mastering & soft ambient music bed ducked under -14 LUFS voice.
+  - Automatic fallback: edge-tts en-IN-NeerjaExpressiveNeural.
 """
 import argparse
 import asyncio
@@ -14,9 +19,7 @@ import base64
 import json
 import math
 import os
-import re
 import subprocess
-import sys
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont
@@ -32,7 +35,7 @@ GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_VOICE = os.environ.get("YANTRAQ_GEMINI_VOICE", "Sulafat")
 EDGE_VOICE = "en-IN-NeerjaExpressiveNeural"
 
-# Official Palette (bright airy LinkedIn-cover match)
+# Bright airy Orange / Blue / White palette (official LinkedIn cover match)
 ICE = (245, 248, 253)
 SKY_MID = (224, 234, 247)
 SKY_LOW = (196, 213, 235)
@@ -41,12 +44,24 @@ NAVY = (3, 27, 68)
 ROYAL = (21, 70, 138)
 ORANGE = (249, 121, 2)
 ORANGE_SOFT = (255, 239, 224)
+BLUE_SOFT = (229, 239, 252)
 WHITE = (255, 255, 255)
 SLATE = (70, 92, 124)
 LINE_BLUE = (206, 220, 238)
+GOLD = (232, 184, 109)
 
 APPLY_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdIkQbZfQaARcAkXzswgrTYOD4grGOp3AL5zRblXzD8YNvqQw/viewform?usp=sharing"
 LANGS = ["Marathi", "Tamil", "Telugu", "Kannada", "Bengali", "Malayalam", "Punjabi", "Gujarati"]
+REGIONAL_HOOKS = {
+    "Gujarati": ("JO BAKA!!", "Get Paid for\nGujarati Voice!"),
+    "Marathi": ("ARRE BHAU!", "Build AI in\nMarathi!"),
+    "Tamil": ("MASS VIBE!", "Your Tamil Voice\nBuilds AI!"),
+    "Telugu": ("REAL TALK!", "Speak Telugu.\nGet Paid!"),
+    "Kannada": ("SKIP TRAFFIC!", "WFH Kannada\nAI Gig!"),
+    "Bengali": ("ADDA TIME!", "Turn Bengali Chats\nInto Cash!"),
+    "Malayalam": ("POLI SCENE!", "Malayalam Voice\nAI Gig!"),
+    "Punjabi": ("OYE SUNO!", "Punjabi Vibe\nMeets AI!"),
+}
 
 
 def find_font(kind="bold", size=32):
@@ -82,7 +97,7 @@ def gemini_json(prompt):
         return None
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8},
     }
     for model in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
@@ -94,27 +109,26 @@ def gemini_json(prompt):
             with urllib.request.urlopen(req, timeout=45) as resp:
                 d = json.loads(resp.read().decode("utf-8"))
             txt = d["candidates"][0]["content"]["parts"][0]["text"]
-            print(f"[GEMINI] Text OK via {model}")
+            print(f"[GEMINI] JSON OK via {model}")
             return json.loads(txt)
         except Exception as e:
-            print(f"[WARN] Gemini text ({model}) failed: {e}")
+            print(f"[WARN] Gemini ({model}) failed: {e}")
     return None
 
 
-def gemini_tts_to_wav(text, out_wav, mood="warm, upbeat, and natural like chatting with a friend"):
-    """Primary signature voice: Google Gemini 2.5 Flash Preview TTS with full Director's Acting Prompt."""
+def gemini_tts_to_wav(text, out_wav, mood="warm, witty, smiling, relatable Indian creator"):
     if not GEMINI_KEY:
         return False
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={GEMINI_KEY}"
     director_prompt = (
-        "### AUDIO PROFILE: YantraQ AI Host\n"
-        "A friendly, sharp, relatable 25-year-old Indian tech creator sharing a genuine opportunity on Instagram Reels.\n\n"
+        "### AUDIO PROFILE: YantraQ AI Creator\n"
+        "A relatable, sharp 25-year-old Indian tech creator chatting naturally on a voice note for Instagram Reels.\n\n"
         "### DIRECTOR'S NOTES:\n"
-        f"- Mood & energy: {mood}.\n"
-        "- Sound 100% human, relaxed, and conversational, like leaving a crisp voice note for a smart friend.\n"
-        "- NEVER sound like a corporate ad, newsreader, or robotic AI narrator.\n"
-        "- Use natural Indian English pronunciation, soft breath pauses on commas and ellipses (...), gentle smile in the voice, and subtle pitch lift on hooks.\n"
-        "- Keep pacing unhurried, clear, and easy to understand even with light background music.\n\n"
+        f"- Vibe: {mood}.\n"
+        "- Sound 100% real and human, like telling a smart friend about something exciting over chai.\n"
+        "- NEVER sound robotic, salesy, corporate, or like a newsreader.\n"
+        "- Use soft natural pauses at commas and ellipses (...), subtle smile in tone, and natural Indian English rhythm.\n"
+        "- Pronounce 'YantraQ AI' warmly and clearly as 'Yantra Q A I' and 'Dhwani V2' naturally.\n\n"
         "### TRANSCRIPT:\n"
         f"{text}"
     )
@@ -122,11 +136,7 @@ def gemini_tts_to_wav(text, out_wav, mood="warm, upbeat, and natural like chatti
         "contents": [{"parts": [{"text": director_prompt}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "voiceConfig": {
-                    "prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}
-                }
-            },
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}},
         },
     }
     req = urllib.request.Request(
@@ -136,22 +146,20 @@ def gemini_tts_to_wav(text, out_wav, mood="warm, upbeat, and natural like chatti
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             d = json.loads(resp.read().decode("utf-8"))
-        part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
-        pcm = base64.b64decode(part["data"])
+        pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
         tmp_pcm = out_wav + ".pcm"
         with open(tmp_pcm, "wb") as f:
             f.write(pcm)
-        # Warm human vocal EQ mastering chain
-        af_chain = "highpass=f=85,equalizer=f=210:width_type=q:w=1.2:g=1.8,equalizer=f=3600:width_type=q:w=1.4:g=2.0,acompressor=threshold=-18dB:ratio=2.4:attack=12:release=140"
+        af = "highpass=f=85,equalizer=f=210:width_type=q:w=1.2:g=1.8,equalizer=f=3600:width_type=q:w=1.4:g=2.0,acompressor=threshold=-18dB:ratio=2.4:attack=12:release=140"
         subprocess.run([
             "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-            "-i", tmp_pcm, "-af", af_chain, "-ar", "48000", "-ac", "2", out_wav
+            "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         os.remove(tmp_pcm)
         print(f"[TTS] Google Gemini ({GEMINI_VOICE}) humanized OK")
         return True
     except Exception as e:
-        print(f"[WARN] Gemini TTS fallback to edge-tts: {e}")
+        print(f"[WARN] Gemini TTS fallback: {e}")
         return False
 
 
@@ -161,11 +169,11 @@ def synthesize_voice(text, out_wav):
     import edge_tts
     tmp_mp3 = out_wav + ".mp3"
     async def _run():
-        await edge_tts.Communicate(text, EDGE_VOICE, rate="+6%").save(tmp_mp3)
+        await edge_tts.Communicate(text, EDGE_VOICE, rate="-2%", pitch="+1Hz").save(tmp_mp3)
     asyncio.run(_run())
-    subprocess.run([
-        "ffmpeg", "-y", "-i", tmp_mp3, "-ar", "48000", "-ac", "2", out_wav
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    af = "highpass=f=85,equalizer=f=210:width_type=q:w=1.2:g=1.8,equalizer=f=3600:width_type=q:w=1.4:g=2.0,acompressor=threshold=-18dB:ratio=2.4:attack=12:release=140"
+    subprocess.run(["ffmpeg", "-y", "-i", tmp_mp3, "-af", af, "-ar", "48000", "-ac", "2", out_wav],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     os.remove(tmp_mp3)
     print(f"[TTS] Fallback edge-tts ({EDGE_VOICE}) OK")
     return f"edge-tts ({EDGE_VOICE})"
@@ -182,30 +190,36 @@ def draw_light_bg(w, h, phase=0.0):
         d.rectangle([0, y, w, y + 8], fill=(r, g, b, 255))
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
+    gx, gy = int(w * 0.85), int(h * 0.22)
+    for rad in range(int(w * 0.45), 40, -35):
+        od.ellipse([gx - rad, gy - rad, gx + rad, gy + rad], fill=ORANGE + (10,))
     cx, cy = int(w * 0.54), int(h * 0.36)
-    od.ellipse([cx - int(w * 0.5), cy - int(w * 0.5), cx + int(w * 0.5), cy + int(w * 0.5)], outline=WHITE + (200,), width=3)
+    od.ellipse([cx - int(w * 0.5), cy - int(w * 0.5), cx + int(w * 0.5), cy + int(w * 0.5)], outline=WHITE + (210,), width=3)
     od.ellipse([cx - int(w * 0.66), cy - int(w * 0.66), cx + int(w * 0.66), cy + int(w * 0.66)], outline=WAVE_BLUE + (70,), width=2)
     pts = [(0, h)]
-    by = int(h * 0.85)
+    by = int(h * 0.86)
     for x in range(0, w + 24, 24):
-        pts.append((x, by + int(math.sin(x / 210.0 + phase) * 24)))
+        pts.append((x, by + int(math.sin(x / 210.0 + phase) * 26)))
     pts.append((w, h))
     od.polygon(pts, fill=(176, 198, 228, 130))
     od.line(pts[1:-1], fill=ORANGE + (165,), width=3)
     return Image.alpha_composite(img, ov)
 
 
-def draw_wrapped(d, text, font, fill, x, y, max_w, gap=10, align="left"):
-    words, lines, cur = (text or "").split(), [], ""
-    for wd in words:
-        cand = (cur + " " + wd).strip()
-        if d.textlength(cand, font=font) <= max_w or not cur:
-            cur = cand
-        else:
+def draw_wrapped(d, text, font, fill, x, y, max_w, gap=12, align="center"):
+    paragraphs = (text or "").split("\n")
+    lines = []
+    for para in paragraphs:
+        words, cur = para.split(), ""
+        for wd in words:
+            cand = (cur + " " + wd).strip()
+            if d.textlength(cand, font=font) <= max_w or not cur:
+                cur = cand
+            else:
+                lines.append(cur)
+                cur = wd
+        if cur:
             lines.append(cur)
-            cur = wd
-    if cur:
-        lines.append(cur)
     yy = y
     for ln in lines:
         bb = d.textbbox((0, 0), ln, font=font)
@@ -216,113 +230,174 @@ def draw_wrapped(d, text, font, fill, x, y, max_w, gap=10, align="left"):
     return yy
 
 
-def render_post_png(out_path, badge, headline, body, cta="FOLLOW @yantraq.ai"):
-    W, H = 1080, 1350
-    img = draw_light_bg(W, H, phase=0.4)
-    d = ImageDraw.Draw(img)
+def paste_logo(img, x, y, target_h=54):
     logo = Image.open(os.path.join(ASSETS, "yq_mark_transparent.png")).convert("RGBA")
-    lh = 54
-    lw = int(logo.size[0] * (lh / logo.size[1]))
-    img.paste(logo.resize((lw, lh), Image.Resampling.LANCZOS), (64, 52), logo.resize((lw, lh), Image.Resampling.LANCZOS))
-    d.line([(64 + lw + 16, 56), (64 + lw + 16, 102)], fill=ORANGE, width=3)
-    d.text((64 + lw + 32, 54), "YANTRAQ AI", font=find_font("bold", 27), fill=NAVY)
-    d.text((64 + lw + 32, 88), "@yantraq.ai", font=find_font("reg", 18), fill=ROYAL)
+    nw = int(logo.size[0] * (target_h / logo.size[1]))
+    sm = logo.resize((nw, target_h), Image.Resampling.LANCZOS)
+    img.paste(sm, (x, y), sm)
+    return nw
 
-    bf = find_font("bold", 20)
-    bw = int(d.textlength(badge, font=bf)) + 44
-    d.rounded_rectangle([64, 168, 64 + bw, 218], radius=25, fill=ORANGE)
-    d.text((86, 180), badge, font=bf, fill=WHITE)
 
-    y = draw_wrapped(d, headline, find_font("bold", 62), NAVY, 64, 256, W - 128, gap=14)
-    d.rounded_rectangle([64, y + 18, 220, y + 26], radius=4, fill=ORANGE)
-    d.rounded_rectangle([64, y + 58, W - 64, min(H - 190, y + 470)], radius=28, fill=WHITE, outline=LINE_BLUE, width=2)
-    draw_wrapped(d, body, find_font("reg", 30), SLATE, 104, y + 100, W - 208, gap=14)
+def render_viral_cover_and_post(out_path, badge, hook_big, sub_short, stat_big, cta="LINK IN BIO", size=(1080, 1350)):
+    """Bold scroll-stopping grid-safe cover OR feed post. ZERO walls of text!"""
+    W, H = size
+    img = draw_light_bg(W, H, phase=0.45)
+    d = ImageDraw.Draw(img)
 
-    d.line([(64, H - 134), (W - 64, H - 134)], fill=(182, 200, 224), width=2)
-    p1 = "The Geometry of "
-    d.text((64, H - 108), p1, font=find_font("italic", 28), fill=NAVY)
-    d.text((64 + int(d.textlength(p1, font=find_font("italic", 28))), H - 108), "Possibility.", font=find_font("italic", 28), fill=ORANGE)
-    cf = find_font("bold", 19)
-    cw = int(d.textlength(cta, font=cf)) + 42
-    d.rounded_rectangle([W - 64 - cw, H - 106, W - 64, H - 58], radius=24, fill=NAVY)
-    d.text((W - 64 - cw + 21, H - 94), cta, font=cf, fill=WHITE)
+    # Top logo lockup (inside safe zone for both 4:5 and 9:16!)
+    top_y = 64 if H == 1350 else 280
+    lw = paste_logo(img, 74, top_y, target_h=52)
+    d.line([(74 + lw + 16, top_y + 4), (74 + lw + 16, top_y + 48)], fill=ORANGE, width=3)
+    d.text((74 + lw + 30, top_y + 2), "YANTRAQ AI", font=find_font("bold", 26), fill=NAVY)
+    d.text((74 + lw + 30, top_y + 34), "@yantraq.ai", font=find_font("reg", 18), fill=ROYAL)
+
+    cy_center = H // 2 - 40
+    # Punchy eyebrow pill
+    bf = find_font("bold", 26)
+    bw = int(d.textlength(badge, font=bf)) + 58
+    d.rounded_rectangle([(W - bw) // 2, cy_center - 300, (W + bw) // 2, cy_center - 236], radius=32, fill=ORANGE)
+    d.text(((W - (bw - 58)) // 2, cy_center - 282), badge, font=bf, fill=WHITE)
+
+    # HUGE 3-6 word hook headline (instant scroll-stop!)
+    y = draw_wrapped(d, hook_big, find_font("bold", 84), NAVY, 74, cy_center - 190, W - 148, gap=18, align="center")
+
+    # Giant stat hero pill
+    d.rounded_rectangle([120, y + 32, W - 120, y + 190], radius=34, fill=NAVY)
+    draw_wrapped(d, stat_big, find_font("bold", 68), WHITE, 140, y + 66, W - 280, gap=8, align="center")
+
+    # Crisp 1-line sub (max ~7 words)
+    draw_wrapped(d, sub_short, find_font("bold", 34), ROYAL, 96, y + 230, W - 192, gap=10, align="center")
+
+    # CTA chip + tagline anchored inside grid-safe zone
+    cf = find_font("bold", 26)
+    cw = int(d.textlength(cta, font=cf)) + 64
+    cta_y = y + 330
+    d.rounded_rectangle([(W - cw) // 2, cta_y, (W + cw) // 2, cta_y + 68], radius=34, fill=ORANGE)
+    d.text(((W - (cw - 64)) // 2, cta_y + 19), cta, font=cf, fill=WHITE)
+
+    ft_y = H - 120 if H == 1350 else H - 300
+    d.text((74, ft_y), "The Geometry of ", font=find_font("italic", 28), fill=NAVY)
+    p1w = int(d.textlength("The Geometry of ", font=find_font("italic", 28)))
+    d.text((74 + p1w, ft_y), "Possibility.", font=find_font("italic", 28), fill=ORANGE)
     img.convert("RGB").save(out_path, "PNG", optimize=True)
 
 
-def render_voiced_reel(out_mp4, badge, headline, voice_script, cta="APPLY | LINK IN BIO", display_body=""):
+def render_viral_5beat_reel(out_mp4, out_cover, spec):
+    """5-Beat fast-cut viral Reel: ZERO transcript walls! Max 3-6 words per visual beat!"""
     tmp = out_mp4 + ".tmp"
     os.makedirs(tmp, exist_ok=True)
     voice_wav = os.path.join(tmp, "voice.wav")
-    engine = synthesize_voice(voice_script, voice_wav)
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", voice_wav], capture_output=True, text=True, check=True)
-    dur = float(json.loads(r.stdout)["format"]["duration"]) + 0.8
+    engine = synthesize_voice(spec["voice_script"], voice_wav)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", voice_wav],
+                       capture_output=True, text=True, check=True)
+    dur = float(json.loads(r.stdout)["format"]["duration"]) + 0.6
 
-    # Soft ambient bed
+    # Warm copyright-free ambient music bed ducked softly under crisp -14 LUFS voice
     bg_wav = os.path.join(tmp, "bg.wav")
-    expr = "0.016*sin(2*PI*130.81*t)+0.011*sin(2*PI*196*t)+0.008*sin(2*PI*246.94*t)"
+    expr = "0.015*sin(2*PI*130.81*t)+0.010*sin(2*PI*196*t)+0.008*sin(2*PI*246.94*t)"
     subprocess.run([
         "ffmpeg", "-y", "-f", "lavfi", "-i", f"aevalsrc='{expr}:s=48000:c=stereo'",
-        "-t", f"{dur:.2f}", "-af", f"afade=t=in:st=0:d=1,afade=t=out:st={max(0,dur-1.5):.2f}:d=1.5,lowpass=f=900", bg_wav
+        "-t", f"{dur:.2f}", "-af", f"afade=t=in:st=0:d=0.9,afade=t=out:st={max(0,dur-1.4):.2f}:d=1.4,lowpass=f=850", bg_wav
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     audio_m4a = os.path.join(tmp, "mix.m4a")
     subprocess.run([
         "ffmpeg", "-y", "-i", voice_wav, "-i", bg_wav,
-        "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first,loudnorm=I=-15:TP=-1.5:LRA=9[out]",
+        "-filter_complex", "[0:a]volume=1.08[v];[1:a]volume=0.50[b];[v][b]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[out]",
         "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", audio_m4a
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # Render clean vertical Reel frames (12 fps for fast cloud rendering, silky smooth waveform!)
+    # Save scroll-stopping separate grid-safe Cover Thumbnail (1080x1920)
+    render_viral_cover_and_post(
+        out_cover,
+        clean_text(spec["badge"]),
+        clean_text(spec["hook_big"]),
+        clean_text(spec["sub_short"]),
+        clean_text(spec["stat_big"]),
+        clean_text(spec["cta_label"]),
+        size=(1080, 1920),
+    )
+
+    # Fast 5-beat pacing percentages (changes every ~2.5-5s!)
+    # Beat 0 (0-18%): Hook | Beat 1 (18-38%): Big Stat | Beat 2 (38-62%): 3 Micro Chips | Beat 3 (62-80%): Trust Proof | Beat 4 (80-100%): Brand CTA
     W, H, FPS = 1080, 1920, 15
+    total = int(math.ceil(dur * FPS))
     logo = Image.open(os.path.join(ASSETS, "yq_mark_transparent.png")).convert("RGBA")
-    lh = 56
+    lh = 54
     lw = int(logo.size[0] * (lh / logo.size[1]))
     logo_sm = logo.resize((lw, lh), Image.Resampling.LANCZOS)
+    lw_lg = int(logo.size[0] * (112 / logo.size[1]))
+    logo_lg = logo.resize((lw_lg, 112), Image.Resampling.LANCZOS)
 
-    total = int(math.ceil(dur * FPS))
     for i in range(total):
         t = i / FPS
-        img = draw_light_bg(W, H, phase=t * 0.5)
+        frac = t / max(0.01, dur)
+        img = draw_light_bg(W, H, phase=t * 0.55)
         d = ImageDraw.Draw(img)
+
+        # Clean top bar
         img.paste(logo_sm, (68, 72), logo_sm)
-        d.line([(68 + lw + 16, 76), (68 + lw + 16, 124)], fill=ORANGE, width=3)
-        d.text((68 + lw + 32, 74), "YANTRAQ AI", font=find_font("bold", 26), fill=NAVY)
-        d.text((68 + lw + 32, 108), "@yantraq.ai", font=find_font("reg", 20), fill=ROYAL)
+        d.line([(68 + lw + 16, 76), (68 + lw + 16, 122)], fill=ORANGE, width=3)
+        d.text((68 + lw + 30, 74), "YANTRAQ AI", font=find_font("bold", 26), fill=NAVY)
+        d.text((68 + lw + 30, 108), "@yantraq.ai", font=find_font("reg", 20), fill=ROYAL)
 
-        d.rounded_rectangle([68, 160, W - 68, 168], radius=4, fill=(210, 224, 240))
-        pw = int((W - 136) * min(1.0, t / dur))
+        # Progress bar
+        d.rounded_rectangle([68, 158, W - 68, 166], radius=4, fill=(210, 224, 240))
+        pw = int((W - 136) * min(1.0, frac))
         if pw > 6:
-            d.rounded_rectangle([68, 160, 68 + pw, 168], radius=4, fill=ORANGE)
+            d.rounded_rectangle([68, 158, 68 + pw, 166], radius=4, fill=ORANGE)
 
-        pf = find_font("bold", 25)
-        bw = int(d.textlength(badge, font=pf)) + 56
-        d.rounded_rectangle([(W - bw) // 2, 260, (W + bw) // 2, 322], radius=31, fill=ORANGE)
-        d.text(((W - (bw - 56)) // 2, 276), badge, font=pf, fill=WHITE)
+        if frac < 0.18:
+            # BEAT 1: Scroll-stopping HOOK (max 3-6 words!)
+            bf = find_font("bold", 28)
+            bbw = int(d.textlength(spec["badge"], font=bf)) + 60
+            d.rounded_rectangle([(W - bbw) // 2, 540, (W + bbw) // 2, 608], radius=34, fill=ORANGE)
+            d.text(((W - (bbw - 60)) // 2, 558), spec["badge"], font=bf, fill=WHITE)
+            draw_wrapped(d, spec["hook_big"], find_font("bold", 96), NAVY, 70, 680, W - 140, gap=22)
 
-        d.rounded_rectangle([84, 420, W - 84, 1340], radius=36, fill=WHITE, outline=LINE_BLUE, width=3)
-        if t < dur * 0.72:
-            draw_wrapped(d, headline, find_font("bold", 64), NAVY, 128, 520, W - 256, gap=16, align="center")
-            shown = (display_body or voice_script).strip()
-            draw_wrapped(d, shown, find_font("reg", 31), SLATE, 136, 860, W - 272, gap=12, align="center")
+        elif frac < 0.38:
+            # BEAT 2: Giant Stat Punch
+            draw_wrapped(d, spec["stat_label"], find_font("bold", 34), ORANGE, 80, 560, W - 160)
+            d.rounded_rectangle([88, 640, W - 88, 960], radius=42, fill=NAVY)
+            draw_wrapped(d, spec["stat_big"], find_font("bold", 108), WHITE, 110, 725, W - 220)
+            draw_wrapped(d, spec["sub_short"], find_font("bold", 40), ROYAL, 90, 1020, W - 180)
+
+        elif frac < 0.62:
+            # BEAT 3: 3 Snappy Micro Chips (3-4 words each!)
+            draw_wrapped(d, "HERE'S THE DEAL", find_font("bold", 30), ORANGE, 80, 440, W - 160)
+            for idx, chip in enumerate(spec["chips"][:3]):
+                cy = 560 + idx * 240
+                d.rounded_rectangle([92, cy, W - 92, cy + 184], radius=30, fill=WHITE, outline=ORANGE if idx % 2 == 0 else LINE_BLUE, width=3)
+                d.rounded_rectangle([92, cy, 116, cy + 184], radius=12, fill=ORANGE if idx % 2 == 0 else ROYAL)
+                draw_wrapped(d, chip, find_font("bold", 50), NAVY, 150, cy + 60, W - 280, align="left")
+
+        elif frac < 0.80:
+            # BEAT 4: Trust / Zero-Fee Signal Card
+            d.rounded_rectangle([88, 520, W - 88, 1160], radius=38, fill=ORANGE_SOFT, outline=ORANGE, width=4)
+            draw_wrapped(d, "TRUST CHECK", find_font("bold", 30), ORANGE, 120, 595, W - 240)
+            for idx, tr in enumerate(spec["trust"][:3]):
+                draw_wrapped(d, f"YES  |  {tr}", find_font("bold", 44), NAVY, 120, 700 + idx * 120, W - 240)
+
         else:
-            lw2 = int(logo.size[0] * (112 / logo.size[1]))
-            img.paste(logo.resize((lw2, 112), Image.Resampling.LANCZOS), ((W - lw2) // 2, 540), logo.resize((lw2, 112), Image.Resampling.LANCZOS))
-            draw_wrapped(d, "The Geometry of Possibility.", find_font("italic", 44), ORANGE, 120, 710, W - 240, align="center")
-            draw_wrapped(d, "HUMAN EXPERTISE  x  DATA  x  AI", find_font("bold", 22), SLATE, 120, 790, W - 240, align="center")
-            cf = find_font("bold", 30)
-            cw = int(d.textlength(cta, font=cf)) + 72
-            d.rounded_rectangle([(W - cw) // 2, 920, (W + cw) // 2, 1002], radius=41, fill=ORANGE)
-            d.text(((W - (cw - 72)) // 2, 942), cta, font=cf, fill=WHITE)
-            draw_wrapped(d, "Follow @yantraq.ai", find_font("bold", 34), ROYAL, 120, 1070, W - 240, align="center")
+            # BEAT 5: Clean Brand CTA End Card
+            d.rounded_rectangle([92, 500, W - 92, 1340], radius=38, fill=WHITE, outline=LINE_BLUE, width=3)
+            img.paste(logo_lg, ((W - lw_lg) // 2, 575), logo_lg)
+            draw_wrapped(d, spec["cta_headline"], find_font("bold", 54), NAVY, 120, 735, W - 240)
+            cf = find_font("bold", 32)
+            cw = int(d.textlength(spec["cta_label"], font=cf)) + 76
+            d.rounded_rectangle([(W - cw) // 2, 875, (W + cw) // 2, 960], radius=43, fill=ORANGE)
+            d.text(((W - (cw - 76)) // 2, 899), spec["cta_label"], font=cf, fill=WHITE)
+            draw_wrapped(d, "The Geometry of Possibility.", find_font("italic", 42), ORANGE, 120, 1040, W - 240)
+            draw_wrapped(d, "Follow @yantraq.ai", find_font("bold", 34), ROYAL, 120, 1140, W - 240)
 
-        # Live waveform
+        # Clean oscillating voice waveform
         bar_w, gap, count = 12, 12, 17
         x0 = W // 2 - (count * (bar_w + gap) - gap) // 2
         for bi in range(count):
-            amp = 0.25 + 0.75 * abs(math.sin(t * 7.2 + bi * 0.65))
-            bh = int(16 + amp * 54)
+            amp = 0.25 + 0.75 * abs(math.sin(t * 7.8 + bi * 0.65))
+            bh = int(14 + amp * 48)
             xx = x0 + bi * (bar_w + gap)
-            d.rounded_rectangle([xx, H - 250 - bh // 2, xx + bar_w, H - 250 + bh // 2], radius=6, fill=ORANGE if bi % 2 == 0 else ROYAL)
+            d.rounded_rectangle([xx, H - 236 - bh // 2, xx + bar_w, H - 236 + bh // 2], radius=6, fill=ORANGE if bi % 2 == 0 else ROYAL)
 
         d.text((68, H - 108), "The Geometry of Possibility.", font=find_font("italic", 28), fill=NAVY)
         d.text((W - 280, H - 104), "yantraqai.com", font=find_font("bold", 26), fill=ORANGE)
@@ -337,7 +412,7 @@ def render_voiced_reel(out_mp4, badge, headline, voice_script, cta="APPLY | LINK
     for fn in os.listdir(tmp):
         os.remove(os.path.join(tmp, fn))
     os.rmdir(tmp)
-    print(f"[REEL] Saved {out_mp4} ({os.path.getsize(out_mp4)//1024} KB) | voice={engine}")
+    print(f"[VIRAL REEL] Saved {out_mp4} ({os.path.getsize(out_mp4)//1024} KB) | voice={engine}")
     return engine
 
 
@@ -356,10 +431,11 @@ def run_research():
     d = load_data()
     existing = [x.get("title", "") for x in d.get("research", [])]
     prompt = (
-        "Generate 2 fresh, accurate, genuinely useful AI or Indic AI / open-source tech post ideas for an Indian AI data company Instagram page (@yantraq.ai). "
-        f"Avoid repeating these existing titles: {existing[-10:]}. "
-        "Return strict JSON: {\"ideas\": [{\"score\": 85-98, \"category\": \"...\", \"title\": \"...\", \"angle\": \"GenZ-friendly English hook\", \"source\": \"Public / Open-Source AI\"}]}. "
-        "Do not use em-dashes or en-dashes."
+        "You are a viral Instagram Reels researcher for YantraQ AI (@yantraq.ai, Indian AI data & voice company). "
+        "Suggest 2 fresh 2026 Reel ideas (1 AI/tech news + 1 playful Indian regional meme/POV or remote hiring hook). "
+        f"Avoid repeating: {existing[-10:]}. "
+        "Strict JSON: {\"ideas\": [{\"score\": 88-98, \"category\": \"...\", \"title\": \"...\", \"angle\": \"1-line hook\", \"source\": \"Public / Open-Source AI\"}]}. "
+        "Zero em-dashes or en-dashes."
     )
     out = gemini_json(prompt)
     if out and out.get("ideas"):
@@ -368,145 +444,158 @@ def run_research():
             d.setdefault("research", []).insert(0, {
                 "id": f"res_{ts}_{idx}",
                 "date": datetime.now(IST).strftime("%Y-%m-%d"),
-                "score": int(idea.get("score", 88)),
+                "score": int(idea.get("score", 90)),
                 "category": clean_text(idea.get("category", "AI & Tech")),
-                "title": clean_text(idea.get("title", "AI Update")),
+                "title": clean_text(idea.get("title", "AI Trend")),
                 "angle": clean_text(idea.get("angle", "")),
-                "source": clean_text(idea.get("source", "Public AI News")),
+                "source": clean_text(idea.get("source", "Public AI Trend")),
                 "status": "idea",
             })
         d["research"] = d["research"][:25]
         save_data(d)
-        print("[RESEARCH] Added", len(out["ideas"][:2]), "ideas.")
+
+
+def make_default_dhwani_spec(lang):
+    hk_badge, hk_big = REGIONAL_HOOKS.get(lang, ("HIRING NOW!", f"Speak {lang}.\nGet Paid!"))
+    return {
+        "title": f"Project Dhwani V2: {lang} Viral Reel & Cover",
+        "badge": hk_badge,
+        "hook_big": hk_big,
+        "stat_label": "PAID REMOTE GIG",
+        "stat_big": "Rs. 1,500",
+        "sub_short": f"2 hrs in {lang} from home",
+        "chips": ["Rs. 750 / hour", "24 clips x 5 min", "Phone or laptop"],
+        "trust": ["Rs. 0 Registration Fee", "No experience needed", "New contributors only"],
+        "cta_headline": "Comment VOICE",
+        "cta_label": "APPLY | LINK IN BIO",
+        "voice_script": (
+            f"Wait... did you know speaking {lang} can literally pay you fifteen hundred rupees from home? "
+            f"Yep, Project Dhwani V2 at Yantra Q A I is open right now! "
+            f"Just twenty four chill five minute voice clips on your phone... no studio mic, no experience, and zero registration fee. "
+            f"Fresh contributors only, slots are tight! Comment voice or tap the link in bio to apply. "
+            f"The Geometry of Possibility."
+        ),
+        "caption": (
+            f"Wait... your {lang} voice can earn Rs. 1,500 from home. (Zero fees, no experience needed.)\n\n"
+            f"Project Dhwani V2 by YantraQ AI:\n"
+            f"- 24 voice clips x 5 mins (2 hrs total)\n"
+            f"- Rs. 750 / approved hour (Rs. 1,500 total)\n"
+            f"- 18+ | Silent room + phone or laptop\n"
+            f"- New contributors only (no V1 paid CBs)\n\n"
+            f"Comment VOICE or tap Link in Bio to apply:\n{APPLY_URL}\n\n"
+            f"The Geometry of Possibility.\n\n"
+            f"#ProjectDhwani #{lang} #WorkFromHomeIndia #IndicAI #YantraQAI"
+        ),
+        "suggested_song": f"Trending {lang} Indie Lo-Fi (Keep Original Voice 100%, Music 12%)",
+    }
 
 
 def run_daily():
     d = load_data()
     today = datetime.now(IST).strftime("%Y-%m-%d")
-    slug_ts = datetime.now(IST).strftime("%Y%m%d_%H%M")
-    # Pick next language not used most recently
+    ts = datetime.now(IST).strftime("%Y%m%d_%H%M")
     used = [p.get("language") for p in d.get("posts", []) if p.get("pillar") == "Dhwani V2 Hiring"][:6]
     next_lang = next((l for l in LANGS if l not in used), LANGS[0])
 
-    # 1. AI/Tech Post
+    # 1. AI/Tech Viral Reel
     ai_spec = gemini_json(
-        "Create 1 sharp GenZ-friendly English Instagram post + 25s spoken Reel script about a positive AI, voice AI, or open-source tech insight useful to Indian students & freelancers. "
-        "Return strict JSON: {\"title\":\"...\",\"badge\":\"AI & TECH\",\"headline\":\"...\",\"body\":\"...\",\"voice_script\":\"...\",\"caption\":\"...\",\"suggested_song\":\"...\"}. "
-        "End caption with 'The Geometry of Possibility.' and 8 hashtags. No em-dashes or en-dashes."
+        "Create 1 viral 25-32s Instagram Reel storyboard about a fresh, genuinely interesting AI or Indic AI fact for GenZ India. "
+        "CRITICAL RULES: Max 3-6 punchy words per screen field (NO walls of text!). Max 5 hashtags! Natural conversational voice_script (contractions, ellipses ..., warm friend vibe, say 'Yantra Q A I' once). "
+        "Strict JSON: {\"title\":\"...\",\"badge\":\"2-3 WORDS\",\"hook_big\":\"3-5 WORDS MAX\",\"stat_label\":\"2-3 WORDS\",\"stat_big\":\"SHORT STAT\",\"sub_short\":\"4-6 WORDS\",\"chips\":[\"3 WORDS\",\"3 WORDS\",\"3 WORDS\"],\"trust\":[\"3-4 WORDS\",\"3-4 WORDS\",\"3-4 WORDS\"],\"cta_headline\":\"2-4 WORDS\",\"cta_label\":\"FOLLOW @yantraq.ai\",\"voice_script\":\"...\",\"caption\":\"...\",\"suggested_song\":\"...\"}. No em-dashes."
     ) or {
-        "title": f"Daily AI Insight ({today}): Why Voice AI Needs Real Humans",
-        "badge": "AI & TECH INSIGHT",
-        "headline": "Why Real Human Voices Beat Synthetic Audio",
-        "body": "AI models learn tone, pauses, emotions, and natural accents from real speakers. Clean human data is the secret behind trustworthy voice AI.",
-        "voice_script": "Ever wondered why some A I voices sound robotic while others feel real? The secret is real human speech data. Natural pauses, regional accents, and everyday emotion cannot be faked. That is why human expertise powers better A I. Follow at yantra q dot A I. The Geometry of Possibility.",
-        "caption": "Why real human voices still beat synthetic audio.\n\nClean natural speech teaches AI accents, emotion, and real-world clarity.\n\nFollow @yantraq.ai for daily AI updates!\n\nThe Geometry of Possibility.\n#AIUpdates #VoiceAI #IndicAI #TechIndia #YantraQAI",
-        "suggested_song": "Minimal Ambient Tech Beat (Instagram Audio)",
+        "title": f"AI Fact ({today}): Why Human Voices Win",
+        "badge": "AI REALITY CHECK",
+        "hook_big": "Why AI Still\nSounds Fake.",
+        "stat_label": "THE REAL SECRET",
+        "stat_big": "REAL HUMANS",
+        "sub_short": "Accents beat synthetic audio",
+        "chips": ["Natural pauses", "Real emotions", "Indian dialects"],
+        "trust": ["Human expertise matters", "Better Indic speech", "Powered by creators"],
+        "cta_headline": "Save & Share!",
+        "cta_label": "FOLLOW @yantraq.ai",
+        "voice_script": "Ever notice how some A I voices just sound... kinda creepy? Here's why. Machines don't naturally get Indian pauses, warmth, or everyday slang. Only real human speech teaches A I how we actually talk! Follow Yantra Q A I for more bite-sized A I drops. The Geometry of Possibility.",
+        "caption": "Why some AI voices still sound robotic (and how real Indian speakers fix it).\n\nNatural pauses, warmth, and local dialects cannot be faked by synthetic text.\n\nFollow @yantraq.ai for daily AI drops!\n\nThe Geometry of Possibility.\n\n#IndicAI #VoiceAI #AIUpdates #TechIndia #YantraQAI",
+        "suggested_song": "Chill Lo-Fi Tech Beat (Original Voice 100%, Music 12%)",
     }
 
-    ai_png = f"media/auto_{slug_ts}_ai.png"
-    ai_mp4 = f"media/auto_{slug_ts}_ai.mp4"
-    render_post_png(os.path.join(ROOT, ai_png), clean_text(ai_spec["badge"]), clean_text(ai_spec["headline"]), clean_text(ai_spec["body"]))
-    render_voiced_reel(os.path.join(ROOT, ai_mp4), clean_text(ai_spec["badge"]), clean_text(ai_spec["headline"]), clean_text(ai_spec["voice_script"]), "FOLLOW @yantraq.ai", clean_text(ai_spec["body"]))
-
+    ai_cover = f"media/v2_{ts}_ai_cover.png"
+    ai_mp4 = f"media/v2_{ts}_ai.mp4"
+    render_viral_5beat_reel(os.path.join(ROOT, ai_mp4), os.path.join(ROOT, ai_cover), ai_spec)
     d["posts"].insert(0, {
-        "id": f"auto_{slug_ts}_ai",
+        "id": f"v2_{ts}_ai",
         "date": today,
         "title": clean_text(ai_spec["title"]),
-        "format": "Post PNG + Voiced Reel MP4",
+        "format": "Viral 5-Beat Voiced Reel + Cover",
         "pillar": "AI & Tech Insight",
         "language": "English",
         "status": "pending",
-        "source": "Gemini Cloud Studio",
+        "source": "YantraQ V2 Viral Cloud Engine",
         "cta_url": "https://yantraqai.com",
-        "suggested_song": clean_text(ai_spec.get("suggested_song", "Upbeat Tech Lo-Fi")),
+        "suggested_song": clean_text(ai_spec.get("suggested_song", "Upbeat Lo-Fi")),
         "caption": clean_text(ai_spec["caption"]),
-        "media": ai_png,
+        "media": ai_cover,
         "reel_media": ai_mp4,
     })
 
-    # 2. Dhwani V2 Regional Hiring (rotating Professional / Meme / Voiced Reel)
+    # 2. Dhwani V2 Regional Viral Reel
     dh_spec = gemini_json(
-        f"Create 1 playful, engaging, professional hiring post + 25s spoken Reel script for Project Dhwani V2 targeting native {next_lang} speakers in India. "
-        "Include a clean light cultural hook/meme phrase suitable for GenZ (English primary). Facts: Rs. 1,500 for 2 hrs (24 x 5-min clips), Rs. 750/hr, WFH, 18+, no experience, new contributors only (no Dhwani V1 paid CBs). "
-        "Return strict JSON: {\"title\":\"...\",\"badge\":\"DHWANI V2 HIRING\",\"headline\":\"...\",\"body\":\"...\",\"voice_script\":\"...\",\"caption\":\"...\",\"suggested_song\":\"...\"}. No em-dashes or en-dashes."
-    ) or {
-        "title": f"Project Dhwani V2: Calling {next_lang} Native Speakers",
-        "badge": f"HIRING | {next_lang.upper()}",
-        "headline": f"Get Paid to Speak {next_lang}!",
-        "body": f"Work from home with Project Dhwani V2. 24 solo clips of 5 mins each (2 hrs total). Earn Rs. 1,500 (Rs. 750/hr). 18+, no experience, new contributors only.",
-        "voice_script": f"Calling native {next_lang} speakers across India. Join Project Dhwani V2 by Yantra Q A I. Record twenty four five minute clips from home and earn fifteen hundred rupees. No experience needed. New contributors only. Apply via our link in bio. The Geometry of Possibility.",
-        "caption": f"Your {next_lang} voice can help build AI that understands India.\n\nProject Dhwani V2 | WFH | Rs. 1,500 for 2 hrs (Rs. 750/hr) | 18+ | New contributors only.\n\nApply: {APPLY_URL}\n\nThe Geometry of Possibility.\n#ProjectDhwani #{next_lang} #WorkFromHome #YantraQAI",
-        "suggested_song": f"{next_lang} Indie Acoustic / Lo-Fi Beat (Instagram Audio)",
-    }
+        f"Create 1 viral 25-32s Instagram hiring Reel storyboard for Project Dhwani V2 targeting native {next_lang} speakers in India. "
+        "Include playful clean regional humor hook! Facts: Rs. 1,500 for 2 hrs (24 x 5-min clips), Rs. 750/hr, WFH, Rs. 0 fee, 18+, no exp, new contributors only. "
+        "CRITICAL: Max 3-6 punchy words per visual field! Max 5 hashtags! Natural conversational voice_script (contractions, ellipses ..., friendly chai-chat tone). "
+        "Strict JSON with keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
+    ) or make_default_dhwani_spec(next_lang)
 
-    dh_png = f"media/auto_{slug_ts}_{next_lang.lower()}.png"
-    dh_mp4 = f"media/auto_{slug_ts}_{next_lang.lower()}.mp4"
-    render_post_png(os.path.join(ROOT, dh_png), clean_text(dh_spec["badge"]), clean_text(dh_spec["headline"]), clean_text(dh_spec["body"]), "APPLY | LINK IN BIO")
-    render_voiced_reel(os.path.join(ROOT, dh_mp4), clean_text(dh_spec["badge"]), clean_text(dh_spec["headline"]), clean_text(dh_spec["voice_script"]), "APPLY | LINK IN BIO", clean_text(dh_spec["body"]))
-
+    dh_cover = f"media/v2_{ts}_{next_lang.lower()}_cover.png"
+    dh_mp4 = f"media/v2_{ts}_{next_lang.lower()}.mp4"
+    render_viral_5beat_reel(os.path.join(ROOT, dh_mp4), os.path.join(ROOT, dh_cover), dh_spec)
     d["posts"].insert(0, {
-        "id": f"auto_{slug_ts}_{next_lang.lower()}",
+        "id": f"v2_{ts}_{next_lang.lower()}",
         "date": today,
         "title": clean_text(dh_spec["title"]),
-        "format": "Post PNG + Voiced Reel MP4",
+        "format": "Viral 5-Beat Voiced Reel + Cover",
         "pillar": "Dhwani V2 Hiring",
         "language": next_lang,
         "status": "pending",
         "source": "Official YantraQ AI Opening",
         "cta_url": APPLY_URL,
-        "suggested_song": clean_text(dh_spec.get("suggested_song", "Upbeat Corporate Lo-Fi")),
+        "suggested_song": clean_text(dh_spec.get("suggested_song", "Regional Indie Lo-Fi")),
         "caption": clean_text(dh_spec["caption"]),
-        "media": dh_png,
+        "media": dh_cover,
         "reel_media": dh_mp4,
     })
 
     save_data(d)
-    print(f"[DAILY] Generated 2 voiced drafts (AI + {next_lang}).")
+    print(f"[DAILY V2] Generated 2 viral voiced Reels + covers (AI + {next_lang})")
 
 
 def run_issue(title, body):
     d = load_data()
     today = datetime.now(IST).strftime("%Y-%m-%d")
-    slug_ts = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
+    ts = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
     spec = gemini_json(
-        "You are the social media designer for YantraQ AI Private Limited (@yantraq.ai). "
-        "Official tagline: 'The Geometry of Possibility.' Light airy Orange/Blue/White theme, GenZ-friendly English primary (light Hinglish only if requested). "
-        f"Execute this user request:\nTITLE: {title}\nBODY:\n{body}\n\n"
-        "Return strict JSON: {\"title\":\"...\",\"badge\":\"YANTRAQ AI\",\"pillar\":\"Custom Request\",\"language\":\"...\",\"headline\":\"...\",\"body\":\"...\",\"voice_script\":\"...\",\"caption\":\"...\",\"suggested_song\":\"...\",\"cta\":\"APPLY | LINK IN BIO\"}. "
-        "No em-dashes or en-dashes."
-    ) or {
-        "title": clean_text(title),
-        "badge": "CUSTOM REQUEST",
-        "pillar": "Custom Request",
-        "language": "English",
-        "headline": clean_text(title)[:60],
-        "body": clean_text(body)[:260],
-        "voice_script": clean_text(body)[:320] + " Yantra Q A I. The Geometry of Possibility.",
-        "caption": f"{clean_text(title)}\n\n{clean_text(body)}\n\nThe Geometry of Possibility.\n#YantraQAI #IndicAI",
-        "suggested_song": "Upbeat Modern Instrumental (Instagram Audio)",
-        "cta": "FOLLOW @yantraq.ai",
-    }
-    png_rel = f"media/req_{slug_ts}.png"
-    mp4_rel = f"media/req_{slug_ts}.mp4"
-    render_post_png(os.path.join(ROOT, png_rel), clean_text(spec["badge"]), clean_text(spec["headline"]), clean_text(spec["body"]), clean_text(spec.get("cta", "FOLLOW @yantraq.ai")))
-    render_voiced_reel(os.path.join(ROOT, mp4_rel), clean_text(spec["badge"]), clean_text(spec["headline"]), clean_text(spec["voice_script"]), clean_text(spec.get("cta", "FOLLOW @yantraq.ai")), clean_text(spec["body"]))
+        f"Create 1 viral 5-beat Instagram Reel storyboard for YantraQ AI (@yantraq.ai) fulfilling:\nTITLE: {title}\nBODY: {body}\n"
+        "Max 3-6 words per screen field, ZERO transcript walls, max 5 hashtags, humanized conversational voice_script. "
+        "Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, pillar, language, voice_script, caption, suggested_song. Zero em-dashes."
+    ) or make_default_dhwani_spec("Marathi")
+    cover = f"media/req_{ts}_cover.png"
+    mp4 = f"media/req_{ts}.mp4"
+    render_viral_5beat_reel(os.path.join(ROOT, mp4), os.path.join(ROOT, cover), spec)
     d["posts"].insert(0, {
-        "id": f"req_{slug_ts}",
+        "id": f"req_{ts}",
         "date": today,
-        "title": clean_text(spec["title"]),
-        "format": "Custom Post PNG + Voiced Reel MP4",
+        "title": clean_text(spec.get("title", title)),
+        "format": "Custom Viral Reel + Cover",
         "pillar": clean_text(spec.get("pillar", "Custom Request")),
         "language": clean_text(spec.get("language", "English")),
         "status": "pending",
         "source": "Ask Antigravity Cloud Queue",
-        "cta_url": APPLY_URL if "dhwani" in (title + body).lower() else "https://yantraqai.com",
-        "suggested_song": clean_text(spec.get("suggested_song", "Upbeat Instrumental")),
-        "caption": clean_text(spec["caption"]),
-        "media": png_rel,
-        "reel_media": mp4_rel,
+        "cta_url": APPLY_URL,
+        "suggested_song": clean_text(spec.get("suggested_song", "Upbeat Lo-Fi")),
+        "caption": clean_text(spec.get("caption", body)),
+        "media": cover,
+        "reel_media": mp4,
     })
     save_data(d)
-    print(f"[ISSUE] Created custom post + voiced Reel: {spec['title']}")
 
 
 if __name__ == "__main__":
