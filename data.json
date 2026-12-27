@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T19:45:34+05:30",
+  "updated_at": "2026-12-27T23:09:06+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -140,6 +140,36 @@
     }
   ],
   "research": [
+    {
+      "id": "res_20261227_2309_2",
+      "date": "2026-12-27",
+      "score": 90,
+      "category": "Open Source Models",
+      "title": "Open-sourcing Sarvam 30B & 105B models",
+      "angle": "India's open weights AI revolution just unlocked massive multimodal performance for developers.",
+      "source": "Google News AI India (Sarvam AI) - https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261227_2309_1",
+      "date": "2026-12-27",
+      "score": 92,
+      "category": "Edge AI",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "angle": "Watch real-time physical AI agents controlled entirely through zero-shot natural language prompts.",
+      "source": "Hugging Face Blog - https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261227_2309_0",
+      "date": "2026-12-27",
+      "score": 95,
+      "category": "Defense AI",
+      "title": "PRATHAM: The Indian Army's Homegrown 10-Billion-Parameter LLM",
+      "angle": "Discover how India's military is leveraging native AI sovereign compute for tactical operations.",
+      "source": "Google News AI India (Analytics India Magazine) - https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOHMxUTZhUFkwZ2c0djdQOEJOVFlFa2RJYW9VWHNYTWVtbGZXeXI2cXlkRU1QTktwUzdMQk1wVGc4Vkh2aHZtTTlZVzhPYUVWMWJORU1rNXBNSUxESGdmS2M4WUFxOGdLUFJkbnpLeGVPb1dfaWNqeFIzMl8xN1hxZkpzU1RJU2dLV21hM2N1QU1rMDBxM1RjZUh3azRJbGllczVmZ09RNkp1Zw?oc=5",
+      "status": "idea"
+    },
     {
       "id": "res_20261227_1945_2",
       "date": "2026-12-27",
@@ -334,6 +364,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Everyone is sleeping on [Topic], but this changes everything for [Audience].",
+    "What happens when you give an AI total control over [Topic]? Watch this.",
     "We tested the new open AI model everyone is whispering about, and the results broke the internet...",
     "Most creators are ignoring this exact AI upgrade, but here is why your next Reel needs it..."
   ]
