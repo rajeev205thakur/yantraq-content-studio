@@ -1,0 +1,25 @@
+name: Check Gemini TTS Quota
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Single lightweight Gemini TTS probe
+        run: |
+          python3 -c '
+          import json, os, urllib.request, urllib.error
+          k = os.environ["GEMINI_API_KEY"]
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={k}"
+          body = {"contents":[{"parts":[{"text":"Say: Hi!"}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Sulafat"}}}}}
+          req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type":"application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  print("QUOTA_STATUS=OK", r.status)
+          except urllib.error.HTTPError as e:
+              print("QUOTA_STATUS=ERR", e.code, e.reason)
+          '
