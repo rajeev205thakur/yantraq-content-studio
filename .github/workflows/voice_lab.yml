@@ -1,0 +1,41 @@
+name: YantraQ AI Human Voice Lab (Gemini TTS)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audition-voices:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Generate 8 Google Gemini Natural Human Voice Auditions
+        run: python cloud_engine/voice_audition.py
+
+      - name: Commit & push Voice Lab MP3s and Player
+        run: |
+          git config user.name "YantraQ Cloud Bot"
+          git config user.email "yq.aiteam@gmail.com"
+          git add voice_lab/ voice_lab.html
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: add 8 humanized Google Gemini TTS voice auditions + Voice Lab player"
+            git push
+          else
+            echo "No changes to commit."
+          fi
