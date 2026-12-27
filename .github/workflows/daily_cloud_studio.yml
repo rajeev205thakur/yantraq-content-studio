@@ -1,0 +1,92 @@
+name: YantraQ Zero-PC Cloud Content Engine
+
+on:
+  schedule:
+    # Daily 10:00 AM IST (04:30 UTC) -> 2 fresh voiced drafts (AI/Tech + Dhwani V2)
+    - cron: '30 4 * * *'
+    # Every 4 hours -> AI Research Radar
+    - cron: '0 */4 * * *'
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mode to run (daily or research)'
+        required: true
+        default: 'daily'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  generate-content:
+    runs-on: ubuntu-latest
+    # Security gate: Issue triggers ONLY run for repo owner rajeev205thakur
+    if: github.event_name != 'issues' || github.actor == 'rajeev205thakur'
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YANTRAQ_GEMINI_VOICE: Sulafat
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies (ffmpeg, fonts, Pillow, edge-tts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          pip install --quiet pillow edge-tts
+
+      - name: Determine mode and run generator
+        id: gen
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_EXPR: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT_NAME" = "issues" ]; then
+            python cloud_engine/generate_cloud_content.py --mode issue --title "$ISSUE_TITLE" --body "$ISSUE_BODY"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            python cloud_engine/generate_cloud_content.py --mode "${INPUT_MODE:-daily}"
+          elif [ "$SCHEDULE_EXPR" = "0 */4 * * *" ]; then
+            python cloud_engine/generate_cloud_content.py --mode research
+          else
+            python cloud_engine/generate_cloud_content.py --mode daily
+          fi
+
+      - name: Commit & push updated Cloud Studio
+        run: |
+          git config user.name "YantraQ Cloud Bot"
+          git config user.email "yq.aiteam@gmail.com"
+          git add data.json media/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-generate YantraQ content ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No new changes to commit."
+          fi
+
+      - name: Reply & close Issue (if triggered by Ask Antigravity)
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Done! Your new YantraQ AI post & voiced Reel have been generated in the cloud and pushed to your live Mobile Studio: https://rajeev205thakur.github.io/yantraq-content-studio/"
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });
