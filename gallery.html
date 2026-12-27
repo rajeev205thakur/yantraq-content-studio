@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#031B44">
+<title>YantraQ AI | All 8 Languages Final Review</title>
+<style>
+  :root{--navy:#031B44;--royal:#15468A;--orange:#F97902;--ice:#F5F8FD;--sky:#E4EDF9;--line:#CEDCEF;--slate:#465C7C;--ok:#0F8A5F;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:var(--navy);background:linear-gradient(180deg,#fff 0%,var(--ice) 45%,var(--sky) 100%);min-height:100vh;padding-bottom:44px}
+  header{background:#fff;border-bottom:2px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:30px}
+  .btitle{font-weight:800;font-size:15px}
+  .bsub{font-size:11px;color:var(--slate)}
+  .bsub em{color:var(--orange);font-family:Georgia,serif}
+  .nav-btn{text-decoration:none;background:var(--navy);color:#fff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .wrap{max-width:1280px;margin:0 auto;padding:16px}
+  .intro{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:14px;padding:12px 15px;font-size:13px;line-height:1.45;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(3,27,68,.06);display:flex;flex-direction:column}
+  .mbox{background:#EDF3FB;display:flex;align-items:center;justify-content:center;height:440px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .mbox video,.mbox img{width:100%;height:440px;object-fit:contain;display:block}
+  .tabs{display:flex;gap:6px;padding:8px 10px;background:#F2F6FC;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:700;color:var(--royal);cursor:pointer}
+  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .title{font-weight:800;font-size:15px}
+  .note{font-size:12px;color:var(--slate);line-height:1.4}
+  .pill{padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;color:#fff;text-transform:uppercase;white-space:nowrap}
+  .live{background:var(--royal)} .ready{background:var(--ok)}
+  .links{display:flex;gap:6px;margin-top:4px}
+  .links a{flex:1;text-align:center;text-decoration:none;padding:7px 8px;border-radius:9px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy)}
+  .links a.ig{background:#FFEFE0;border-color:var(--orange);color:var(--orange)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/yq_mark_transparent.png" alt="YantraQ AI">
+    <div>
+      <div class="btitle">YantraQ AI &bull; All 8 Languages Final Pack</div>
+      <div class="bsub">Project Dhwani V2 &bull; <em>The Geometry of Possibility.</em></div>
+    </div>
+  </div>
+  <a class="nav-btn" href="index.html">Studio App</a>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <b>Watch all 9 Final Production Videos side-by-side!</b> Switch between <b>Reel MP4</b>, <b>Post PNG</b>, and <b>Cover PNG</b> on every card. Once you watch, just tell Antigravity which numbers to upload live (for example: <i>"Upload #4 Tamil, #5 Kannada, #6 Bengali"</i>)!
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const ITEMS = [
+  {n:"#1", name:"All 8 Languages (Master EN)", dur:"49.3s", status:"live", note:"Zero exact price | Hook: No English Needed!", mp4:"media/final_all8_orus_en.mp4", post:"media/final_all8_orus_en_post.png", cov:"media/final_all8_orus_en_cover.png", ig:"https://www.instagram.com/yantraq.ai/reel/DhctxbyBSub/"},
+  {n:"#2", name:"Gujarati Special", dur:"39.8s", status:"live", note:"Su Navo Juno! Housewife Cho? | Zero exact price", mp4:"media/final_gujarati_leda.mp4", post:"media/final_gujarati_leda_post.png", cov:"media/final_gujarati_leda_cover.png", ig:"https://www.instagram.com/yantraq.ai/reel/Dhct8z3JzOm/"},
+  {n:"#3", name:"Malayalam Special", dur:"37.7s", status:"live", note:"English Ariyille? Scene Illa! | Zero exact price", mp4:"media/final_malayalam_aoede.mp4", post:"media/final_malayalam_aoede_post.png", cov:"media/final_malayalam_aoede_cover.png", ig:"https://www.instagram.com/yantraq.ai/reel/DhcuDBDB2Bu/"},
+  {n:"#4", name:"Tamil Special", dur:"43.0s", status:"ready", note:"English Theriyalaya? Kavalai Illa! | Clean header | Zero price", mp4:"media/pack2_tamil_v1.mp4", post:"media/pack2_tamil_v1_post.png", cov:"media/pack2_tamil_v1_cover.png", ig:""},
+  {n:"#5", name:"Kannada Special", dur:"40.8s", status:"ready", note:"English Baralva? Problem Illa! | Clean header | Zero price", mp4:"media/pack2_kannada_v1.mp4", post:"media/pack2_kannada_v1_post.png", cov:"media/pack2_kannada_v1_cover.png", ig:""},
+  {n:"#6", name:"Bengali Special", dur:"35.0s", status:"ready", note:"Ingreji Janen Na? Chinta Nei! | Clean header | Zero price", mp4:"media/pack2_bengali_v1.mp4", post:"media/pack2_bengali_v1_post.png", cov:"media/pack2_bengali_v1_cover.png", ig:""},
+  {n:"#7", name:"Marathi Special", dur:"37.5s", status:"ready", note:"English Yet Nahi? Tension Nahi! | Clean header | Zero price", mp4:"media/pack3_marathi_v1.mp4", post:"media/pack3_marathi_v1_post.png", cov:"media/pack3_marathi_v1_cover.png", ig:""},
+  {n:"#8", name:"Telugu Special", dur:"35.1s", status:"ready", note:"English Raada? Problem Ledu! | Clean header | Zero price", mp4:"media/pack3_telugu_v1.mp4", post:"media/pack3_telugu_v1_post.png", cov:"media/pack3_telugu_v1_cover.png", ig:""},
+  {n:"#9", name:"Punjabi Special", dur:"35.5s", status:"ready", note:"English Nahi Aaundi? Koi Gall Nahi! | Clean header | Zero price", mp4:"media/pack3_punjabi_v1.mp4", post:"media/pack3_punjabi_v1_post.png", cov:"media/pack3_punjabi_v1_cover.png", ig:""},
+];
+const MODES = {};
+function setM(i,m){ MODES[i]=m; render(); }
+function render(){
+  document.getElementById('grid').innerHTML = ITEMS.map((x,i)=>{
+    const m = MODES[i] || 'mp4';
+    const media = m==='mp4' ? `<video controls playsinline preload="metadata" poster="${x.cov}" src="${x.mp4}"></video>` : `<img src="${x[m]}" alt="${x.name}">`;
+    return `<div class="card">
+      <div class="mbox">${media}</div>
+      <div class="tabs">
+        <button class="${m==='mp4'?'on':''}" onclick="setM(${i},'mp4')">Reel MP4</button>
+        <button class="${m==='post'?'on':''}" onclick="setM(${i},'post')">Post PNG</button>
+        <button class="${m==='cov'?'on':''}" onclick="setM(${i},'cov')">Cover PNG</button>
+      </div>
+      <div class="body">
+        <div class="row">
+          <div class="title">${x.n} ${x.name}</div>
+          <span class="pill ${x.status}">${x.status==='live'?'LIVE':'READY'}</span>
+        </div>
+        <div class="note">${x.dur} &bull; ${x.note}</div>
+        <div class="links">
+          <a download href="${x.mp4}">Download MP4</a>
+          ${x.ig ? `<a class="ig" target="_blank" href="${x.ig}">Open on IG</a>` : `<a download href="${x.post}">Download Post</a>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>
