@@ -456,7 +456,7 @@ def run_research():
 
 
 def make_default_dhwani_spec(lang):
-    hk_badge, hk_big = REGIONAL_HOOKS.get(lang, ("HIRING NOW!", f"Speak {lang}.\nGet Paid!"))
+    hk_badge, hk_big = "HIRING NOW!", f"Speak {lang}.\nGet Paid!"
     return {
         "title": f"Project Dhwani V2: {lang} Viral Reel & Cover",
         "badge": hk_badge,
@@ -540,7 +540,8 @@ def run_daily():
     # 2. Dhwani V2 Regional Viral Reel
     dh_spec = gemini_json(
         f"Create 1 viral 25-32s Instagram hiring Reel storyboard for Project Dhwani V2 targeting native {next_lang} speakers in India. "
-        "Include playful clean regional humor hook! Facts: Rs. 1,500 for 2 hrs (24 x 5-min clips), Rs. 750/hr, WFH, Rs. 0 fee, 18+, no exp, new contributors only. "
+        "LANGUAGE RULE (STRICT): Voice script, on-screen text, and caption MUST be in ENGLISH ONLY (light Hinglish in Latin script allowed sparingly). Do NOT write Tamil, Telugu, Malayalam, Kannada, Bengali, Gujarati, or Punjabi words in voice_script or caption! "
+        "Facts: Rs. 1,500 for 2 hrs (24 x 5-min clips), Rs. 750/hr, WFH, Rs. 0 fee, 18+, no exp, new contributors only. "
         "CRITICAL: Max 3-6 punchy words per visual field! Max 5 hashtags! Natural conversational voice_script (contractions, ellipses ..., friendly chai-chat tone). "
         "Strict JSON with keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
     ) or make_default_dhwani_spec(next_lang)
@@ -574,6 +575,7 @@ def run_issue(title, body):
     ts = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
     spec = gemini_json(
         f"Create 1 viral 5-beat Instagram Reel storyboard for YantraQ AI (@yantraq.ai) fulfilling:\nTITLE: {title}\nBODY: {body}\n"
+        "LANGUAGE RULE: ALL voice_script, screen text, and captions MUST be in English only (tiny light Hinglish allowed only if requested; no other regional languages). "
         "Max 3-6 words per screen field, ZERO transcript walls, max 5 hashtags, humanized conversational voice_script. "
         "Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, pillar, language, voice_script, caption, suggested_song. Zero em-dashes."
     ) or make_default_dhwani_spec("Marathi")
