@@ -20,11 +20,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install ffmpeg, Noto Indic fonts, Pillow
+      - name: Install ffmpeg, Noto Indic fonts, Pillow, edge-tts
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
-          pip install --quiet pillow
+          pip install --quiet pillow edge-tts
 
       - name: Render Tamil, Kannada, Bengali Clean Pack
         run: python cloud_engine/render_tn_kn_bn_pack.py
