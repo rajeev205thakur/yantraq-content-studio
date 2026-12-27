@@ -21,6 +21,7 @@ import math
 import os
 import subprocess
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont
 
@@ -431,32 +432,146 @@ def save_data(d):
         json.dump(d, f, indent=2, ensure_ascii=False)
 
 
+def _parse_rss(url, source_name, limit=4):
+    items = []
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 YantraQ-Research/1.0"})
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        xml_bytes = resp.read()
+    root = ET.fromstring(xml_bytes)
+    for el in root.findall(".//item")[:limit]:
+        title = clean_text((el.findtext("title") or "").strip())
+        link = (el.findtext("link") or "").strip()
+        if title:
+            items.append({"source": source_name, "title": title[:160], "url": link})
+    if not items:
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        for el in root.findall(".//a:entry", ns)[:limit]:
+            title = clean_text((el.findtext("a:title", "", ns) or "").strip())
+            lnk = el.find("a:link", ns)
+            link = (lnk.attrib.get("href", "") if lnk is not None else "").strip()
+            if title:
+                items.append({"source": source_name, "title": title[:160], "url": link})
+    return items
+
+
+def fetch_live_intel():
+    """Fetches real same-day AI news, open-source papers/repos, OpenAI updates & viral Reels/ad hooks (100% free, zero API keys!)."""
+    news_items, hook_items = [], []
+    rss_news = [
+        ("Hugging Face Blog", "https://huggingface.co/blog/feed.xml", 4),
+        ("OpenAI News", "https://openai.com/news/rss.xml", 4),
+        ("arXiv Speech/NLP", "https://rss.arxiv.org/rss/cs.CL", 3),
+        ("Google News AI India", "https://news.google.com/rss/search?q=India+AI+OR+OpenAI+OR+open+source+LLM&hl=en-IN&gl=IN&ceid=IN:en", 5),
+    ]
+    for nm, url, lim in rss_news:
+        try:
+            got = _parse_rss(url, nm, lim)
+            news_items.extend(got)
+            print(f"[INTEL] {nm}: {len(got)} items")
+        except Exception as e:
+            print(f"[INTEL WARN] {nm}: {e}")
+
+    # Hugging Face Daily Papers (free live JSON API!)
+    try:
+        req = urllib.request.Request("https://huggingface.co/api/daily_papers?limit=5", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            papers = json.loads(resp.read().decode("utf-8"))
+        for p in papers[:5]:
+            t = clean_text((p.get("title") or "").strip())
+            pid = (p.get("paper") or {}).get("id", "")
+            if t:
+                news_items.append({"source": "HF Daily Papers", "title": t[:160], "url": f"https://huggingface.co/papers/{pid}" if pid else "https://huggingface.co/papers"})
+        print(f"[INTEL] HF Daily Papers: {min(5, len(papers))} items")
+    except Exception as e:
+        print(f"[INTEL WARN] HF Daily Papers: {e}")
+
+    # GitHub Top Recent Open-Source AI/LLM Repos (free public API!)
+    try:
+        since = (datetime.now(IST) - timedelta(days=14)).strftime("%Y-%m-%d")
+        gh_url = f"https://api.github.com/search/repositories?q=topic:llm+pushed:>{since}&sort=stars&order=desc&per_page=5"
+        req = urllib.request.Request(gh_url, headers={"User-Agent": "YantraQ-Research/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            repos = json.loads(resp.read().decode("utf-8")).get("items", [])
+        for r in repos[:5]:
+            nm = r.get("full_name", "")
+            desc = clean_text((r.get("description") or "")[:90])
+            if nm:
+                news_items.append({"source": "GitHub Open-Source AI", "title": f"{nm}: {desc}", "url": r.get("html_url", "")})
+        print(f"[INTEL] GitHub AI Repos: {min(5, len(repos))} items")
+    except Exception as e:
+        print(f"[INTEL WARN] GitHub AI Repos: {e}")
+
+    # Viral Instagram Reels Hooks, Creative Ads & AI Marketing Trends
+    try:
+        hook_items.extend(_parse_rss(
+            "https://news.google.com/rss/search?q=Instagram+Reels+viral+hooks+OR+AI+video+ads+marketing&hl=en-IN&gl=IN&ceid=IN:en",
+            "Reels & Ad Trends", 5
+        ))
+        print(f"[INTEL] Reels & Ad Trends: {len(hook_items)} items")
+    except Exception as e:
+        print(f"[INTEL WARN] Reels & Ad Trends: {e}")
+
+    # Deduplicate by title
+    seen, clean_news = set(), []
+    for it in news_items:
+        key = it["title"].lower()[:45]
+        if key not in seen:
+            seen.add(key)
+            clean_news.append(it)
+    return clean_news[:18], hook_items[:5]
+
+
 def run_research():
     d = load_data()
+    live_news, hook_trends = fetch_live_intel()
+    d["live_intel"] = live_news[:12]
     existing = [x.get("title", "") for x in d.get("research", [])]
     prompt = (
-        "You are a viral Instagram Reels researcher for YantraQ AI (@yantraq.ai, Indian AI data & voice company). "
-        "Suggest 2 fresh 2026 Reel ideas (1 AI/tech news + 1 playful Indian regional meme/POV or remote hiring hook). "
-        f"Avoid repeating: {existing[-10:]}. "
-        "Strict JSON: {\"ideas\": [{\"score\": 88-98, \"category\": \"...\", \"title\": \"...\", \"angle\": \"1-line hook\", \"source\": \"Public / Open-Source AI\"}]}. "
-        "Zero em-dashes or en-dashes."
+        "You are a viral Instagram Reels & AI Intelligence researcher for YantraQ AI (@yantraq.ai, Indian AI data & voice company). "
+        "Using ONLY the REAL LIVE HEADLINES and REELS/AD TRENDS below, create:\n"
+        "1) 3 scored post/Reel ideas (real news, credit exact source & URL! Never invent fake stats).\n"
+        "2) 2 fresh viral 1.5-second Reel hook formulas we can reuse to make better ads/Reels.\n\n"
+        f"LIVE NEWS & OPEN-SOURCE ITEMS:\n{json.dumps(live_news[:12], ensure_ascii=False)}\n\n"
+        f"REELS & AD TRENDS:\n{json.dumps(hook_trends[:5], ensure_ascii=False)}\n\n"
+        f"Avoid repeating: {existing[:8]}.\n"
+        "Strict JSON: {\"ideas\": [{\"score\": 88-98, \"category\": \"...\", \"title\": \"...\", \"angle\": \"1-line punchy hook\", \"source\": \"exact source name + URL\"}], \"hooks\": [\"hook formula 1\", \"hook formula 2\"]}. Zero em-dashes, zero exact rupee prices."
     )
     out = gemini_json(prompt)
+    ts = datetime.now(IST).strftime("%Y%m%d_%H%M")
     if out and out.get("ideas"):
-        ts = datetime.now(IST).strftime("%Y%m%d_%H%M")
-        for idx, idea in enumerate(out["ideas"][:2]):
+        for idx, idea in enumerate(out["ideas"][:3]):
             d.setdefault("research", []).insert(0, {
                 "id": f"res_{ts}_{idx}",
                 "date": datetime.now(IST).strftime("%Y-%m-%d"),
-                "score": int(idea.get("score", 90)),
+                "score": int(idea.get("score", 91)),
                 "category": clean_text(idea.get("category", "AI & Tech")),
-                "title": clean_text(idea.get("title", "AI Trend")),
+                "title": clean_text(idea.get("title", "AI Update")),
                 "angle": clean_text(idea.get("angle", "")),
-                "source": clean_text(idea.get("source", "Public AI Trend")),
+                "source": clean_text(idea.get("source", "Live Open-Source Feed")),
                 "status": "idea",
             })
-        d["research"] = d["research"][:25]
-        save_data(d)
+    elif live_news:
+        # Always store real live items even if Gemini text hits a momentary limit!
+        for idx, it in enumerate(live_news[:3]):
+            d.setdefault("research", []).insert(0, {
+                "id": f"res_{ts}_{idx}",
+                "date": datetime.now(IST).strftime("%Y-%m-%d"),
+                "score": 90,
+                "category": it["source"],
+                "title": it["title"],
+                "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+                "source": f"{it['source']} | {it['url']}",
+                "status": "idea",
+            })
+    if out and out.get("hooks"):
+        for hk in out["hooks"][:2]:
+            hc = clean_text(hk)
+            if hc and hc not in d.setdefault("reel_hooks_bank", []):
+                d["reel_hooks_bank"].insert(0, hc)
+        d["reel_hooks_bank"] = d["reel_hooks_bank"][:20]
+    d["research"] = d.get("research", [])[:30]
+    save_data(d)
+    print(f"[RESEARCH] Updated live radar ({len(live_news)} headlines, {len(hook_trends)} ad/reel trends)")
 
 
 def make_default_dhwani_spec(lang):
@@ -502,11 +617,15 @@ def run_daily():
     ts = now_ist.strftime("%Y%m%d_%H%M")
     all8_done = os.path.isfile(os.path.join(ROOT, ".gemini_pack2_done")) and os.path.isfile(os.path.join(ROOT, ".gemini_pack3_done"))
 
-    # 1. DAILY: Generate 2 fresh AI / Research / Global Tech Update Feed Posts (1080x1350 PNG)
+    # 1. DAILY: Pull REAL live open-source/AI/OpenAI/Reels intel & create 2 verified Feed Posts (1080x1350 PNG)
+    live_news, hook_trends = fetch_live_intel()
+    hooks_bank = d.get("reel_hooks_bank", [])[:5]
     batch_prompt = (
         "You are a sharp editorial researcher for YantraQ AI (@yantraq.ai, Indian AI data & language company). "
-        "Suggest 2 genuinely interesting, verified, eye-opening AI / research / global tech updates for today (English, short, engaging, GenZ-friendly). "
-        "STRICT RULES: NO exact rupee amounts, NO AI/voice model badges on cards, max 5 hashtags per caption, short pointed captions (3-5 crisp lines), zero em-dashes or en-dashes. "
+        "Using the REAL LIVE HEADLINES & HOOK TRENDS below, create 2 verified, eye-opening AI / research / global tech update Feed Posts for today (English, short, engaging, GenZ-friendly). "
+        f"LIVE HEADLINES:\n{json.dumps(live_news[:10], ensure_ascii=False)}\n\n"
+        f"VIRAL REEL & AD HOOK BANK:\n{json.dumps(hooks_bank + [h.get('title','') for h in hook_trends[:3]], ensure_ascii=False)}\n\n"
+        "STRICT RULES: Cite the exact real source in each caption, NO hallucinated stats, NO exact rupee amounts, NO AI/voice model badges on cards, max 5 hashtags per caption, short pointed captions (3-5 crisp lines), zero em-dashes or en-dashes. "
         "Strict JSON: {\"posts\": [{\"title\":\"...\",\"badge\":\"2-3 WORDS\",\"hook_big\":\"3-5 WORDS\",\"stat_big\":\"SHORT STAT\",\"sub_short\":\"4-7 WORDS\",\"caption\":\"...\",\"source\":\"...\",\"suggested_song\":\"...\"}]}"
     )
     batch = gemini_json(batch_prompt) or {
@@ -563,8 +682,10 @@ def run_daily():
     # 2. EVERY 3 DAYS (ONLY after all 8 Dhwani V2 languages complete!): 1 ~40s Informational Gemini Reel
     if all8_done and (now_ist.timetuple().tm_yday % 3 == 0):
         ai_spec = gemini_json(
-            "Create 1 engaging ~38-42s informational Instagram Reel storyboard about a trending global AI, research, or Indic tech topic for India. "
-            "RULES: Max 3-6 punchy words per visual field (ZERO walls of text!). Short pointed caption, max 5 hashtags, zero exact rupee figures, zero AI model names on screen, natural conversational voice_script (say 'YantraQ AI' once clearly). "
+            "Create 1 engaging ~38-42s informational Instagram Reel storyboard based on the freshest headline below, using one of our proven viral hook formulas! "
+            f"FRESH HEADLINES:\n{json.dumps(live_news[:6], ensure_ascii=False)}\n"
+            f"HOOK FORMULAS:\n{json.dumps(hooks_bank[:4], ensure_ascii=False)}\n"
+            "RULES: Max 3-6 punchy words per visual field (ZERO walls of text!). Short pointed caption with real source credit, max 5 hashtags, zero exact rupee figures, zero AI model names on screen, natural conversational voice_script (say 'YantraQ AI' once clearly). "
             "Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
         )
         if ai_spec:
