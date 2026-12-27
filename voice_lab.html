@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#031B44">
+<title>YantraQ AI | Human Voice Lab</title>
+<style>
+  :root{--navy:#031B44;--royal:#15468A;--orange:#F97902;--ice:#F5F8FD;--sky:#E4EDF9;--line:#CEDCEF;--slate:#465C7C;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:var(--navy);background:linear-gradient(180deg,#fff 0%,var(--ice) 45%,var(--sky) 100%);min-height:100vh;padding-bottom:44px}
+  header{background:#fff;border-bottom:2px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:30px}
+  .btitle{font-weight:800;font-size:15px}
+  .bsub{font-size:11px;color:var(--slate)}
+  .bsub em{color:var(--orange);font-family:Georgia,serif}
+  .back{text-decoration:none;background:var(--navy);color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .intro{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:14px}
+  .grp{font-size:16px;margin:20px 2px 10px;color:var(--royal)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(3,27,68,.06)}
+  .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .cname{font-weight:800;font-size:15.5px}
+  .cvibe{font-size:12px;color:var(--slate);margin-top:2px}
+  .pill{background:#FFEFE0;color:var(--orange);font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px}
+  audio{width:100%;margin-bottom:10px}
+  .pick{width:100%;border:0;background:var(--orange);color:#fff;padding:10px;border-radius:11px;font-weight:800;font-size:13px;cursor:pointer}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/yq_mark_transparent.png" alt="YantraQ AI">
+    <div>
+      <div class="btitle">YantraQ AI Voice Lab</div>
+      <div class="bsub">Google Gemini Natural Voices &bull; <em>The Geometry of Possibility.</em></div>
+    </div>
+  </div>
+  <a class="back" href="index.html">Studio</a>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <b>Compare real human Google Gemini voices side-by-side!</b> Every sample uses natural emotional acting prompts + proper <b>YantraQ AI</b> pronunciation, zero robotic tone, and zero exact prices. Listen, then tap <b>Select This Voice</b> and paste the choice to Antigravity so we re-render BOTH Reels in your favorite voice!
+  </div>
+  <h2 class="grp">English (All 8 Languages)</h2>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Male #1: Charon</div>
+                  <div class="cvibe">Warm, calm, trustworthy elder-bro founder tone</div>
+                </div>
+                <span class="pill">Charon</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/en_male_charon.mp3"></audio>
+              <button class="pick" onclick="copyPick('Male #1: Charon (Charon)')">Select This Voice</button>
+            </div>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Male #2: Puck</div>
+                  <div class="cvibe">Friendly, upbeat, smiling GenZ creator energy</div>
+                </div>
+                <span class="pill">Puck</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/en_male_puck.mp3"></audio>
+              <button class="pick" onclick="copyPick('Male #2: Puck (Puck)')">Select This Voice</button>
+            </div>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Male #3: Orus</div>
+                  <div class="cvibe">Deep, confident, crisp studio narrator</div>
+                </div>
+                <span class="pill">Orus</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/en_male_orus.mp3"></audio>
+              <button class="pick" onclick="copyPick('Male #3: Orus (Orus)')">Select This Voice</button>
+            </div>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Female #1: Sulafat</div>
+                  <div class="cvibe">Warm, smiling, natural chai-chat creator</div>
+                </div>
+                <span class="pill">Sulafat</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/en_female_sulafat.mp3"></audio>
+              <button class="pick" onclick="copyPick('Female #1: Sulafat (Sulafat)')">Select This Voice</button>
+            </div>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Female #2: Aoede</div>
+                  <div class="cvibe">Bright, breezy, engaging conversational voice</div>
+                </div>
+                <span class="pill">Aoede</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/en_female_aoede.mp3"></audio>
+              <button class="pick" onclick="copyPick('Female #2: Aoede (Aoede)')">Select This Voice</button>
+            </div><h2 class="grp">Gujarati Special (Homemaker & Ladies)</h2>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Gujarati Female #1: Sulafat</div>
+                  <div class="cvibe">Warm, homely, affectionate Gujarati sister tone</div>
+                </div>
+                <span class="pill">Sulafat</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/gu_female_sulafat.mp3"></audio>
+              <button class="pick" onclick="copyPick('Gujarati Female #1: Sulafat (Sulafat)')">Select This Voice</button>
+            </div>
+            <div class="card">
+              <div class="ctop">
+                <div>
+                  <div class="cname">Gujarati Female #2: Leda</div>
+                  <div class="cvibe">Cheerful, soft, youthful smiling Gujarati</div>
+                </div>
+                <span class="pill">Leda</span>
+              </div>
+              <audio controls preload="none" src="voice_lab/gu_female_leda.mp3"></audio>
+              <button class="pick" onclick="copyPick('Gujarati Female #2: Leda (Leda)')">Select This Voice</button>
+            </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function copyPick(name){
+  const msg = "Use this YantraQ AI voice: " + name;
+  navigator.clipboard?.writeText(msg);
+  const t = document.getElementById('toast');
+  t.textContent = "Copied: " + msg;
+  t.style.display = 'block';
+  setTimeout(()=>t.style.display='none', 2600);
+}
+</script>
+</body>
+</html>
