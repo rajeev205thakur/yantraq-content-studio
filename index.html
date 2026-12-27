@@ -272,9 +272,11 @@ function renderMain(){
     return;
   }
   rv.style.display='none'; g.style.display='grid';
-  const ps = DATA.posts.filter(p=>FILTER==='all'?true:p.status===FILTER);
+  const allMatched = DATA.posts.filter(p=>FILTER==='all'?true:p.status===FILTER);
+  const ps = (FILTER==='pending') ? allMatched.slice(0, 4) : allMatched;
   if(!ps.length){ g.innerHTML=`<div class="panel" style="grid-column:1/-1;text-align:center"><b>No items in "${FILTER}".</b></div>`; return; }
-  g.innerHTML = ps.map(p=>{
+  const qBanner = (FILTER==='pending') ? `<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:6px 4px 2px;font-size:12.5px;color:var(--slate)"><span><b>Showing ${ps.length} of ${allMatched.length} ready posts</b> (Mark Live or Reject to bring in the next one!)</span>${allMatched.length < 4 ? '<span style="color:var(--orange);font-weight:700">Refills daily at 10 AM IST</span>' : ''}</div>` : '';
+  g.innerHTML = qBanner + ps.map(p=>{
     const hasBoth = !!p.reel_media && !p.media.endsWith('.mp4');
     const mode = VIEW_MODE[p.id] || (p.media.endsWith('.mp4') ? 'reel' : 'post');
     const src = (mode==='reel' && p.reel_media) ? p.reel_media : p.media;
