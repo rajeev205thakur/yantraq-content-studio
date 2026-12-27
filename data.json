@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T13:12:00+05:30",
+  "updated_at": "2026-12-27T15:30:00+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -178,6 +178,36 @@
       "title": "AI4Bharat x NVIDIA: Scaling Open Indic Datasets & Evaluation Benchmarks Across 22 Languages",
       "angle": "Contributor pride post: Show why clean human audio recordings power real Indian AI breakthroughs.",
       "source": "Public Press Release / AI4Bharat",
+      "status": "idea"
+    },
+    {
+      "id": "res_bhashini_voicera_11b_2026",
+      "date": "2026-12-27",
+      "score": 95,
+      "category": "Voice AI | Positive Impact",
+      "title": "BHASHINI Crosses 11B Inferences & Launches VoicERA Across 23 Spoken Languages",
+      "angle": "Reel hook: '11 billion AI interactions, aur zero English pressure.' Show how VoicERA + BHASHINI bring voice-first AI for farming, education, and citizen services to 23 Indian voice languages and 36 text languages.",
+      "source": "PIB / MeitY & Digital India BHASHINI",
+      "status": "idea"
+    },
+    {
+      "id": "res_indic_adherence_arxiv_2026",
+      "date": "2026-12-27",
+      "score": 92,
+      "category": "arXiv NLP | GenZ AI Tip",
+      "title": "arXiv 2612.37846: Why Prompting in Hindi or Tamil Beats Asking AI in English",
+      "angle": "Practical GenZ prompt hack: Stop typing 'reply in Hindi' inside an English prompt. New Dec 2026 arXiv research across 6 Indic languages shows bigger open-weight models still slip on scripts, while native-language prompts boost adherence.",
+      "source": "arXiv:2612.37846 (cs.CL)",
+      "status": "idea"
+    },
+    {
+      "id": "res_hf_local_voice_stack_2026",
+      "date": "2026-12-27",
+      "score": 90,
+      "category": "Open-Source AI | Hugging Face",
+      "title": "Run a 100% Private Voice AI Agent Locally with Hugging Face speech-to-speech & Qwen3-TTS",
+      "angle": "GenZ dev & privacy Reel: Skip paid cloud voice APIs. Stack Silero VAD + Qwen3-ASR or Parakeet TDT + Qwen3-TTS locally so your voice stays on your own machine.",
+      "source": "Hugging Face / GitHub (huggingface/speech-to-speech)",
       "status": "idea"
     }
   ]
