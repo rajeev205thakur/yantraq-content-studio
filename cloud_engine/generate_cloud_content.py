@@ -456,35 +456,36 @@ def run_research():
 
 
 def make_default_dhwani_spec(lang):
-    hk_badge, hk_big = "HIRING NOW!", f"Speak {lang}.\nGet Paid!"
+    hk_badge, hk_big = "NO ENGLISH NEEDED!", f"Speak {lang}.\nEarn From Home!"
     return {
-        "title": f"Project Dhwani V2: {lang} Viral Reel & Cover",
+        "title": f"Project Dhwani V2: {lang} Hiring Reel (No Price)",
         "badge": hk_badge,
         "hook_big": hk_big,
-        "stat_label": "PAID REMOTE GIG",
-        "stat_big": "Rs. 1,500",
-        "sub_short": f"2 hrs in {lang} from home",
-        "chips": ["Rs. 750 / hour", "24 clips x 5 min", "Phone or laptop"],
-        "trust": ["Rs. 0 Registration Fee", "No experience needed", "New contributors only"],
-        "cta_headline": "Comment VOICE",
+        "stat_label": "PAID REMOTE WORK",
+        "stat_big": "Attractive Pay",
+        "sub_short": f"Just your {lang} voice",
+        "chips": ["Any simple topic", "Zero registration fee", "More projects coming"],
+        "trust": ["No English required", "No experience needed", "New contributors only"],
+        "cta_headline": "Full Details Inside!",
         "cta_label": "APPLY | LINK IN BIO",
         "voice_script": (
-            f"Wait... did you know speaking {lang} can literally pay you fifteen hundred rupees from home? "
-            f"Yep, Project Dhwani V2 at Yantra Q A I is open right now! "
-            f"Just twenty four chill five minute voice clips on your phone... no studio mic, no experience, and zero registration fee. "
-            f"Fresh contributors only, slots are tight! Comment voice or tap the link in bio to apply. "
-            f"The Geometry of Possibility."
+            f"Don't know fluent English? No problem at all! "
+            f"If you speak {lang}, you can record simple everyday topics right from home with Yantra Q A I. "
+            f"Attractive pay, zero registration fee, and perfect for homemakers, students, and freelancers! "
+            f"Plus, we keep launching more simple paid projects too. "
+            f"New contributors only, tap the link in bio to fill the short form and get all details!"
         ),
         "caption": (
-            f"Wait... your {lang} voice can earn Rs. 1,500 from home. (Zero fees, no experience needed.)\n\n"
+            f"Don't know English? No problem at all! Speak {lang} on any simple everyday topic from home.\n\n"
             f"Project Dhwani V2 by YantraQ AI:\n"
-            f"- 24 voice clips x 5 mins (2 hrs total)\n"
-            f"- Rs. 750 / approved hour (Rs. 1,500 total)\n"
-            f"- 18+ | Silent room + phone or laptop\n"
-            f"- New contributors only (no V1 paid CBs)\n\n"
-            f"Comment VOICE or tap Link in Bio to apply:\n{APPLY_URL}\n\n"
+            f"- Simple solo voice recording on your phone\n"
+            f"- Attractive pay rate (full details inside the form!)\n"
+            f"- Ideal for homemakers, students, freelancers & gig workers (18+)\n"
+            f"- Zero registration fee | No experience needed\n"
+            f"- New contributors only | More simple paid projects coming too!\n\n"
+            f"Fill the short form via Link in Bio:\n{APPLY_URL}\n\n"
             f"The Geometry of Possibility.\n\n"
-            f"#ProjectDhwani #{lang} #WorkFromHomeIndia #IndicAI #YantraQAI"
+            f"#ProjectDhwani #{lang} #WorkFromHomeIndia #NoEnglishNeeded #YantraQAI"
         ),
         "suggested_song": f"Trending {lang} Indie Lo-Fi (Keep Original Voice 100%, Music 12%)",
     }
@@ -537,13 +538,13 @@ def run_daily():
         "reel_media": ai_mp4,
     })
 
-    # 2. Dhwani V2 Regional Viral Reel
+    # 2. Dhwani V2 Regional Viral Reel (ZERO direct prices! No-English-Needed Hook!)
     dh_spec = gemini_json(
-        f"Create 1 viral 25-32s Instagram hiring Reel storyboard for Project Dhwani V2 targeting native {next_lang} speakers in India. "
-        "LANGUAGE RULE (STRICT): Voice script, on-screen text, and caption MUST be in ENGLISH ONLY (light Hinglish in Latin script allowed sparingly). Do NOT write Tamil, Telugu, Malayalam, Kannada, Bengali, Gujarati, or Punjabi words in voice_script or caption! "
-        "Facts: Rs. 1,500 for 2 hrs (24 x 5-min clips), Rs. 750/hr, WFH, Rs. 0 fee, 18+, no exp, new contributors only. "
-        "CRITICAL: Max 3-6 punchy words per visual field! Max 5 hashtags! Natural conversational voice_script (contractions, ellipses ..., friendly chai-chat tone). "
-        "Strict JSON with keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
+        f"Create 1 viral 28-36s Instagram hiring Reel storyboard for Project Dhwani V2 targeting native {next_lang} speakers in India (homemakers, housewives, students, freelancers, gig workers). "
+        "CRITICAL NO-PRICE RULE: NEVER mention Rs. 1,500, 1500, Rs. 750, 750, or ANY exact rupee/money figure! Say 'Attractive Pay Rate', 'Full details inside the form', and mention 'We keep launching more simple paid remote projects too!' "
+        "HERO HOOK: 'Don't know English? No problem at all! Just speak your own mother tongue on any simple everyday topic!' "
+        f"LANGUAGE RULE: voice_script should use warm natural {next_lang} (or light conversational blend) ONLY for single-language hiring, while on-screen screen text uses crisp Romanized {next_lang}/English (max 3-6 words per beat, ZERO Unicode matra breaks!). Zero registration fee, 18+, no experience, new contributors only. "
+        "Max 5 hashtags! Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, voice_script, caption, suggested_song. Zero em-dashes."
     ) or make_default_dhwani_spec(next_lang)
 
     dh_cover = f"media/v2_{ts}_{next_lang.lower()}_cover.png"
@@ -575,10 +576,11 @@ def run_issue(title, body):
     ts = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
     spec = gemini_json(
         f"Create 1 viral 5-beat Instagram Reel storyboard for YantraQ AI (@yantraq.ai) fulfilling:\nTITLE: {title}\nBODY: {body}\n"
-        "LANGUAGE RULE: ALL voice_script, screen text, and captions MUST be in English only (tiny light Hinglish allowed only if requested; no other regional languages). "
-        "Max 3-6 words per screen field, ZERO transcript walls, max 5 hashtags, humanized conversational voice_script. "
+        "CRITICAL NO-PRICE RULE: NEVER mention Rs. 1,500, 1500, Rs. 750, or exact payout amounts publicly! Use 'Attractive Pay Rate' + 'Full details inside the form' + 'More simple paid projects coming!'. "
+        "Emphasize 'No English needed! Speak your own mother tongue on any simple topic!' when hiring. "
+        "On-screen text MUST be Roman/Latin script (max 3-6 words per beat, ZERO transcript walls, max 5 hashtags). "
         "Strict JSON keys: title, badge, hook_big, stat_label, stat_big, sub_short, chips (3 items), trust (3 items), cta_headline, cta_label, pillar, language, voice_script, caption, suggested_song. Zero em-dashes."
-    ) or make_default_dhwani_spec("Marathi")
+    ) or make_default_dhwani_spec("Gujarati")
     cover = f"media/req_{ts}_cover.png"
     mp4 = f"media/req_{ts}.mp4"
     render_viral_5beat_reel(os.path.join(ROOT, mp4), os.path.join(ROOT, cover), spec)
