@@ -1,0 +1,16 @@
+{
+  "name": "YantraQ AI Content Studio",
+  "short_name": "YQ Studio",
+  "description": "Mobile Approval & Download Hub for @yantraq.ai Instagram & LinkedIn content.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F8FD",
+  "theme_color": "#031B44",
+  "icons": [
+    {
+      "src": "assets/yq_favicon_180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
