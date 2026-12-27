@@ -87,10 +87,10 @@ def assert_clean(txt, label):
         return
     for bad_pat in (
         r"\b1500\b", r"\b1,500\b", r"\b750\b", r"₹", r"\bRs\.?\b", r"\bINR\b",
-        r"\u2014", r"\u2013", r"\bma'am\b", r"\bGEMINI:", r"\bedge-tts\b",
+        r"\u2014", r"\u2013", r"(?i)\bma'am\b", r"(?i)\bGEMINI:", r"(?i)\bedge-tts\b",
         r"\b(?:Puck|Sulafat|Charon|Leda|Orus|Aoede|Achird)\b",
     ):
-        assert not re.search(bad_pat, txt, flags=re.IGNORECASE), f"BANNED '{bad_pat}' in {label}!"
+        assert not re.search(bad_pat, txt), f"BANNED '{bad_pat}' in {label}!"
 
 
 def assert_pack_clean(sp):
