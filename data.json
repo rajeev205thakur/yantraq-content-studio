@@ -1,8 +1,38 @@
 {
-  "updated_at": "2026-12-27T13:12:00+05:30",
+  "updated_at": "2026-12-27T14:24:15+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "auto_20261227_1422_marathi",
+      "date": "2026-12-27",
+      "title": "Project Dhwani V2: Calling Marathi Native Speakers",
+      "format": "Post PNG + Voiced Reel MP4",
+      "pillar": "Dhwani V2 Hiring",
+      "language": "Marathi",
+      "status": "pending",
+      "source": "Official YantraQ AI Opening",
+      "cta_url": "https://docs.google.com/forms/d/e/1FAIpQLSdIkQbZfQaARcAkXzswgrTYOD4grGOp3AL5zRblXzD8YNvqQw/viewform?usp=sharing",
+      "suggested_song": "Marathi Indie Acoustic / Lo-Fi Beat (Instagram Audio)",
+      "caption": "Your Marathi voice can help build AI that understands India.\n\nProject Dhwani V2 | WFH | Rs. 1,500 for 2 hrs (Rs. 750/hr) | 18+ | New contributors only.\n\nApply: https://docs.google.com/forms/d/e/1FAIpQLSdIkQbZfQaARcAkXzswgrTYOD4grGOp3AL5zRblXzD8YNvqQw/viewform?usp=sharing\n\nThe Geometry of Possibility.\n#ProjectDhwani #Marathi #WorkFromHome #YantraQAI",
+      "media": "media/auto_20261227_1422_marathi.png",
+      "reel_media": "media/auto_20261227_1422_marathi.mp4"
+    },
+    {
+      "id": "auto_20261227_1422_ai",
+      "date": "2026-12-27",
+      "title": "Daily AI Insight (2026-12-27): Why Voice AI Needs Real Humans",
+      "format": "Post PNG + Voiced Reel MP4",
+      "pillar": "AI & Tech Insight",
+      "language": "English",
+      "status": "pending",
+      "source": "Gemini Cloud Studio",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Minimal Ambient Tech Beat (Instagram Audio)",
+      "caption": "Why real human voices still beat synthetic audio.\n\nClean natural speech teaches AI accents, emotion, and real-world clarity.\n\nFollow @yantraq.ai for daily AI updates!\n\nThe Geometry of Possibility.\n#AIUpdates #VoiceAI #IndicAI #TechIndia #YantraQAI",
+      "media": "media/auto_20261227_1422_ai.png",
+      "reel_media": "media/auto_20261227_1422_ai.mp4"
+    },
     {
       "id": "2026-12-27_dhwani-v2-voiced-reel",
       "date": "2026-12-27",
