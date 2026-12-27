@@ -22,8 +22,10 @@ permissions:
 jobs:
   generate-content:
     runs-on: ubuntu-latest
-    # Security gate: Issue triggers ONLY run for repo owner rajeev205thakur
-    if: github.event_name != 'issues' || github.actor == 'rajeev205thakur'
+    # Security + Routing gate:
+    # - Issue triggers ONLY run for repo owner rajeev205thakur
+    # - Skip [BROWSER UPLOAD OK] issues so they stay OPEN for the PC browser uploader instead of generating a duplicate Reel!
+    if: github.event_name != 'issues' || (github.actor == 'rajeev205thakur' && !startsWith(github.event.issue.title, '[BROWSER UPLOAD OK]'))
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YANTRAQ_GEMINI_VOICE: Sulafat
