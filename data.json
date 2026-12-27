@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T23:09:06+05:30",
+  "updated_at": "2026-12-28T04:54:22+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -140,6 +140,36 @@
     }
   ],
   "research": [
+    {
+      "id": "res_20261228_0454_2",
+      "date": "2026-12-28",
+      "score": 90,
+      "category": "Enterprise AI & Finance",
+      "title": "The New ChatGPT for Financial Services Gets Smarter with GPT-6.3 Astra",
+      "angle": "Financial data analysis is entering a hyper-intelligent automated era.",
+      "source": "OpenAI News (https://openai.com/index/chatgpt-financial-services-updates)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261228_0454_1",
+      "date": "2026-12-28",
+      "score": 92,
+      "category": "Multimodal AI & Robotics",
+      "title": "Adding Segmentation and Text-Free Pointing to vLLM for Molmo 3",
+      "angle": "Watch AI point and understand visual spaces instantly without text prompts.",
+      "source": "Hugging Face Blog (https://huggingface.co/blog/allenai/molmo3-vllm)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261228_0454_0",
+      "date": "2026-12-28",
+      "score": 95,
+      "category": "AI Infrastructure & Performance",
+      "title": "4.5x Faster LFM3 on Laptops with DFlash2 Drafters",
+      "angle": "Stop waiting for slow local AI models. Liquid AI just cracked the speed barrier.",
+      "source": "Hugging Face Blog (https://huggingface.co/blog/LiquidAI/lfm3-dflash2)",
+      "status": "idea"
+    },
     {
       "id": "res_20261227_2309_2",
       "date": "2026-12-27",
@@ -364,6 +394,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Big brands are secretly using this exact AI trend before anyone else catches on.",
+    "If your current AI workflow still takes more than 2 seconds, you are losing.",
     "Everyone is sleeping on [Topic], but this changes everything for [Audience].",
     "What happens when you give an AI total control over [Topic]? Watch this.",
     "We tested the new open AI model everyone is whispering about, and the results broke the internet...",
