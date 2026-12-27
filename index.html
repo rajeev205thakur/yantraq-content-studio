@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031B44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YQ Studio">
+<link rel="apple-touch-icon" href="assets/yq_favicon_180.png">
+<link rel="icon" type="image/png" href="assets/yq_favicon_180.png">
+<link rel="manifest" href="manifest.json">
+<title>YantraQ AI | Mobile Content Studio</title>
+<style>
+  :root{
+    --navy:#031B44; --royal:#15468A; --orange:#F97902; --orange-soft:#FFEFE0;
+    --ice:#F5F8FD; --sky:#E4EDF9; --line:#CEDCEF; --slate:#465C7C; --ok:#0F8A5F; --err:#B43728;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{
+    margin:0; font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif; color:var(--navy);
+    background:linear-gradient(180deg,#FFFFFF 0%,var(--ice) 42%,var(--sky) 100%);
+    min-height:100vh; padding-bottom:44px;
+  }
+  header{
+    background:rgba(255,255,255,.96); border-bottom:2px solid var(--line);
+    padding:12px 16px; position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand img{height:32px}
+  .vdiv{width:2px; height:24px; background:var(--orange)}
+  .btitle{font-weight:800; font-size:15px; line-height:1.15}
+  .bsub{font-size:11px; color:var(--slate)}
+  .bsub em{color:var(--orange); font-family:Georgia,serif}
+  .pill-top{
+    padding:6px 11px; border-radius:999px; font-size:11px; font-weight:700;
+    background:#E6F6EF; color:var(--ok); border:1px solid #B5E4CF; white-space:nowrap;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:14px 14px 36px}
+  .cloud-note{
+    background:#fff; border:1px solid var(--line); border-left:5px solid var(--ok);
+    border-radius:14px; padding:11px 14px; font-size:12.5px; line-height:1.4; margin-bottom:14px;
+  }
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:8px; margin-bottom:14px}
+  .scard{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px}
+  .snum{font-size:21px; font-weight:800; line-height:1.1}
+  .snum.o{color:var(--orange)} .snum.g{color:var(--ok)} .snum.r{color:var(--err)} .snum.b{color:var(--royal)}
+  .slbl{font-size:10.5px; color:var(--slate); margin-top:3px}
+  .toolbar{display:flex; gap:7px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; -webkit-overflow-scrolling:touch}
+  .ftab{
+    white-space:nowrap; flex-shrink:0; border:1px solid var(--line); background:#fff; color:var(--slate);
+    padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  .ftab.active{background:var(--orange); color:#fff; border-color:var(--orange)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px}
+  @media(max-width:640px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:0 6px 20px rgba(3,27,68,.06);
+  }
+  .media-box{
+    background:#EDF3FB; display:flex; align-items:center; justify-content:center;
+    max-height:460px; overflow:hidden; border-bottom:1px solid var(--line);
+  }
+  .media-box img,.media-box video{width:100%; max-height:460px; object-fit:contain; display:block}
+  .sw-row{display:flex; gap:6px; padding:8px 12px; background:#F2F6FC; border-bottom:1px solid var(--line)}
+  .sw-btn{
+    flex:1; padding:7px 10px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    font-size:12px; font-weight:700; color:var(--royal); cursor:pointer;
+  }
+  .sw-btn.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .cbody{padding:14px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .meta-row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .meta{font-size:10.5px; color:var(--orange); font-weight:700; text-transform:uppercase; letter-spacing:.4px}
+  .badge{
+    padding:3px 10px; border-radius:999px; font-size:10px; font-weight:800;
+    letter-spacing:.5px; text-transform:uppercase; color:#fff; background:var(--orange);
+  }
+  .badge.published{background:var(--royal)}
+  .badge.unpublished{background:var(--err)}
+  .badge.pending{background:var(--ok)}
+  .ctitle{font-size:16px; font-weight:800; line-height:1.28}
+  label.fld{font-size:11.5px; font-weight:700; color:var(--royal); display:block; margin-bottom:3px}
+  .song-input{
+    width:100%; padding:9px 11px; border:1px solid #F3C396; border-radius:11px;
+    font-family:inherit; font-size:12.5px; font-weight:600; background:var(--orange-soft); color:var(--navy);
+  }
+  textarea{
+    width:100%; min-height:118px; border:1px solid var(--line); border-radius:12px;
+    padding:10px 11px; font-family:inherit; font-size:12.5px; line-height:1.42;
+    background:#F9FBFF; color:var(--navy); resize:vertical;
+  }
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  .btn{
+    padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:#fff;
+    color:var(--navy); font-weight:700; font-size:12.5px; cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; justify-content:center; gap:4px; flex:1; min-width:92px;
+  }
+  .btn.save{background:var(--orange-soft); border-color:var(--orange); color:var(--orange)}
+  .btn.pub{background:var(--ok); border-color:var(--ok); color:#fff; flex:1.3}
+  .btn.rej{background:#FDF1EF; border-color:#EFC5BF; color:var(--err)}
+  .panel{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px}
+  .res-card{border:1px solid var(--line); border-radius:14px; padding:13px; background:#F9FBFF; margin-top:10px}
+  .res-score{display:inline-block; background:var(--navy); color:#fff; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px}
+  .toast{
+    position:fixed; bottom:18px; left:50%; transform:translate(-50%,14px);
+    background:var(--navy); color:#fff; padding:11px 18px; border-radius:999px;
+    font-size:12.5px; font-weight:700; opacity:0; transition:.2s; pointer-events:none;
+    z-index:99; max-width:92vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  footer{text-align:center; padding:22px 14px; color:var(--slate); font-size:12px}
+  footer em{color:var(--orange); font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/yq_mark_transparent.png" alt="YantraQ AI">
+    <div class="vdiv"></div>
+    <div>
+      <div class="btitle">YQ Content Studio</div>
+      <div class="bsub">@yantraq.ai &bull; <em>The Geometry of Possibility.</em></div>
+    </div>
+  </div>
+  <span class="pill-top">24x7 CLOUD LIVE</span>
+</header>
+
+<div class="wrap">
+  <div class="cloud-note" id="cloud-info">
+    <b>Works anywhere on 4G/5G/Wi-Fi (no PC needed!):</b> Edit caption &amp; song, tap <b>PNG / Reel MP4</b> to download, post on Instagram with native trending audio, then tap <b>Mark Live</b> or <b>Reject</b> (moves to Unpublished). Tip: tap <b>Add to Home Screen</b> to install as an app!
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <div id="radar-view" style="display:none"></div>
+</div>
+
+<footer>
+  <b>YantraQ AI Private Limited</b> &bull; <em>The Geometry of Possibility.</em><br>
+  Last cloud sync: <span id="sync-ts">Today</span> &bull; No Facebook Page needed.
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY = 'yq_studio_state_v1';
+let DATA = null, FILTER = 'pending', VIEW_MODE = {};
+
+function getState(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } }
+function saveState(st){ localStorage.setItem(LS_KEY, JSON.stringify(st)); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
+
+async function init(){
+  const res = await fetch('data.json?t=' + Date.now());
+  DATA = await res.json();
+  document.getElementById('sync-ts').textContent = (DATA.updated_at||'Today').slice(0,16).replace('T',' ');
+  const st = getState();
+  DATA.posts = DATA.posts.map(p => {
+    const ov = st[p.id] || {};
+    return {
+      ...p,
+      status: ov.status || p.status || 'pending',
+      caption: ov.caption !== undefined ? ov.caption : p.caption,
+      suggested_song: ov.suggested_song !== undefined ? ov.suggested_song : p.suggested_song,
+    };
+  });
+  renderAll();
+}
+
+function renderAll(){ renderStats(); renderTabs(); renderMain(); }
+
+function renderStats(){
+  const ps = DATA.posts;
+  const c = (s)=>ps.filter(x=>x.status===s).length;
+  const days = (c('pending')/2).toFixed(1);
+  document.getElementById('stats').innerHTML = `
+    <div class="scard"><div class="snum o">${c('pending')}</div><div class="slbl">Ready Buffer (${days}d)</div></div>
+    <div class="scard"><div class="snum b">${c('published')}</div><div class="slbl">Published</div></div>
+    <div class="scard"><div class="snum r">${c('unpublished')}</div><div class="slbl">Unpublished</div></div>
+    <div class="scard"><div class="snum">${(DATA.research||[]).length}</div><div class="slbl">AI Ideas</div></div>
+  `;
+}
+
+function renderTabs(){
+  const defs = [['pending','Ready Buffer'],['published','Published'],['unpublished','Unpublished'],['all','All'],['radar','AI Radar']];
+  document.getElementById('tabs').innerHTML = defs.map(([k,l])=>
+    `<button class="ftab ${FILTER===k?'active':''}" onclick="FILTER='${k}';renderAll()">${l}</button>`
+  ).join('');
+}
+
+function toggleMedia(id,mode){ VIEW_MODE[id]=mode; renderMain(); }
+
+function renderMain(){
+  const g=document.getElementById('grid'), rv=document.getElementById('radar-view');
+  if(FILTER==='radar'){
+    g.style.display='none'; rv.style.display='block';
+    rv.innerHTML = `<div class="panel"><h2 style="margin:0 0 6px;font-size:17px">AI &amp; Indic Tech Research Radar</h2>
+      ${(DATA.research||[]).map(i=>`
+        <div class="res-card">
+          <span class="res-score">SCORE ${i.score}/100</span>
+          <b style="margin-left:8px;font-size:11.5px;color:var(--orange)">${i.category}</b>
+          <div style="font-size:15.5px;font-weight:800;margin-top:5px">${i.title}</div>
+          <div style="font-size:12.5px;color:var(--slate);margin-top:4px">${i.angle}</div>
+          <div style="font-size:11px;color:#6B80A0;margin-top:5px">Source: ${i.source}</div>
+        </div>`).join('')}
+    </div>`;
+    return;
+  }
+  rv.style.display='none'; g.style.display='grid';
+  const ps = DATA.posts.filter(p=>FILTER==='all'?true:p.status===FILTER);
+  if(!ps.length){ g.innerHTML=`<div class="panel" style="grid-column:1/-1;text-align:center"><b>No items in "${FILTER}".</b></div>`; return; }
+  g.innerHTML = ps.map(p=>{
+    const hasBoth = !!p.reel_media && !p.media.endsWith('.mp4');
+    const mode = VIEW_MODE[p.id] || (p.media.endsWith('.mp4') ? 'reel' : 'post');
+    const src = (mode==='reel' && p.reel_media) ? p.reel_media : p.media;
+    const isVid = src.endsWith('.mp4');
+    const med = isVid ? `<video controls playsinline preload="metadata" src="${src}"></video>` : `<img src="${src}" alt="${p.title}">`;
+    const sw = hasBoth ? `<div class="sw-row">
+      <button class="sw-btn ${mode==='post'?'active':''}" onclick="toggleMedia('${p.id}','post')">Post PNG</button>
+      <button class="sw-btn ${mode==='reel'?'active':''}" onclick="toggleMedia('${p.id}','reel')">Watch Reel MP4</button>
+    </div>` : '';
+    const rdl = p.reel_media ? `<a class="btn save" download href="${p.reel_media}">Reel MP4</a>` : '';
+    const restore = p.status==='unpublished' ? `<button class="btn" onclick="setStatus('${p.id}','pending')">Restore</button>` : '';
+    return `<div class="card">
+      <div class="media-box">${med}</div>
+      ${sw}
+      <div class="cbody">
+        <div class="meta-row">
+          <span class="meta">${p.pillar} &bull; ${p.language}</span>
+          <span class="badge ${p.status}">${p.status==='pending'?'ready':p.status}</span>
+        </div>
+        <div class="ctitle">${p.title}</div>
+        <div>
+          <label class="fld">Suggested Song / Reel Audio (editable)</label>
+          <input class="song-input" id="song-${p.id}" value="${(p.suggested_song||'').replace(/"/g,'&quot;')}">
+        </div>
+        <div>
+          <label class="fld">Caption &amp; Hashtags (editable)</label>
+          <textarea id="cap-${p.id}">${(p.caption||'').replace(/</g,'&lt;')}</textarea>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="copyCap('${p.id}')">Copy Caption</button>
+          <button class="btn" onclick="saveEdits('${p.id}')">Save</button>
+          <a class="btn save" download href="${p.media}">${p.media.endsWith('.mp4')?'MP4':'PNG'}</a>
+          ${rdl}
+        </div>
+        <div class="row">
+          <button class="btn pub" onclick="setStatus('${p.id}','published')">Mark Live</button>
+          <button class="btn rej" onclick="setStatus('${p.id}','unpublished')">Reject</button>
+          ${restore}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveEdits(id){
+  const st = getState();
+  const p = DATA.posts.find(x=>x.id===id);
+  const cap = document.getElementById('cap-'+id).value;
+  const song = document.getElementById('song-'+id).value;
+  p.caption = cap; p.suggested_song = song;
+  st[id] = { ...(st[id]||{}), caption: cap, suggested_song: song, status: p.status };
+  saveState(st);
+  toast('Saved on your phone!');
+}
+
+function setStatus(id, status){
+  const st = getState();
+  const p = DATA.posts.find(x=>x.id===id);
+  const cap = document.getElementById('cap-'+id).value;
+  const song = document.getElementById('song-'+id).value;
+  p.status = status; p.caption = cap; p.suggested_song = song;
+  st[id] = { status, caption: cap, suggested_song: song, updated: new Date().toISOString() };
+  saveState(st);
+  toast(status==='published' ? 'Moved to Published!' : status==='unpublished' ? 'Rejected -> Unpublished!' : 'Restored to Ready!');
+  renderAll();
+}
+
+async function copyCap(id){
+  const txt = document.getElementById('cap-'+id).value;
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ const el=document.getElementById('cap-'+id); el.select(); document.execCommand('copy'); }
+  toast('Caption copied!');
+}
+
+init();
+</script>
+</body>
+</html>
