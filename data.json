@@ -1,8 +1,38 @@
 {
-  "updated_at": "2026-12-27T14:24:15+05:30",
+  "updated_at": "2026-12-27T14:37:17+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "v2_20261227_1434_tamil",
+      "date": "2026-12-27",
+      "title": "Project Dhwani V2 Tamil Hiring",
+      "format": "Viral 5-Beat Voiced Reel + Cover",
+      "pillar": "Dhwani V2 Hiring",
+      "language": "Tamil",
+      "status": "pending",
+      "source": "Official YantraQ AI Opening",
+      "cta_url": "https://docs.google.com/forms/d/e/1FAIpQLSdIkQbZfQaARcAkXzswgrTYOD4grGOp3AL5zRblXzD8YNvqQw/viewform?usp=sharing",
+      "suggested_song": "Upbeat Tamil Kuthu Lofi Beat",
+      "caption": "Make money while sipping your chai! Project Dhwani V2 is hiring native Tamil speakers for a super simple WFH gig. Rs. 1500 for just 2 hours of audio work. Zero fees and zero experience needed. 18+ only and strictly for new contributors.\n\nDM 'DHWANI' right now to apply!\n\n#ProjectDhwani #TamilJobs #WorkFromHome #EarnMoneyOnline #TamilGig",
+      "media": "media/v2_20261227_1434_tamil_cover.png",
+      "reel_media": "media/v2_20261227_1434_tamil.mp4"
+    },
+    {
+      "id": "v2_20261227_1434_ai",
+      "date": "2026-12-27",
+      "title": "AI Fact (2026-12-27): Why Human Voices Win",
+      "format": "Viral 5-Beat Voiced Reel + Cover",
+      "pillar": "AI & Tech Insight",
+      "language": "English",
+      "status": "pending",
+      "source": "YantraQ V2 Viral Cloud Engine",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Chill Lo-Fi Tech Beat (Original Voice 100%, Music 12%)",
+      "caption": "Why some AI voices still sound robotic (and how real Indian speakers fix it).\n\nNatural pauses, warmth, and local dialects cannot be faked by synthetic text.\n\nFollow @yantraq.ai for daily AI drops!\n\nThe Geometry of Possibility.\n\n#IndicAI #VoiceAI #AIUpdates #TechIndia #YantraQAI",
+      "media": "media/v2_20261227_1434_ai_cover.png",
+      "reel_media": "media/v2_20261227_1434_ai.mp4"
+    },
     {
       "id": "auto_20261227_1422_marathi",
       "date": "2026-12-27",
