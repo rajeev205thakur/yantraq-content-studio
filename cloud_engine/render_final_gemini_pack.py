@@ -725,7 +725,7 @@ PACKS = [
         ),
         "title": "FINAL #3 MALAYALAM SPECIAL (Gemini Aoede): English Ariyille? Scene Illa!",
         "post_badge": "MALAYALAM SPECIAL  |  VEETTIL WFH",
-        "post_title": "English Ariyille?\nOru Scene Um Illa!",
+        "post_title": "English Ariyille?\nScene Illa!",
         "post_hook": "Ningalude swantham Malayalam bhashayil simple topic samsarichal mathi!",
         "post_sub": "Project Dhwani V2 vazhi veettil irunnu phone il mathram cheyyavunna saralamaya paid voice recording kaam!",
         "post_cards": [
@@ -738,7 +738,7 @@ PACKS = [
         "post_info_body": "Comment MALAYALAM cheyyu allel bio il ulla Google Form ippo thanne fill cheyyu! Malayalam samsarikkunna friends nu share cheyyu.",
         "cover_badge": "ENGLISH ARIYILLE?",
         "cover_hook": "Oru Scene\nUm Illa!",
-        "cover_pill": "Fakt Malayalam!",
+        "cover_pill": "Malayalam Mathram!",
         "cover_sub": "Attractive Pay  |  Zero Fee",
         "cover_sub2": "Homemakers | Students | Freelancers",
         "intro_line1": "Malayalam Voice Project",
