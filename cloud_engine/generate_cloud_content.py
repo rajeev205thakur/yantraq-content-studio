@@ -80,23 +80,25 @@ def clean_text(s):
 def gemini_json(prompt):
     if not GEMINI_KEY:
         return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7},
     }
-    req = urllib.request.Request(
-        url, data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"}, method="POST"
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            d = json.loads(resp.read().decode("utf-8"))
-        txt = d["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(txt)
-    except Exception as e:
-        print(f"[WARN] Gemini text call failed: {e}")
-        return None
+    for model in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
+        req = urllib.request.Request(
+            url, data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                d = json.loads(resp.read().decode("utf-8"))
+            txt = d["candidates"][0]["content"]["parts"][0]["text"]
+            print(f"[GEMINI] Text OK via {model}")
+            return json.loads(txt)
+        except Exception as e:
+            print(f"[WARN] Gemini text ({model}) failed: {e}")
+    return None
 
 
 def gemini_tts_to_wav(text, out_wav, mood="warm, upbeat, and natural like chatting with a friend"):
@@ -247,7 +249,7 @@ def render_post_png(out_path, badge, headline, body, cta="FOLLOW @yantraq.ai"):
     img.convert("RGB").save(out_path, "PNG", optimize=True)
 
 
-def render_voiced_reel(out_mp4, badge, headline, voice_script, cta="APPLY | LINK IN BIO"):
+def render_voiced_reel(out_mp4, badge, headline, voice_script, cta="APPLY | LINK IN BIO", display_body=""):
     tmp = out_mp4 + ".tmp"
     os.makedirs(tmp, exist_ok=True)
     voice_wav = os.path.join(tmp, "voice.wav")
@@ -300,7 +302,8 @@ def render_voiced_reel(out_mp4, badge, headline, voice_script, cta="APPLY | LINK
         d.rounded_rectangle([84, 420, W - 84, 1340], radius=36, fill=WHITE, outline=LINE_BLUE, width=3)
         if t < dur * 0.72:
             draw_wrapped(d, headline, find_font("bold", 64), NAVY, 128, 520, W - 256, gap=16, align="center")
-            draw_wrapped(d, voice_script[:220], find_font("reg", 31), SLATE, 136, 860, W - 272, gap=12, align="center")
+            shown = (display_body or voice_script).strip()
+            draw_wrapped(d, shown, find_font("reg", 31), SLATE, 136, 860, W - 272, gap=12, align="center")
         else:
             lw2 = int(logo.size[0] * (112 / logo.size[1]))
             img.paste(logo.resize((lw2, 112), Image.Resampling.LANCZOS), ((W - lw2) // 2, 540), logo.resize((lw2, 112), Image.Resampling.LANCZOS))
@@ -403,7 +406,7 @@ def run_daily():
     ai_png = f"media/auto_{slug_ts}_ai.png"
     ai_mp4 = f"media/auto_{slug_ts}_ai.mp4"
     render_post_png(os.path.join(ROOT, ai_png), clean_text(ai_spec["badge"]), clean_text(ai_spec["headline"]), clean_text(ai_spec["body"]))
-    render_voiced_reel(os.path.join(ROOT, ai_mp4), clean_text(ai_spec["badge"]), clean_text(ai_spec["headline"]), clean_text(ai_spec["voice_script"]), "FOLLOW @yantraq.ai")
+    render_voiced_reel(os.path.join(ROOT, ai_mp4), clean_text(ai_spec["badge"]), clean_text(ai_spec["headline"]), clean_text(ai_spec["voice_script"]), "FOLLOW @yantraq.ai", clean_text(ai_spec["body"]))
 
     d["posts"].insert(0, {
         "id": f"auto_{slug_ts}_ai",
@@ -439,7 +442,7 @@ def run_daily():
     dh_png = f"media/auto_{slug_ts}_{next_lang.lower()}.png"
     dh_mp4 = f"media/auto_{slug_ts}_{next_lang.lower()}.mp4"
     render_post_png(os.path.join(ROOT, dh_png), clean_text(dh_spec["badge"]), clean_text(dh_spec["headline"]), clean_text(dh_spec["body"]), "APPLY | LINK IN BIO")
-    render_voiced_reel(os.path.join(ROOT, dh_mp4), clean_text(dh_spec["badge"]), clean_text(dh_spec["headline"]), clean_text(dh_spec["voice_script"]), "APPLY | LINK IN BIO")
+    render_voiced_reel(os.path.join(ROOT, dh_mp4), clean_text(dh_spec["badge"]), clean_text(dh_spec["headline"]), clean_text(dh_spec["voice_script"]), "APPLY | LINK IN BIO", clean_text(dh_spec["body"]))
 
     d["posts"].insert(0, {
         "id": f"auto_{slug_ts}_{next_lang.lower()}",
@@ -486,7 +489,7 @@ def run_issue(title, body):
     png_rel = f"media/req_{slug_ts}.png"
     mp4_rel = f"media/req_{slug_ts}.mp4"
     render_post_png(os.path.join(ROOT, png_rel), clean_text(spec["badge"]), clean_text(spec["headline"]), clean_text(spec["body"]), clean_text(spec.get("cta", "FOLLOW @yantraq.ai")))
-    render_voiced_reel(os.path.join(ROOT, mp4_rel), clean_text(spec["badge"]), clean_text(spec["headline"]), clean_text(spec["voice_script"]), clean_text(spec.get("cta", "FOLLOW @yantraq.ai")))
+    render_voiced_reel(os.path.join(ROOT, mp4_rel), clean_text(spec["badge"]), clean_text(spec["headline"]), clean_text(spec["voice_script"]), clean_text(spec.get("cta", "FOLLOW @yantraq.ai")), clean_text(spec["body"]))
     d["posts"].insert(0, {
         "id": f"req_{slug_ts}",
         "date": today,
