@@ -97,6 +97,11 @@
     display:inline-flex; align-items:center; justify-content:center; gap:4px; flex:1; min-width:92px;
   }
   .btn.save{background:var(--orange-soft); border-color:var(--orange); color:var(--orange)}
+  .chg-box{
+    width:100%; min-height:62px; border:1px dashed var(--royal); border-radius:10px;
+    padding:8px 10px; font-family:inherit; font-size:12px; background:#F6F9FE; color:var(--navy); resize:vertical;
+  }
+  .btn.chg{background:#EDF4FC; border-color:var(--royal); color:var(--royal)}
   .btn.pub{background:var(--ok); border-color:var(--ok); color:#fff; flex:1.1}
   .btn.brw{background:var(--royal); border-color:var(--royal); color:#fff; flex:1.1}
   .btn.rej{background:#FDF1EF; border-color:#EFC5BF; color:var(--err); flex:.9}
@@ -141,7 +146,7 @@
 
 <div class="wrap">
   <div class="cloud-note" id="cloud-info">
-    <b>3 Simple Actions Per Card:</b> (1) <b>Self Post</b> = Download &amp; step-by-step guide to upload yourself, (2) <b>Browser Upload</b> = Give permission to Antigravity &amp; see exactly what it will do, (3) <b>Reject</b> = Moves directly to <b>Rejected</b>. Works anywhere 24x7!
+    <b>Review &amp; Sign-Off Only (No Direct Upload Here):</b> Check video &amp; caption, write any changes needed, then tap <b>OK - Self Upload</b>, <b>OK for Browser</b> (publishes when you open browser!), or <b>Reject</b>.
   </div>
   <div class="stats" id="stats"></div>
   <div class="toolbar" id="tabs"></div>
@@ -195,7 +200,7 @@ function renderStats(){
 }
 
 function renderTabs(){
-  const defs = [['pending','Ready Buffer'],['browser_approved','Browser Allowed'],['published','Published'],['rejected','Rejected'],['ask','Ask Antigravity'],['radar','AI Radar'],['all','All']];
+  const defs = [['pending','Ready Review'],['browser_approved','OK for Browser'],['published','OK - Self Upload'],['rejected','Rejected'],['ask','Ask Antigravity'],['radar','AI Radar'],['all','All']];
   document.getElementById('tabs').innerHTML = defs.map(([k,l])=>
     `<button class="ftab ${FILTER===k?'active':''}" onclick="FILTER='${k}';renderAll()">${l}</button>`
   ).join('');
@@ -213,12 +218,23 @@ function authorizeBrowser(id){
   st[id] = { status:'browser_approved', caption: cap, suggested_song: song, updated: new Date().toISOString() };
   saveState(st);
   toast('Browser permission granted! Action log saved.');
-  const title = `[BROWSER UPLOAD OK] ${p.title.slice(0,55)}`;
-  const body = `Approved for Antigravity browser upload to @yantraq.ai!\n\nPost ID: ${p.id}\nSong Note: ${song}\nCaption:\n${cap}`;
+  const title = `[OK FOR BROWSER] ${p.title.slice(0,55)}`;
+  const body = `OK for browser upload to @yantraq.ai when Rajeev opens browser!\n\nPost ID: ${p.id}\nSong Note: ${song}\nCaption:\n${cap}`;
   const ghUrl = 'https://github.com/rajeev205thakur/yantraq-content-studio/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
   OPEN_GUIDE[id] = 'browser';
   window.open(ghUrl, '_blank');
   renderAll();
+}
+
+function sendChanges(id){
+  const p = DATA.posts.find(x=>x.id===id);
+  const note = (document.getElementById('chg-'+id).value||'').trim();
+  if(!note){ toast('Write what change you want first!'); return; }
+  const title = `[CHANGES NEEDED] ${p.id}: ${note.slice(0,48)}`;
+  const body = `Requested changes for existing draft:\n\nPost ID: ${p.id}\nTitle: ${p.title}\nChanges Requested:\n${note}`;
+  const ghUrl = 'https://github.com/rajeev205thakur/yantraq-content-studio/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  window.open(ghUrl, '_blank');
+  toast('Opening change request queue! Tap Submit once.');
 }
 
 function toggleMedia(id,mode){ VIEW_MODE[id]=mode; renderMain(); }
@@ -325,29 +341,17 @@ function renderMain(){
     </div>` : '';
     const rdl = p.reel_media ? `<a class="btn save" download href="${p.reel_media}">Reel MP4</a>` : '';
     const restore = (p.status==='rejected' || p.status==='unpublished' || p.status==='browser_approved') ? `<button class="btn" onclick="setStatus('${p.id}','pending')">Restore</button>` : '';
-    const badgeLbl = p.status==='pending' ? 'ready' : p.status==='browser_approved' ? 'browser ok' : (p.status==='unpublished' ? 'rejected' : p.status);
+    const badgeLbl = p.status==='pending' ? 'review' : p.status==='browser_approved' ? 'ok for browser' : p.status==='published' ? 'ok self' : (p.status==='unpublished' ? 'rejected' : p.status);
     const guideKind = OPEN_GUIDE[p.id];
     const selfGuide = guideKind==='self' ? `<div class="guide-box self">
-      <b>Self Post Steps (When Posting Yourself):</b>
-      <ol>
-        <li>Tap <b>PNG</b> or <b>Reel MP4</b> above to save the file to your phone.</li>
-        <li>Tap <b>Copy Caption</b> (zero exact prices, Link in Bio CTA ready!).</li>
-        <li>Open Instagram <b>@yantraq.ai</b> &rarr; tap <b>+</b> &rarr; choose Reel or Post.</li>
-        <li>Optional: add trending audio at <b>8-12% volume</b> (keep original Gemini voice at 100%).</li>
-        <li>Paste caption, pick Cover frame, tap <b>Share</b>, then tap <b>Mark Published</b> below!</li>
-      </ol>
-      <button class="btn pub" style="width:100%" onclick="setStatus('${p.id}','published')">Done! Mark Published</button>
+      <b>Marked: OK - Self Upload</b><br>
+      You can download the file &amp; copy caption above to post anytime from your phone.
+      <div class="row" style="margin-top:6px"><button class="btn pub" onclick="setStatus('${p.id}','published')">Confirm OK - Self Upload</button></div>
     </div>` : '';
     const brwGuide = guideKind==='browser' ? `<div class="guide-box">
-      <b>Browser Permission: What Antigravity Will Do:</b>
-      <ol>
-        <li>Stage approved Reel MP4 + Cover PNG into the secure browser upload box.</li>
-        <li>Open your already-signed-in <b>@yantraq.ai</b> Instagram tab.</li>
-        <li>Click <b>Create &rarr; Select Reel</b>, pick <b>9:16 Original</b> aspect ratio.</li>
-        <li>Paste your exact approved caption, check cover &amp; zero price rule, click <b>Share</b>.</li>
-        <li>Verify it appears on the <b>@yantraq.ai</b> grid and report back live status!</li>
-      </ol>
-      <button class="btn brw" style="width:100%" onclick="authorizeBrowser('${p.id}')">Confirm &amp; Log Browser Permission</button>
+      <b>Marked: OK for Browser</b><br>
+      This queues <code>[OK FOR BROWSER]</code> safely. Whenever you open your browser tab with Antigravity, say <b>"post karo"</b> and it will publish cleanly!
+      <div class="row" style="margin-top:6px"><button class="btn brw" onclick="authorizeBrowser('${p.id}')">Confirm OK for Browser</button></div>
     </div>` : '';
     return `<div class="card">
       <div class="media-box">${med}</div>
@@ -359,22 +363,25 @@ function renderMain(){
         </div>
         <div class="ctitle">${p.title}</div>
         <div>
-          <label class="fld">Suggested Song / Reel Audio (editable)</label>
+          <label class="fld">Suggested Song / Audio Note (optional)</label>
           <input class="song-input" id="song-${p.id}" value="${(p.suggested_song||'').replace(/"/g,'&quot;')}">
         </div>
         <div>
-          <label class="fld">Caption &amp; Hashtags (editable)</label>
+          <label class="fld">Caption Check (edit if needed)</label>
           <textarea id="cap-${p.id}">${(p.caption||'').replace(/</g,'&lt;')}</textarea>
+        </div>
+        <div>
+          <label class="fld">Changes Needed? (optional instruction)</label>
+          <textarea class="chg-box" id="chg-${p.id}" placeholder="Example: Shorten caption, fix pronunciation of word X, change hook..."></textarea>
         </div>
         <div class="row">
           <button class="btn" onclick="copyCap('${p.id}')">Copy Caption</button>
+          <button class="btn chg" onclick="sendChanges('${p.id}')">Send Changes</button>
           <button class="btn" onclick="saveEdits('${p.id}')">Save</button>
-          <a class="btn save" download href="${p.media}">${p.media.endsWith('.mp4')?'MP4':'PNG'}</a>
-          ${rdl}
         </div>
         <div class="row">
-          <button class="btn pub" onclick="toggleGuide('${p.id}','self')">Self Post</button>
-          <button class="btn brw" onclick="toggleGuide('${p.id}','browser')">Browser OK</button>
+          <button class="btn pub" onclick="toggleGuide('${p.id}','self')">OK - Self Upload</button>
+          <button class="btn brw" onclick="toggleGuide('${p.id}','browser')">OK for Browser</button>
           <button class="btn rej" onclick="setStatus('${p.id}','rejected')">Reject</button>
           ${restore}
         </div>
