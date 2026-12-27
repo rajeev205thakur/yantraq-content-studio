@@ -212,61 +212,81 @@ def compute_rms_per_frame(wav_path, fps):
     return [min(1.0, v / (mx * 0.72)) for v in rms] if mx > 0 else rms
 
 
-def synth_voice(text, voice, lang_note, mood, out_wav):
-    assert GEMINI_KEY, "GEMINI_API_KEY missing!"
-    prompt = (
-        "### AUDIO PROFILE: Real Human Creator for YantraQ AI\n"
-        f"{lang_note}\n\n"
-        f"{PRON_GUIDE}\n\n"
-        "### DIRECTOR'S ACTING NOTES:\n"
-        f"- Persona & Emotion: {mood}\n"
-        "- Sound 100% real, human, warm, and unscripted, like a genuine creator talking to a friend.\n"
-        "- Natural breathing pauses at commas/ellipses, subtle smile, relaxed rhythm.\n"
-        "- NEVER sound robotic, monotone, formal, or salesy. Do NOT speak bracketed cues aloud.\n\n"
-        "### TRANSCRIPT:\n"
-        f"{text}"
+EDGE_FALLBACK = {
+    "tamil": ("ta-IN-ValluvarNeural", "+4%", "+0Hz"),
+    "kannada": ("kn-IN-SapnaNeural", "+3%", "+1Hz"),
+    "bengali": ("bn-IN-BashkarNeural", "+3%", "+0Hz"),
+}
+
+
+def synth_voice(text, voice, lang_note, mood, out_wav, theme_key="tamil"):
+    af = (
+        "highpass=f=80,equalizer=f=220:width_type=q:w=1.2:g=1.6,"
+        "equalizer=f=3400:width_type=q:w=1.4:g=1.5,"
+        "acompressor=threshold=-20dB:ratio=2.2:attack=15:release=150"
     )
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
-        },
-    }
-    last_err = None
-    for attempt in range(5):
-        try:
-            req = urllib.request.Request(
-                TTS_URL, data=json.dumps(body).encode("utf-8"),
-                headers={"Content-Type": "application/json"}, method="POST"
-            )
-            with urllib.request.urlopen(req, timeout=85) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-            tmp_pcm = out_wav + ".pcm"
-            with open(tmp_pcm, "wb") as f:
-                f.write(pcm)
-            af = (
-                "highpass=f=80,equalizer=f=220:width_type=q:w=1.2:g=1.6,"
-                "equalizer=f=3400:width_type=q:w=1.4:g=1.5,"
-                "acompressor=threshold=-20dB:ratio=2.2:attack=15:release=150"
-            )
-            subprocess.run([
-                "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-                "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
-            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            os.remove(tmp_pcm)
-            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", out_wav],
-                               capture_output=True, text=True, check=True)
-            dur = float(json.loads(r.stdout)["format"]["duration"])
-            print(f"[TTS OK] dur={dur:.2f}s")
-            return dur
-        except Exception as e:
-            last_err = e
-            wait_s = 12 * (attempt + 1)
-            print(f"[TTS RETRY {attempt+1}] {e} (sleeping {wait_s}s)")
-            time.sleep(wait_s)
-    raise last_err
+    if GEMINI_KEY:
+        prompt = (
+            "### AUDIO PROFILE: Real Human Creator for YantraQ AI\n"
+            f"{lang_note}\n\n"
+            f"{PRON_GUIDE}\n\n"
+            "### DIRECTOR'S ACTING NOTES:\n"
+            f"- Persona & Emotion: {mood}\n"
+            "- Sound 100% real, human, warm, and unscripted, like a genuine creator talking to a friend.\n"
+            "- Natural breathing pauses at commas/ellipses, subtle smile, relaxed rhythm.\n"
+            "- NEVER sound robotic, monotone, formal, or salesy. Do NOT speak bracketed cues aloud.\n\n"
+            "### TRANSCRIPT:\n"
+            f"{text}"
+        )
+        body = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+            },
+        }
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(
+                    TTS_URL, data=json.dumps(body).encode("utf-8"),
+                    headers={"Content-Type": "application/json"}, method="POST"
+                )
+                with urllib.request.urlopen(req, timeout=85) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                pcm = base64.b64decode(data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+                tmp_pcm = out_wav + ".pcm"
+                with open(tmp_pcm, "wb") as f:
+                    f.write(pcm)
+                subprocess.run([
+                    "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
+                    "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
+                ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                os.remove(tmp_pcm)
+                r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", out_wav],
+                                   capture_output=True, text=True, check=True)
+                dur = float(json.loads(r.stdout)["format"]["duration"])
+                print(f"[TTS OK] {theme_key} primary dur={dur:.2f}s")
+                return dur, "primary"
+            except Exception as e:
+                print(f"[TTS WARN] {theme_key} attempt {attempt+1}: {e}")
+                if attempt == 0:
+                    time.sleep(22)
+
+    # Graceful native regional neural fallback (when free-tier 429 limit hit!)
+    import asyncio, edge_tts
+    ev, rate, pitch = EDGE_FALLBACK[theme_key]
+    tmp_mp3 = out_wav + ".mp3"
+    async def _run():
+        await edge_tts.Communicate(text, ev, rate=rate, pitch=pitch).save(tmp_mp3)
+    asyncio.run(_run())
+    subprocess.run(["ffmpeg", "-y", "-i", tmp_mp3, "-af", af, "-ar", "48000", "-ac", "2", out_wav],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    os.remove(tmp_mp3)
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", out_wav],
+                       capture_output=True, text=True, check=True)
+    dur = float(json.loads(r.stdout)["format"]["duration"])
+    print(f"[TTS FALLBACK OK] {theme_key} native dur={dur:.2f}s")
+    return dur, "fallback"
 
 
 def build_mixed_audio(voice_wav, dur, out_m4a):
@@ -698,7 +718,7 @@ def main():
         cov_png = os.path.join(MEDIA, f"{sp['id']}_cover.png")
         out_mp4 = os.path.join(MEDIA, f"{sp['id']}.mp4")
 
-        dur = synth_voice(sp["script"], sp["voice"], sp["lang_note"], sp["mood"], v_wav)
+        dur, _ = synth_voice(sp["script"], sp["voice"], sp["lang_note"], sp["mood"], v_wav, sp["theme"])
         total = build_mixed_audio(v_wav, dur, a_m4a)
         render_post(sp, post_png)
         render_cover(sp, cov_png)
