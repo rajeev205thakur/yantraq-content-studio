@@ -1,8 +1,38 @@
 {
-  "updated_at": "2026-12-28T18:18:55+05:30",
+  "updated_at": "2026-12-28T19:03:04+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "daily_20261228_1902_p2",
+      "date": "2026-12-28",
+      "title": "Agentic Microduck Control",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Cyberpunk Synthwave Beat",
+      "caption": "From simple text prompts straight to physical action in robotics is happening right now. Agentic control of Microduck in Isaac Sim and Jetson Orin Nano proves edge agents are evolving fast. Dive into the breakdown today.\n\nSource: Hugging Face Blog\n\n#YantraQAI #Robotics #JetsonOrin #AgenticAI #FutureTech",
+      "media": "media/daily_20261228_1902_post2.png",
+      "reel_media": ""
+    },
+    {
+      "id": "daily_20261228_1902_p1",
+      "date": "2026-12-28",
+      "title": "LFM3 Mobile Speed",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Upbeat Tech Lofi",
+      "caption": "Lately we tested the new speed upgrades on everyday devices and the workflow change is massive. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters changes everything. Check the source for the drop.\n\nSource: Hugging Face Blog\n\n#YantraQAI #EdgeAI #TechNews #MobileAI #ArtificialIntelligence",
+      "media": "media/daily_20261228_1902_post1.png",
+      "reel_media": ""
+    },
     {
       "id": "2026-12-27_dhwani-v2-all8-noprice-en",
       "date": "2026-12-27",
