@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T04:54:22+05:30",
+  "updated_at": "2026-12-28T09:39:19+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -140,6 +140,36 @@
     }
   ],
   "research": [
+    {
+      "id": "res_20261228_0939_2",
+      "date": "2026-12-28",
+      "score": 90,
+      "category": "Creative AI & Animation",
+      "title": "Animating Worlds with OpenAI",
+      "angle": "From static text prompts to fully simulated 3D environments: what this means for next-gen creative workflows.",
+      "source": "OpenAI News - https://openai.com/index/animating-worlds",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261228_0939_1",
+      "date": "2026-12-28",
+      "score": 92,
+      "category": "AI Performance & Hardware",
+      "title": "How to Run AI Workloads on Mixed GPUs Quickly and Affordably",
+      "angle": "Stop wasting budget on uniform clusters. Here is how teams are cutting cloud inference costs using mixed hardware.",
+      "source": "IBM Research - https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aQXU2djF5UjRFc3FCdDlhNjM0YkdtdEI0MmE4aWEwbjlvZnBHUGptVXFXaTdybkxkMm5rekVFYVc2bUxHd3plc0prTzllalhJb1BkM3U2SDNqZ2xXLVRrb2NmdmU5Zw?oc=5",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261228_0939_0",
+      "date": "2026-12-28",
+      "score": 95,
+      "category": "GenAI & Marketing Trend",
+      "title": "How the Vandalur Tiger Sparked a GenAI Moment-Marketing Wave",
+      "angle": "Why local businesses using AI-generated reels are seeing 10x higher organic reach overnight.",
+      "source": "Exchange4Media - https://news.google.com/rss/articles/CBMivgFBVV95cUxQdWo4WElUcmF4a29fR25wUTNPQlV0ckh6UXdKMlBIRzlZUV80LTVqRnZaZjhQUXZJNUtld3llYS1DMnNYaEZGdDktaG1jUnJzdEtoYzJiLXEtWjNWbWdMR2VISGszNk50aHlsWFA0MUlJZlNHd2pSR1VxZ0Vka29FQzRCalBWNEdOS01vSTFRLXRMMEFVOHh4R2p2aUNXY1BQZjlMN1huODBuaS1xRnhJN1FUNHkxYkJ0NjdqMHZ3?oc=5",
+      "status": "idea"
+    },
     {
       "id": "res_20261228_0454_2",
       "date": "2026-12-28",
@@ -394,6 +424,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "I tested the new AI trick everyone is talking about, and the results completely changed our workflow.",
+    "Most brands are completely ignoring this exact AI shift, and it is costing them organic reach.",
     "Big brands are secretly using this exact AI trend before anyone else catches on.",
     "If your current AI workflow still takes more than 2 seconds, you are losing.",
     "Everyone is sleeping on [Topic], but this changes everything for [Audience].",
