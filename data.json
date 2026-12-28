@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:39:19+05:30",
+  "updated_at": "2026-12-28T18:18:55+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -140,6 +140,36 @@
     }
   ],
   "research": [
+    {
+      "id": "res_20261228_1818_2",
+      "date": "2026-12-28",
+      "score": 90,
+      "category": "AI Social Media Growth",
+      "title": "Tiger T37 goes viral: How Chennai businesses used AI-generated reels",
+      "angle": "Local businesses are scaling their reach instantly using AI-generated moment marketing.",
+      "source": "Moneycontrol.com via Reels & Ad Trends (https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwSjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB?oc=5)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261228_1818_1",
+      "date": "2026-12-28",
+      "score": 92,
+      "category": "Defense AI",
+      "title": "Meet PRATHAM, the Indian Army's Homegrown 10-Billion-Parameter LLM",
+      "angle": "How the Indian Army built a dedicated 10B parameter LLM from scratch.",
+      "source": "Analytics India Magazine via Google News AI India (https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOHMxUTZhUFkwZ2c0djdQOEJOVFlFa2RJYW9VWHNYTWVtbGZXeXI2cXlkRU1QTktwUzdMQk1wVGc4Vkh2aHZtTTlZVzhPYUVWMWJORU1rNXBNSUxESGdmS2M4WUFxOGdLUFJkbnpLeGVPb1dfaWNqeFIzMl8xN1hxZkpzU1RJU2dLV21hM2N1QU1rMDBxM1RjZUh3azRJbGllczVmZ09RNkp1Zw?oc=5)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261228_1818_0",
+      "date": "2026-12-28",
+      "score": 95,
+      "category": "Indigenous AI",
+      "title": "India AI Mission Chariot-1 Foundation Models Launched",
+      "angle": "India is building its own foundational AI stack right now.",
+      "source": "Press Information Bureau via Google News AI India (https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5)",
+      "status": "idea"
+    },
     {
       "id": "res_20261228_0939_2",
       "date": "2026-12-28",
@@ -424,6 +454,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Big tech is hiding how fast sovereign AI models are actually scaling in India.",
+    "Most brands are missing this exact local AI trend while it prints views.",
     "I tested the new AI trick everyone is talking about, and the results completely changed our workflow.",
     "Most brands are completely ignoring this exact AI shift, and it is costing them organic reach.",
     "Big brands are secretly using this exact AI trend before anyone else catches on.",
