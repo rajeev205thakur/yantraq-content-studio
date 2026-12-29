@@ -245,9 +245,9 @@ def synth_voice(text, fallback_text, voice, lang_note, mood, out_wav, theme_key)
     """STRICTLY Gemini humanized audio ONLY. Stops cleanly on quota error instead of robotic or wrong-language fallback!"""
     assert GEMINI_KEY, "GEMINI_API_KEY missing!"
     af = (
-        "highpass=f=80,equalizer=f=220:width_type=q:w=1.2:g=1.6,"
-        "equalizer=f=3400:width_type=q:w=1.4:g=1.5,"
-        "acompressor=threshold=-20dB:ratio=2.2:attack=15:release=150"
+        "highpass=f=95,equalizer=f=220:width_type=q:w=1.2:g=1.2,"
+        "equalizer=f=3400:width_type=q:w=1.4:g=1.4,"
+        "acompressor=threshold=-20dB:ratio=2.0:attack=15:release=150"
     )
     prompt = (
         "### AUDIO PROFILE: Real Human Creator for YantraQ AI\n"
@@ -257,7 +257,8 @@ def synth_voice(text, fallback_text, voice, lang_note, mood, out_wav, theme_key)
         f"- Persona & Emotion: {mood}\n"
         "- Sound 100% real, human, warm, and unscripted, like a genuine creator talking to a friend.\n"
         "- Natural breathing pauses at commas/ellipses, subtle smile, relaxed rhythm.\n"
-        "- NEVER sound robotic, monotone, formal, or salesy. Do NOT speak bracketed cues aloud.\n\n"
+        "- NEVER sound robotic, monotone, formal, or salesy. Do NOT speak bracketed cues aloud.\n"
+        "- Do NOT make humming, 'hmm', 'uh', 'um', sighing, or throat-clearing noises between sentences. Keep pauses crisp and silent.\n\n"
         "### TRANSCRIPT:\n"
         f"{text}"
     )
@@ -300,24 +301,13 @@ def synth_voice(text, fallback_text, voice, lang_note, mood, out_wav, theme_key)
 
 
 def build_mixed_audio(voice_wav, dur, out_m4a):
-    bg_wav = voice_wav + ".bg.wav"
+    # Studio-clean voice only (ZERO synthetic sine-wave drone / 'hmm' hum noise!)
     total = dur + 0.65
-    expr = (
-        "0.015*sin(2*PI*130.81*t)+0.010*sin(2*PI*196.00*t)+"
-        "0.008*sin(2*PI*246.94*t)+0.005*sin(2*PI*293.66*t)*abs(sin(2*PI*0.35*t))"
-    )
     subprocess.run([
-        "ffmpeg", "-y", "-f", "lavfi", "-i", f"aevalsrc='{expr}:s=48000:c=stereo'",
-        "-t", f"{total:.2f}",
-        "-af", f"afade=t=in:st=0:d=0.9,afade=t=out:st={max(0,total-1.4):.2f}:d=1.4,lowpass=f=880",
-        bg_wav
+        "ffmpeg", "-y", "-i", voice_wav,
+        "-af", "highpass=f=95,apad=pad_dur=0.65,loudnorm=I=-14:TP=-1.5:LRA=9",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out_m4a
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    subprocess.run([
-        "ffmpeg", "-y", "-i", voice_wav, "-i", bg_wav,
-        "-filter_complex", "[0:a]apad=pad_dur=0.65,volume=1.08[v];[1:a]volume=0.45[b];[v][b]amix=inputs=2:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9[out]",
-        "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", out_m4a
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    os.remove(bg_wav)
     return total
 
 
@@ -527,11 +517,11 @@ PACKS = [
         "script": (
             "नमस्कार! अहो, इंग्लिश येत नाही का? काहीच टेन्शन घेऊ नका! "
             "YantraQ AI घेऊन आलं आहे प्रोजेक्ट ध्वनी व्ही टू. "
-            "घरी फ्री वेळेत तुमच्या फोनवर, तुमच्या स्वतःच्या मराठी भाषेत कोणत्याही साध्या विषयावर गप्पा मारल्यासारखं बोला! "
+            "घरी फ्री वेळेत, शांत खोलीत तुमच्या फोनवर, तुमच्या स्वतःच्या मराठी भाषेत कोणत्याही साध्या विषयावर गप्पा मारल्यासारखं बोला! "
             "गृहिणी, विद्यार्थी आणि फ्रीलान्सर्स, कोणीही सहज जॉईन होऊ शकतं. "
             "अतिशय आकर्षक पेमेंट आहे, कोणतीही रजिस्ट्रेशन फी नाही, आणि अनुभवाचीही गरज नाही! "
             "असेच अजून सोपे पेड प्रोजेक्ट्स सुद्धा येत राहतात. "
-            "नवीन कॉन्ट्रिब्यूटर्ससाठी मर्यादित जागा! कमेंटमध्ये MARATHI लिहा, किंवा बायोमधला फॉर्म आत्ताच भरा!"
+            "फक्त नवीन कॉन्ट्रिब्यूटर्ससाठी! कमेंटमध्ये MARATHI लिहा, किंवा बायोमधला फॉर्म आत्ताच भरा!"
         ),
         "fallback_script": "",
         "title": "MARATHI SPECIAL: English Yet Nahi? Kahi Tension Nahi!",
