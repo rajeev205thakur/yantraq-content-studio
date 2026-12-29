@@ -154,7 +154,7 @@ def gemini_tts_to_wav(text, out_wav, mood="warm, witty, smiling, relatable India
         tmp_pcm = out_wav + ".pcm"
         with open(tmp_pcm, "wb") as f:
             f.write(pcm)
-        af = "highpass=f=85,equalizer=f=210:width_type=q:w=1.2:g=1.8,equalizer=f=3600:width_type=q:w=1.4:g=2.0,acompressor=threshold=-18dB:ratio=2.4:attack=12:release=140"
+        af = "highpass=f=95,equalizer=f=210:width_type=q:w=1.2:g=1.2,equalizer=f=3600:width_type=q:w=1.4:g=1.8,acompressor=threshold=-18dB:ratio=2.0:attack=12:release=140"
         subprocess.run([
             "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
             "-i", tmp_pcm, "-af", af, "-ar", "48000", "-ac", "2", out_wav
@@ -176,7 +176,7 @@ def synthesize_voice(text, out_wav, voice_override=None):
     async def _run():
         await edge_tts.Communicate(text, EDGE_VOICE, rate="-2%", pitch="+1Hz").save(tmp_mp3)
     asyncio.run(_run())
-    af = "highpass=f=85,equalizer=f=210:width_type=q:w=1.2:g=1.8,equalizer=f=3600:width_type=q:w=1.4:g=2.0,acompressor=threshold=-18dB:ratio=2.4:attack=12:release=140"
+    af = "highpass=f=95,equalizer=f=210:width_type=q:w=1.2:g=1.2,equalizer=f=3600:width_type=q:w=1.4:g=1.8,acompressor=threshold=-18dB:ratio=2.0:attack=12:release=140"
     subprocess.run(["ffmpeg", "-y", "-i", tmp_mp3, "-af", af, "-ar", "48000", "-ac", "2", out_wav],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     os.remove(tmp_mp3)
@@ -297,19 +297,12 @@ def render_viral_5beat_reel(out_mp4, out_cover, spec):
                        capture_output=True, text=True, check=True)
     dur = float(json.loads(r.stdout)["format"]["duration"]) + 0.6
 
-    # Warm copyright-free ambient music bed ducked softly under crisp -14 LUFS voice
-    bg_wav = os.path.join(tmp, "bg.wav")
-    expr = "0.015*sin(2*PI*130.81*t)+0.010*sin(2*PI*196*t)+0.008*sin(2*PI*246.94*t)"
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "lavfi", "-i", f"aevalsrc='{expr}:s=48000:c=stereo'",
-        "-t", f"{dur:.2f}", "-af", f"afade=t=in:st=0:d=0.9,afade=t=out:st={max(0,dur-1.4):.2f}:d=1.4,lowpass=f=850", bg_wav
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
+    # Studio-clean voice only (ZERO synthetic sine-wave drone / 'hmm' hum noise!)
     audio_m4a = os.path.join(tmp, "mix.m4a")
     subprocess.run([
-        "ffmpeg", "-y", "-i", voice_wav, "-i", bg_wav,
-        "-filter_complex", "[0:a]volume=1.08[v];[1:a]volume=0.50[b];[v][b]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5:LRA=9[out]",
-        "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", audio_m4a
+        "ffmpeg", "-y", "-i", voice_wav,
+        "-af", "highpass=f=95,apad=pad_dur=0.6,loudnorm=I=-14:TP=-1.5:LRA=9",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", audio_m4a
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     # Save scroll-stopping separate grid-safe Cover Thumbnail (1080x1920)
