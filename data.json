@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:12:56+05:30",
+  "updated_at": "2026-12-30T00:55:56+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -308,6 +308,36 @@
   ],
   "research": [
     {
+      "id": "res_20261230_0055_2",
+      "date": "2026-12-30",
+      "score": 89,
+      "category": "Enterprise AI & Finance",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "angle": "Financial tech gets an upgrade with GPT-6.3 Astra powering smart enterprise workflows",
+      "source": "OpenAI News - https://openai.com/index/chatgpt-financial-services-updates",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261230_0055_1",
+      "date": "2026-12-30",
+      "score": 92,
+      "category": "Indian AI & Foundation Models",
+      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities",
+      "angle": "India is building its own indigenous foundation layer under the India AI Mission",
+      "source": "Press Information Bureau - https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261230_0055_0",
+      "date": "2026-12-30",
+      "score": 95,
+      "category": "AI Research & Speech",
+      "title": "Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers",
+      "angle": "Why western AI voice models still fail South Asian accents and how local engineering fixes it",
+      "source": "arXiv Speech/NLP - https://arxiv.org/abs/2612.41478",
+      "status": "idea"
+    },
+    {
       "id": "res_20261229_1722_2",
       "date": "2026-12-29",
       "score": 90,
@@ -576,36 +606,6 @@
       "angle": "Practical GenZ prompt hack: Stop typing 'reply in Hindi' inside an English prompt. New Dec 2026 arXiv research across 6 Indic languages shows bigger open-weight models still slip on scripts, while native-language prompts boost adherence.",
       "source": "arXiv:2612.37846 (cs.CL)",
       "status": "idea"
-    },
-    {
-      "id": "res_hf_local_voice_stack_2026",
-      "date": "2026-12-27",
-      "score": 90,
-      "category": "Open-Source AI | Hugging Face",
-      "title": "Run a 100% Private Voice AI Agent Locally with Hugging Face speech-to-speech & Qwen3-TTS",
-      "angle": "GenZ dev & privacy Reel: Skip paid cloud voice APIs. Stack Silero VAD + Qwen3-ASR or Parakeet TDT + Qwen3-TTS locally so your voice stays on your own machine.",
-      "source": "Hugging Face / GitHub (huggingface/speech-to-speech)",
-      "status": "idea"
-    },
-    {
-      "id": "res_manushya_7b_hindi_duplex_2026",
-      "date": "2026-12-27",
-      "score": 95,
-      "category": "Speech AI | India",
-      "title": "Manushya-7B by IIT Gandhinagar: Open-Source Full-Duplex Hindi Voice AI (arXiv:2612.40799)",
-      "angle": "Reel hook: 'Why do AI voice bots cut you off mid-sentence? Meet Manushya-7B.' Show how IIT Gandhinagar built an open-weight Hindi voice model (CC BY 4.0) that listens while speaking, picks up natural cues like 'haan' and 'ji', and trains on 16,500+ hrs of curated web dialogue.",
-      "source": "arXiv:2612.40799 / Hugging Face (LingoIITGN/Manushya-7B)",
-      "status": "idea"
-    },
-    {
-      "id": "res_freefall_local_desktop_agent_2026",
-      "date": "2026-12-27",
-      "score": 93,
-      "category": "GitHub Trending | Practical AI Tip",
-      "title": "Freefall (42K+ Stars): Open-Source Voice & Screen Desktop Agent With Password Guards",
-      "angle": "GenZ productivity + safety Reel: Hands-free desktop AI without risking your logins. Freefall v0.3.1 runs on Mac, Windows, and Linux with local Ollama or cloud models, listens to your voice, and auto-blocks password and payment fields.",
-      "source": "GitHub (walidboulanouar/freefall v0.3.1)",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -671,6 +671,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Big tech just dropped a massive foundational update, but nobody is talking about this hidden flaw.",
+    "Most voice AI models completely break when they hear this accent. Here is why.",
     "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone.",
     "Most engineers missed this open-source breakthrough, but it changes everything for edge devices.",
     "Big tech is hiding how fast sovereign AI models are actually scaling in India.",
