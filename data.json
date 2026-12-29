@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T19:03:04+05:30",
+  "updated_at": "2026-12-29T05:53:30+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -170,6 +170,36 @@
     }
   ],
   "research": [
+    {
+      "id": "res_20261229_0553_2",
+      "date": "2026-12-29",
+      "score": 90,
+      "category": "Robotics & Agentic AI",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "angle": "Robotics just had its GPT moment: simple text prompts now command physical robots on compact edge chips.",
+      "source": "Hugging Face Blog: https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261229_0553_1",
+      "date": "2026-12-29",
+      "score": 93,
+      "category": "Edge AI Performance",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "angle": "Running local AI without lag is solved: your phone can now process frontier models 4.5x faster without cloud reliance.",
+      "source": "Hugging Face Blog: https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261229_0553_0",
+      "date": "2026-12-29",
+      "score": 96,
+      "category": "Indic AI Models",
+      "title": "Open-sourcing Sarvam 30B and 105B models",
+      "angle": "India's open-source AI race just went massive with Sarvam dropping 30B and 105B models engineered for Indian languages.",
+      "source": "Google News AI India: https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5",
+      "status": "idea"
+    },
     {
       "id": "res_20261228_1818_2",
       "date": "2026-12-28",
@@ -484,6 +514,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone.",
+    "Most engineers missed this open-source breakthrough, but it changes everything for edge devices.",
     "Big tech is hiding how fast sovereign AI models are actually scaling in India.",
     "Most brands are missing this exact local AI trend while it prints views.",
     "I tested the new AI trick everyone is talking about, and the results completely changed our workflow.",
