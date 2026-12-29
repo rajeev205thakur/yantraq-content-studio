@@ -63,7 +63,9 @@ jobs:
         run: |
           git config user.name "YantraQ Cloud Bot"
           git config user.email "yq.aiteam@gmail.com"
-          git add data.json media/ .gemini_pack2_done .gemini_pack3_done 2>/dev/null || true
+          git add data.json media/
+          if [ -f .gemini_pack2_done ]; then git add .gemini_pack2_done; fi
+          if [ -f .gemini_pack3_done ]; then git add .gemini_pack3_done; fi
           if ! git diff --cached --quiet; then
             git commit -m "feat: auto-render QA-fixed regional Gemini pack after quota reset"
             git pull --rebase --autostash origin main
