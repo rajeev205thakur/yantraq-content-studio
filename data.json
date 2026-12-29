@@ -1,8 +1,38 @@
 {
-  "updated_at": "2026-12-29T17:22:54+05:30",
+  "updated_at": "2026-12-29T18:25:01+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "daily_20261229_1824_p2",
+      "date": "2026-12-29",
+      "title": "Accent Bias Research",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://arxiv.org/abs/2612.41478",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Lo-Fi Coding Chill",
+      "caption": "Most engineers missed this critical research on accent bias in automatic speech recognition for South and Southeast Asian English speakers. Building truly inclusive language models requires fixing these gaps right now.\n\nSource: arXiv Speech/NLP\n\n#YantraQAI #MachineLearning #DataScience #NLP #AIResearch",
+      "media": "media/daily_20261229_1824_post2.png",
+      "reel_media": ""
+    },
+    {
+      "id": "daily_20261229_1824_p1",
+      "date": "2026-12-29",
+      "title": "Edge AI Speedup",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Cyberpunk Tech Beat",
+      "caption": "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone. LiquidAI and Hugging Face just dropped DFlash2 drafters for LFM3 making edge AI insanely fast. Time to rethink mobile deployment entirely.\n\nSource: Hugging Face Blog\n\n#YantraQAI #EdgeAI #ArtificialIntelligence #TechNews #MobileAI",
+      "media": "media/daily_20261229_1824_post1.png",
+      "reel_media": ""
+    },
     {
       "id": "pack_guj_genz_final",
       "date": "2026-12-29",
