@@ -1,8 +1,38 @@
 {
-  "updated_at": "2026-12-30T16:57:28+05:30",
+  "updated_at": "2026-12-30T17:35:08+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "daily_20261230_1735_p2",
+      "date": "2026-12-30",
+      "title": "Agentic Control",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Cyberpunk Synthwave",
+      "caption": "Text prompts are now moving straight into physical motion. NVIDIA and Hugging Face just showed agentic control of microduck in Isaac Sim and Jetson Orin Nano. The future is autonomous. Source: Hugging Face Blog.",
+      "media": "media/daily_20261230_1735_post2.png",
+      "reel_media": ""
+    },
+    {
+      "id": "daily_20261230_1735_p1",
+      "date": "2026-12-30",
+      "title": "Edge AI Breakthrough",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Fast Electronic Beat",
+      "caption": "Cloud compute is getting a run for its money. Liquid AI dropped LFM3 running up to 4.5x faster on laptops and phones using DFlash2 drafters. Edge devices are officially taking over. Source: Hugging Face Blog.",
+      "media": "media/daily_20261230_1735_post1.png",
+      "reel_media": ""
+    },
     {
       "id": "pack2_tamil_v1",
       "date": "2026-12-29",
