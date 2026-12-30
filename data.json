@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:35:08+05:30",
+  "updated_at": "2026-12-31T00:24:01+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -338,6 +338,36 @@
   ],
   "research": [
     {
+      "id": "res_20261231_0024_2",
+      "date": "2026-12-31",
+      "score": 89,
+      "category": "Advanced LLM Capabilities",
+      "title": "Steering with a Single Token Can Change a Language Model's Choice of Strategy",
+      "angle": "Changing an entire AI reasoning strategy with just one token? The latest NLP breakthrough explained.",
+      "source": "arXiv Speech/NLP (https://arxiv.org/abs/2612.45557)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261231_0024_1",
+      "date": "2026-12-31",
+      "score": 92,
+      "category": "Viral Regional AI Trends",
+      "title": "Tiger T37 goes viral: How Chennai businesses used AI-generated reels to boost their online reach",
+      "angle": "Local brands are riding viral moment-marketing waves using GenAI. Here is what your brand can learn from Chennai businesses.",
+      "source": "Moneycontrol.com (https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwSjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB?oc=5)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261231_0024_0",
+      "date": "2026-12-31",
+      "score": 95,
+      "category": "AI Research & Edge Performance",
+      "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+      "angle": "Stop wasting memory on long contexts. Here is how BRACE-KV safely compresses your KV-cache without losing reasoning accuracy.",
+      "source": "arXiv Speech/NLP (https://arxiv.org/abs/2612.45573)",
+      "status": "idea"
+    },
+    {
       "id": "res_20261230_1657_2",
       "date": "2026-12-30",
       "score": 90,
@@ -606,36 +636,6 @@
       "angle": "Discover how India's military is leveraging native AI sovereign compute for tactical operations.",
       "source": "Google News AI India (Analytics India Magazine) - https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOHMxUTZhUFkwZ2c0djdQOEJOVFlFa2RJYW9VWHNYTWVtbGZXeXI2cXlkRU1QTktwUzdMQk1wVGc4Vkh2aHZtTTlZVzhPYUVWMWJORU1rNXBNSUxESGdmS2M4WUFxOGdLUFJkbnpLeGVPb1dfaWNqeFIzMl8xN1hxZkpzU1RJU2dLV21hM2N1QU1rMDBxM1RjZUh3azRJbGllczVmZ09RNkp1Zw?oc=5",
       "status": "idea"
-    },
-    {
-      "id": "res_20261227_1945_2",
-      "date": "2026-12-27",
-      "score": 90,
-      "category": "Viral GenAI Marketing",
-      "title": "Tiger T37 goes viral: How Chennai businesses used AI-generated reels to boost their online reach",
-      "angle": "How a viral tiger escape turned into an instant AI marketing masterclass.",
-      "source": "Reels & Ad Trends https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwSjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB?oc=5",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261227_1945_1",
-      "date": "2026-12-27",
-      "score": 92,
-      "category": "Indian AI Sovereignty",
-      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities",
-      "angle": "India is building its own foundational AI powerhouse right now.",
-      "source": "Google News AI India https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261227_1945_0",
-      "date": "2026-12-27",
-      "score": 95,
-      "category": "AI Voice & Hardware",
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "angle": "Watch how local AI just got 4.5x faster on standard phones.",
-      "source": "Hugging Face Blog https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -701,6 +701,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Forget everything you know about prompt engineering. Changing just one token completely rewrites how this model thinks.",
+    "Most brands missed this exact AI wave, but here is how local businesses turned a viral moment into instant sales.",
     "Big tech just dropped a massive foundational update, but nobody is talking about this hidden flaw.",
     "Most voice AI models completely break when they hear this accent. Here is why.",
     "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone.",
