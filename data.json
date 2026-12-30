@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T00:55:56+05:30",
+  "updated_at": "2026-12-30T06:32:35+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -308,6 +308,36 @@
   ],
   "research": [
     {
+      "id": "res_20261230_0632_2",
+      "date": "2026-12-30",
+      "score": 90,
+      "category": "Hugging Face Blog",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+      "source": "Hugging Face Blog | https://huggingface.co/blog/qwen4-harness-adapters",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261230_0632_1",
+      "date": "2026-12-30",
+      "score": 90,
+      "category": "Hugging Face Blog",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+      "source": "Hugging Face Blog | https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261230_0632_0",
+      "date": "2026-12-30",
+      "score": 90,
+      "category": "Hugging Face Blog",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+      "source": "Hugging Face Blog | https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "status": "idea"
+    },
+    {
       "id": "res_20261230_0055_2",
       "date": "2026-12-30",
       "score": 89,
@@ -575,36 +605,6 @@
       "title": "Dhir 2B & 5B: Offline Air-Gapped Multilingual Models for 10 Indian Languages",
       "angle": "Reel hook: 'What if AI works with ZERO internet?' Explain small language models (SLMs) on phones.",
       "source": "PIB / IndiaAI Mission",
-      "status": "idea"
-    },
-    {
-      "id": "res_ai4bharat_nvidia_2026",
-      "date": "2026-12-27",
-      "score": 89,
-      "category": "Speech & Datasets",
-      "title": "AI4Bharat x NVIDIA: Scaling Open Indic Datasets & Evaluation Benchmarks Across 22 Languages",
-      "angle": "Contributor pride post: Show why clean human audio recordings power real Indian AI breakthroughs.",
-      "source": "Public Press Release / AI4Bharat",
-      "status": "idea"
-    },
-    {
-      "id": "res_bhashini_voicera_11b_2026",
-      "date": "2026-12-27",
-      "score": 95,
-      "category": "Voice AI | Positive Impact",
-      "title": "BHASHINI Crosses 11B Inferences & Launches VoicERA Across 23 Spoken Languages",
-      "angle": "Reel hook: '11 billion AI interactions, aur zero English pressure.' Show how VoicERA + BHASHINI bring voice-first AI for farming, education, and citizen services to 23 Indian voice languages and 36 text languages.",
-      "source": "PIB / MeitY & Digital India BHASHINI",
-      "status": "idea"
-    },
-    {
-      "id": "res_indic_adherence_arxiv_2026",
-      "date": "2026-12-27",
-      "score": 92,
-      "category": "arXiv NLP | GenZ AI Tip",
-      "title": "arXiv 2612.37846: Why Prompting in Hindi or Tamil Beats Asking AI in English",
-      "angle": "Practical GenZ prompt hack: Stop typing 'reply in Hindi' inside an English prompt. New Dec 2026 arXiv research across 6 Indic languages shows bigger open-weight models still slip on scripts, while native-language prompts boost adherence.",
-      "source": "arXiv:2612.37846 (cs.CL)",
       "status": "idea"
     }
   ],
