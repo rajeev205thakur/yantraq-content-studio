@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:32:35+05:30",
+  "updated_at": "2026-12-30T16:57:28+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -308,6 +308,36 @@
   ],
   "research": [
     {
+      "id": "res_20261230_1657_2",
+      "date": "2026-12-30",
+      "score": 90,
+      "category": "Hugging Face Blog",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+      "source": "Hugging Face Blog | https://huggingface.co/blog/qwen4-harness-adapters",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261230_1657_1",
+      "date": "2026-12-30",
+      "score": 90,
+      "category": "Hugging Face Blog",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+      "source": "Hugging Face Blog | https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261230_1657_0",
+      "date": "2026-12-30",
+      "score": 90,
+      "category": "Hugging Face Blog",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
+      "source": "Hugging Face Blog | https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "status": "idea"
+    },
+    {
       "id": "res_20261230_0632_2",
       "date": "2026-12-30",
       "score": 90,
@@ -576,36 +606,6 @@
       "angle": "Watch how local AI just got 4.5x faster on standard phones.",
       "source": "Hugging Face Blog https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "status": "idea"
-    },
-    {
-      "id": "res_indicshift_2026",
-      "date": "2026-12-27",
-      "score": 96,
-      "category": "Open-Source AI | India",
-      "title": "IndicShift: Shared Alphabet Tokenizer Cutting Indic Token Cost by 2.5x",
-      "angle": "Great GenZ carousel: 'Why typing in Hindi/Tamil costs AI 2.5x more... until now.'",
-      "source": "PIB / IndiaAI Mission",
-      "status": "drafted"
-    },
-    {
-      "id": "res_eka1_2026",
-      "date": "2026-12-27",
-      "score": 94,
-      "category": "Foundation Models | India",
-      "title": "EKA-1 by Soket Labs: 26.3B Open Hybrid Model Supporting All 22 Scheduled Indian Languages",
-      "angle": "Compare global English-first models vs India-native open models. CTA: Why native language voice & text data matters.",
-      "source": "PIB / IndiaAI Mission",
-      "status": "idea"
-    },
-    {
-      "id": "res_dhir_offline_2026",
-      "date": "2026-12-27",
-      "score": 91,
-      "category": "Edge AI | Accessibility",
-      "title": "Dhir 2B & 5B: Offline Air-Gapped Multilingual Models for 10 Indian Languages",
-      "angle": "Reel hook: 'What if AI works with ZERO internet?' Explain small language models (SLMs) on phones.",
-      "source": "PIB / IndiaAI Mission",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -651,18 +651,18 @@
     },
     {
       "source": "arXiv Speech/NLP",
-      "title": "Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers",
-      "url": "https://arxiv.org/abs/2612.41478"
+      "title": "Gifted Education for Capable LLMs: What Sparse Teaching Improves When Every Answer Is Right",
+      "url": "https://arxiv.org/abs/2612.45520"
     },
     {
       "source": "arXiv Speech/NLP",
-      "title": "Compositional Gender Associations in Language Models",
-      "url": "https://arxiv.org/abs/2612.41493"
+      "title": "Steering with a Single Token Can Change a Language Model's Choice of Strategy",
+      "url": "https://arxiv.org/abs/2612.45557"
     },
     {
       "source": "arXiv Speech/NLP",
-      "title": "AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement",
-      "url": "https://arxiv.org/abs/2612.41495"
+      "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
+      "url": "https://arxiv.org/abs/2612.45573"
     },
     {
       "source": "Google News AI India",
