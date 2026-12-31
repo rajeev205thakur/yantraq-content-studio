@@ -1,8 +1,38 @@
 {
-  "updated_at": "2026-12-31T17:16:47+05:30",
+  "updated_at": "2026-12-31T18:09:42+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "daily_20261231_1808_p2",
+      "date": "2026-12-31",
+      "title": "Financial GPT",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://openai.com/index/chatgpt-financial-services-updates",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Futuristic Ambient Pulse",
+      "caption": "Why OpenAI just changed the rules of AI overnight with financial services updates. The new ChatGPT gets significantly smarter with GPT-6.3 Astra for complex analytics and automated workflows.\n\nSource: OpenAI News\n\n#OpenAI #FinTech #ArtificialIntelligence #Innovation #YantraQ",
+      "media": "media/daily_20261231_1808_post2.png",
+      "reel_media": ""
+    },
+    {
+      "id": "daily_20261231_1808_p1",
+      "date": "2026-12-31",
+      "title": "Agentic Control",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Cyberpunk Tech Beat",
+      "caption": "Everyone is talking about edge robotics, but nobody is showing you how it actually works. NVIDIA and Hugging Face just dropped agentic control for microduck in Isaac Sim and Jetson Orin Nano. This changes how physical hardware responds to plain text prompts.\n\nSource: Hugging Face Blog\n\n#EdgeAI #Robotics #Nvidia #TechNews #YantraQ",
+      "media": "media/daily_20261231_1808_post1.png",
+      "reel_media": ""
+    },
     {
       "id": "daily_20261230_1735_p2",
       "date": "2026-12-30",
