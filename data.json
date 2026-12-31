@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T06:17:01+05:30",
+  "updated_at": "2026-12-31T17:16:47+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -338,6 +338,36 @@
   ],
   "research": [
     {
+      "id": "res_20261231_1716_2",
+      "date": "2026-12-31",
+      "score": 91,
+      "category": "Financial Tech AI",
+      "title": "GPT-6.3 Astra Upgrades Financial Services ChatGPT",
+      "angle": "How high-stakes financial institutions are upgrading automated decisions with advanced language reasoning.",
+      "source": "OpenAI News https://openai.com/index/chatgpt-financial-services-updates",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261231_1716_1",
+      "date": "2026-12-31",
+      "score": 94,
+      "category": "Self-Improving Models",
+      "title": "The Looped Language Model That Teaches Itself",
+      "angle": "What happens when an AI model stops learning from humans and starts teaching itself?",
+      "source": "arXiv Speech/NLP https://arxiv.org/abs/2612.47240",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261231_1716_0",
+      "date": "2026-12-31",
+      "score": 96,
+      "category": "Edge AI Performance",
+      "title": "4.5x Faster On-Device AI with DFlash2",
+      "angle": "Stop waiting for local AI models to lag on your phone or laptop.",
+      "source": "Hugging Face Blog https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "status": "idea"
+    },
+    {
       "id": "res_20261231_0617_2",
       "date": "2026-12-31",
       "score": 91,
@@ -606,36 +636,6 @@
       "angle": "Why local businesses using AI-generated reels are seeing 10x higher organic reach overnight.",
       "source": "Exchange4Media - https://news.google.com/rss/articles/CBMivgFBVV95cUxQdWo4WElUcmF4a29fR25wUTNPQlV0ckh6UXdKMlBIRzlZUV80LTVqRnZaZjhQUXZJNUtld3llYS1DMnNYaEZGdDktaG1jUnJzdEtoYzJiLXEtWjNWbWdMR2VISGszNk50aHlsWFA0MUlJZlNHd2pSR1VxZ0Vka29FQzRCalBWNEdOS01vSTFRLXRMMEFVOHh4R2p2aUNXY1BQZjlMN1huODBuaS1xRnhJN1FUNHkxYkJ0NjdqMHZ3?oc=5",
       "status": "idea"
-    },
-    {
-      "id": "res_20261228_0454_2",
-      "date": "2026-12-28",
-      "score": 90,
-      "category": "Enterprise AI & Finance",
-      "title": "The New ChatGPT for Financial Services Gets Smarter with GPT-6.3 Astra",
-      "angle": "Financial data analysis is entering a hyper-intelligent automated era.",
-      "source": "OpenAI News (https://openai.com/index/chatgpt-financial-services-updates)",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261228_0454_1",
-      "date": "2026-12-28",
-      "score": 92,
-      "category": "Multimodal AI & Robotics",
-      "title": "Adding Segmentation and Text-Free Pointing to vLLM for Molmo 3",
-      "angle": "Watch AI point and understand visual spaces instantly without text prompts.",
-      "source": "Hugging Face Blog (https://huggingface.co/blog/allenai/molmo3-vllm)",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261228_0454_0",
-      "date": "2026-12-28",
-      "score": 95,
-      "category": "AI Infrastructure & Performance",
-      "title": "4.5x Faster LFM3 on Laptops with DFlash2 Drafters",
-      "angle": "Stop waiting for slow local AI models. Liquid AI just cracked the speed barrier.",
-      "source": "Hugging Face Blog (https://huggingface.co/blog/LiquidAI/lfm3-dflash2)",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -681,18 +681,18 @@
     },
     {
       "source": "arXiv Speech/NLP",
-      "title": "Gifted Education for Capable LLMs: What Sparse Teaching Improves When Every Answer Is Right",
-      "url": "https://arxiv.org/abs/2612.45520"
+      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+      "url": "https://arxiv.org/abs/2612.47240"
     },
     {
       "source": "arXiv Speech/NLP",
-      "title": "Steering with a Single Token Can Change a Language Model's Choice of Strategy",
-      "url": "https://arxiv.org/abs/2612.45557"
+      "title": "LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction",
+      "url": "https://arxiv.org/abs/2612.47326"
     },
     {
       "source": "arXiv Speech/NLP",
-      "title": "BRACE-KV: Risk-Controlled Budget Selection for KV-Cache Compression",
-      "url": "https://arxiv.org/abs/2612.45573"
+      "title": "Updated Facts Answer the Wrong Questions: Knowledge Editing Across Text and Speech",
+      "url": "https://arxiv.org/abs/2612.47343"
     },
     {
       "source": "Google News AI India",
@@ -701,6 +701,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Everyone is talking about [trend], but nobody is showing you how it actually works.",
+    "If your [topic] is still taking [number] seconds, you need to see this.",
     "Why [Name/Company] just changed the rules of AI overnight...",
     "Most developers are missing this hidden shift in [Topic]...",
     "Forget everything you know about prompt engineering. Changing just one token completely rewrites how this model thinks.",
