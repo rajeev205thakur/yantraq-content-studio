@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T00:24:01+05:30",
+  "updated_at": "2026-12-31T06:17:01+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -338,6 +338,36 @@
   ],
   "research": [
     {
+      "id": "res_20261231_0617_2",
+      "date": "2026-12-31",
+      "score": 91,
+      "category": "Multimodal & Vision AI",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "angle": "Molmo 3 just got text-free pointing inside vLLM. Here is how multimodal models are learning to look and point without words.",
+      "source": "Hugging Face Blog - https://huggingface.co/blog/allenai/molmo3-vllm",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261231_0617_1",
+      "date": "2026-12-31",
+      "score": 94,
+      "category": "AI Video & World Generation",
+      "title": "Animating worlds",
+      "angle": "OpenAI just dropped massive updates on animating entire simulated worlds. Watch how text transforms into living environments.",
+      "source": "OpenAI News - https://openai.com/index/animating-worlds",
+      "status": "idea"
+    },
+    {
+      "id": "res_20261231_0617_0",
+      "date": "2026-12-31",
+      "score": 96,
+      "category": "India AI & Foundation Models",
+      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities",
+      "angle": "India is building its own foundational AI power with Chariot-1, and here is what it means for local developers.",
+      "source": "Press Information Bureau - https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
+      "status": "idea"
+    },
+    {
       "id": "res_20261231_0024_2",
       "date": "2026-12-31",
       "score": 89,
@@ -606,36 +636,6 @@
       "angle": "Stop waiting for slow local AI models. Liquid AI just cracked the speed barrier.",
       "source": "Hugging Face Blog (https://huggingface.co/blog/LiquidAI/lfm3-dflash2)",
       "status": "idea"
-    },
-    {
-      "id": "res_20261227_2309_2",
-      "date": "2026-12-27",
-      "score": 90,
-      "category": "Open Source Models",
-      "title": "Open-sourcing Sarvam 30B & 105B models",
-      "angle": "India's open weights AI revolution just unlocked massive multimodal performance for developers.",
-      "source": "Google News AI India (Sarvam AI) - https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261227_2309_1",
-      "date": "2026-12-27",
-      "score": 92,
-      "category": "Edge AI",
-      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-      "angle": "Watch real-time physical AI agents controlled entirely through zero-shot natural language prompts.",
-      "source": "Hugging Face Blog - https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261227_2309_0",
-      "date": "2026-12-27",
-      "score": 95,
-      "category": "Defense AI",
-      "title": "PRATHAM: The Indian Army's Homegrown 10-Billion-Parameter LLM",
-      "angle": "Discover how India's military is leveraging native AI sovereign compute for tactical operations.",
-      "source": "Google News AI India (Analytics India Magazine) - https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOHMxUTZhUFkwZ2c0djdQOEJOVFlFa2RJYW9VWHNYTWVtbGZXeXI2cXlkRU1QTktwUzdMQk1wVGc4Vkh2aHZtTTlZVzhPYUVWMWJORU1rNXBNSUxESGdmS2M4WUFxOGdLUFJkbnpLeGVPb1dfaWNqeFIzMl8xN1hxZkpzU1RJU2dLV21hM2N1QU1rMDBxM1RjZUh3azRJbGllczVmZ09RNkp1Zw?oc=5",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -701,6 +701,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Why [Name/Company] just changed the rules of AI overnight...",
+    "Most developers are missing this hidden shift in [Topic]...",
     "Forget everything you know about prompt engineering. Changing just one token completely rewrites how this model thinks.",
     "Most brands missed this exact AI wave, but here is how local businesses turned a viral moment into instant sales.",
     "Big tech just dropped a massive foundational update, but nobody is talking about this hidden flaw.",
