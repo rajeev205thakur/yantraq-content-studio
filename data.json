@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T18:32:50+05:30",
+  "updated_at": "2027-01-02T01:06:53+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -398,6 +398,36 @@
   ],
   "research": [
     {
+      "id": "res_20270102_0106_2",
+      "date": "2027-01-02",
+      "score": 90,
+      "category": "Enterprise AI & Fintech",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "angle": "Financial services are leveling up with GPT-6.3 Astra. Here is what changed.",
+      "source": "OpenAI News (https://openai.com/index/chatgpt-financial-services-updates)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270102_0106_1",
+      "date": "2027-01-02",
+      "score": 92,
+      "category": "AI Video & World Simulation",
+      "title": "Animating worlds",
+      "angle": "OpenAI just dropped world animation technology that blurs reality and simulation.",
+      "source": "OpenAI News (https://openai.com/index/animating-worlds)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270102_0106_0",
+      "date": "2027-01-02",
+      "score": 95,
+      "category": "AI Research & Open Data",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "angle": "Watch AI agents unlock global open data instantly without human prompts.",
+      "source": "Hugging Face Blog (https://huggingface.co/blog/agentic-resource-discovery)",
+      "status": "idea"
+    },
+    {
       "id": "res_20270101_1733_2",
       "date": "2027-01-01",
       "score": 91,
@@ -666,36 +696,6 @@
       "angle": "Why western AI voice models still fail South Asian accents and how local engineering fixes it",
       "source": "arXiv Speech/NLP - https://arxiv.org/abs/2612.41478",
       "status": "idea"
-    },
-    {
-      "id": "res_20261229_1722_2",
-      "date": "2026-12-29",
-      "score": 90,
-      "category": "Hugging Face Blog",
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
-      "source": "Hugging Face Blog | https://huggingface.co/blog/qwen4-harness-adapters",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261229_1722_1",
-      "date": "2026-12-29",
-      "score": 90,
-      "category": "Hugging Face Blog",
-      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
-      "source": "Hugging Face Blog | https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261229_1722_0",
-      "date": "2026-12-29",
-      "score": 90,
-      "category": "Hugging Face Blog",
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
-      "source": "Hugging Face Blog | https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -761,6 +761,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "Most brands missed this massive generative AI shift, but here is how to use it today...",
+    "Stop scrolling if you build AI applications, because this changes everything about...",
     "What happens when you let local hardware run models 4x faster...",
     "Most developers waste 80 percent of compute because they don't know this trick...",
     "Stop scrolling if you build AI agents or voice workflows, this new launch completely changes the game.",
@@ -778,8 +780,6 @@
     "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone.",
     "Most engineers missed this open-source breakthrough, but it changes everything for edge devices.",
     "Big tech is hiding how fast sovereign AI models are actually scaling in India.",
-    "Most brands are missing this exact local AI trend while it prints views.",
-    "I tested the new AI trick everyone is talking about, and the results completely changed our workflow.",
-    "Most brands are completely ignoring this exact AI shift, and it is costing them organic reach."
+    "Most brands are missing this exact local AI trend while it prints views."
   ]
 }
