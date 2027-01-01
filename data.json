@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T00:46:58+05:30",
+  "updated_at": "2027-01-01T06:33:06+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -368,6 +368,36 @@
   ],
   "research": [
     {
+      "id": "res_20270101_0633_2",
+      "date": "2027-01-01",
+      "score": 90,
+      "category": "AI Research & Agents",
+      "title": "Qwen4 LoRA Adapters for Agentic Coding",
+      "angle": "A single LoRA adapter is handling agentic coding at every reasoning level. Developers, look at this.",
+      "source": "Hugging Face Blog (https://huggingface.co/blog/qwen4-harness-adapters)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270101_0633_1",
+      "date": "2027-01-01",
+      "score": 92,
+      "category": "Social Media & Region Trends",
+      "title": "Tiger T37 Moment Marketing Wave",
+      "angle": "How Chennai businesses used a viral zoo escape to hack Instagram reach using AI-generated reels.",
+      "source": "Moneycontrol.com via Reels & Ad Trends (https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwSjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB?oc=5)",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270101_0633_0",
+      "date": "2027-01-01",
+      "score": 95,
+      "category": "GenAI & Local AI",
+      "title": "India AI Mission Chariot-1 Models",
+      "angle": "India just dropped its own foundational AI models. Here is why indigenous capability changes everything.",
+      "source": "Google News AI India (https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5)",
+      "status": "idea"
+    },
+    {
       "id": "res_20270101_0046_2",
       "date": "2027-01-01",
       "score": 90,
@@ -636,36 +666,6 @@
       "angle": "India's open-source AI race just went massive with Sarvam dropping 30B and 105B models engineered for Indian languages.",
       "source": "Google News AI India: https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5",
       "status": "idea"
-    },
-    {
-      "id": "res_20261228_1818_2",
-      "date": "2026-12-28",
-      "score": 90,
-      "category": "AI Social Media Growth",
-      "title": "Tiger T37 goes viral: How Chennai businesses used AI-generated reels",
-      "angle": "Local businesses are scaling their reach instantly using AI-generated moment marketing.",
-      "source": "Moneycontrol.com via Reels & Ad Trends (https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwSjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB?oc=5)",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261228_1818_1",
-      "date": "2026-12-28",
-      "score": 92,
-      "category": "Defense AI",
-      "title": "Meet PRATHAM, the Indian Army's Homegrown 10-Billion-Parameter LLM",
-      "angle": "How the Indian Army built a dedicated 10B parameter LLM from scratch.",
-      "source": "Analytics India Magazine via Google News AI India (https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOHMxUTZhUFkwZ2c0djdQOEJOVFlFa2RJYW9VWHNYTWVtbGZXeXI2cXlkRU1QTktwUzdMQk1wVGc4Vkh2aHZtTTlZVzhPYUVWMWJORU1rNXBNSUxESGdmS2M4WUFxOGdLUFJkbnpLeGVPb1dfaWNqeFIzMl8xN1hxZkpzU1RJU2dLV21hM2N1QU1rMDBxM1RjZUh3azRJbGllczVmZ09RNkp1Zw?oc=5)",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261228_1818_0",
-      "date": "2026-12-28",
-      "score": 95,
-      "category": "Indigenous AI",
-      "title": "India AI Mission Chariot-1 Foundation Models Launched",
-      "angle": "India is building its own foundational AI stack right now.",
-      "source": "Press Information Bureau via Google News AI India (https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5)",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -726,11 +726,13 @@
     },
     {
       "source": "Google News AI India",
-      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities - Press Information Bureau",
+      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities - www.pib.gov.in",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5"
     }
   ],
   "reel_hooks_bank": [
+    "Stop scrolling if you build AI agents or voice workflows, this new launch completely changes the game.",
+    "Most creators are missing this exact AI trend, but local brands in India are already scaling 10x with it.",
     "Most developers don't know this, but [X] just solved the biggest bottleneck in [Y]...",
     "Stop scrolling if you want to see how [X] completely changes the way AI agents handle [Y]...",
     "Everyone is talking about [trend], but nobody is showing you how it actually works.",
@@ -748,8 +750,6 @@
     "I tested the new AI trick everyone is talking about, and the results completely changed our workflow.",
     "Most brands are completely ignoring this exact AI shift, and it is costing them organic reach.",
     "Big brands are secretly using this exact AI trend before anyone else catches on.",
-    "If your current AI workflow still takes more than 2 seconds, you are losing.",
-    "Everyone is sleeping on [Topic], but this changes everything for [Audience].",
-    "What happens when you give an AI total control over [Topic]? Watch this."
+    "If your current AI workflow still takes more than 2 seconds, you are losing."
   ]
 }
