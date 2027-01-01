@@ -1,8 +1,38 @@
 {
-  "updated_at": "2027-01-01T17:33:13+05:30",
+  "updated_at": "2027-01-01T18:32:50+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "daily_20270101_1832_p2",
+      "date": "2027-01-01",
+      "title": "Tech Brief (2027-01-01): Open-Source AI Momentum",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "Public Open-Source AI Updates",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Clean Futuristic Lo-Fi Beat",
+      "caption": "Efficient open-weight AI models are making smart tools faster and cheaper worldwide.\n\n• Runs smoothly on everyday phones\n• Better support for non-English speakers\n\nFollow @yantraq.ai for daily AI insights!\nThe Geometry of Possibility.\n\n#OpenSourceAI #FutureTech #AIResearch #GenZTech #YantraQAI",
+      "media": "media/daily_20270101_1832_post2.png",
+      "reel_media": ""
+    },
+    {
+      "id": "daily_20270101_1832_p1",
+      "date": "2027-01-01",
+      "title": "AI Update (2027-01-01): Why Local Voice Data Matters",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "Public AI Research",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Minimal Tech Ambient Instrumental",
+      "caption": "AI models still struggle with real Indian accents and everyday slang.\n\n• Human voice data fixes tone & natural pauses\n• Regional languages unlock AI for millions\n\nFollow @yantraq.ai for daily AI drops!\nThe Geometry of Possibility.\n\n#IndicAI #VoiceAI #AIUpdates #TechIndia #YantraQAI",
+      "media": "media/daily_20270101_1832_post1.png",
+      "reel_media": ""
+    },
     {
       "id": "daily_20261231_1808_p2",
       "date": "2026-12-31",
