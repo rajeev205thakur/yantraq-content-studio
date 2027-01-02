@@ -610,42 +610,36 @@ def run_daily():
     ts = now_ist.strftime("%Y%m%d_%H%M")
     all8_done = os.path.isfile(os.path.join(ROOT, ".gemini_pack2_done")) and os.path.isfile(os.path.join(ROOT, ".gemini_pack3_done"))
 
-    # 1. DAILY: Pull REAL live open-source/AI/OpenAI/Reels intel & create 2 verified Feed Posts (1080x1350 PNG)
+    # 1. DAILY: Pull REAL live open-source/AI/India AI intel & create 1 flagship Feed Post (1080x1350 PNG)
     live_news, hook_trends = fetch_live_intel()
     hooks_bank = d.get("reel_hooks_bank", [])[:5]
     batch_prompt = (
-        "You are a sharp editorial researcher for YantraQ AI (@yantraq.ai, Indian AI data & language company). "
-        "Using the REAL LIVE HEADLINES & HOOK TRENDS below, create 2 verified, eye-opening AI / research / global tech update Feed Posts for today (English, short, engaging, GenZ-friendly). "
-        f"LIVE HEADLINES:\n{json.dumps(live_news[:10], ensure_ascii=False)}\n\n"
-        f"VIRAL REEL & AD HOOK BANK:\n{json.dumps(hooks_bank + [h.get('title','') for h in hook_trends[:3]], ensure_ascii=False)}\n\n"
-        "STRICT RULES: Cite the exact real source in each caption, NO hallucinated stats, NO exact rupee amounts, NO AI/voice model badges on cards, max 5 hashtags per caption, short pointed captions (3-5 crisp lines), zero em-dashes or en-dashes. "
+        "You are a sharp editorial researcher for YantraQ AI (@yantraq.ai, an Indian AI data, voice & Indic language company). "
+        "Using the REAL LIVE HEADLINES below, create EXACTLY 1 high-impact, eye-opening Feed Post for today (English, GenZ-friendly, crisp, trustworthy). "
+        "PRIORITY ORDER: (1) Major INDIA AI milestones, Indic language models, voice/speech AI, IndiaAI Mission, Sarvam, AI4Bharat, or Bhashini news; "
+        "(2) Global AI milestones & trends connected to human expertise, voice data, annotation, evaluation, or everyday AI impact. "
+        f"LIVE HEADLINES:\n{json.dumps(live_news[:12], ensure_ascii=False)}\n\n"
+        f"VIRAL HOOK BANK:\n{json.dumps(hooks_bank + [h.get('title','') for h in hook_trends[:3]], ensure_ascii=False)}\n\n"
+        "STRICT RULES: Cite the exact real source in the caption, connect briefly to why human/multilingual data or YantraQ AI's space matters, "
+        "NO hallucinated stats, NO exact rupee amounts, NO AI/voice model badges on cards, max 5 hashtags, short pointed caption (4-6 crisp lines), "
+        "include 'The Geometry of Possibility.' at the end before hashtags, zero em-dashes or en-dashes. "
         "Strict JSON: {\"posts\": [{\"title\":\"...\",\"badge\":\"2-3 WORDS\",\"hook_big\":\"3-5 WORDS\",\"stat_big\":\"SHORT STAT\",\"sub_short\":\"4-7 WORDS\",\"caption\":\"...\",\"source\":\"...\",\"suggested_song\":\"...\"}]}"
     )
     batch = gemini_json(batch_prompt) or {
         "posts": [
             {
-                "title": f"AI Update ({today}): Why Local Voice Data Matters",
-                "badge": "INDIC AI UPDATE",
+                "title": f"India AI Update ({today}): Why Local Voice Data Matters",
+                "badge": "INDIA AI MILESTONE",
                 "hook_big": "Real Accents\nBuild Real AI.",
                 "stat_big": "22+ Languages",
                 "sub_short": "Human voices beat synthetic text",
-                "caption": "AI models still struggle with real Indian accents and everyday slang.\n\n• Human voice data fixes tone & natural pauses\n• Regional languages unlock AI for millions\n\nFollow @yantraq.ai for daily AI drops!\nThe Geometry of Possibility.\n\n#IndicAI #VoiceAI #AIUpdates #TechIndia #YantraQAI",
+                "caption": "AI models across India and the world still need authentic regional speech to sound truly natural.\n\n• Human voice data fixes tone, dialect & natural pauses\n• Indic language datasets unlock AI for millions\n\nFollow @yantraq.ai for daily India & global AI updates!\n\nThe Geometry of Possibility.\n\n#IndiaAI #IndicAI #VoiceAI #AIUpdates #YantraQAI",
                 "source": "Public AI Research",
                 "suggested_song": "Minimal Tech Ambient Instrumental",
             },
-            {
-                "title": f"Tech Brief ({today}): Open-Source AI Momentum",
-                "badge": "GLOBAL AI BRIEF",
-                "hook_big": "Smaller Models.\nSmarter Reach.",
-                "stat_big": "2026 Shift",
-                "sub_short": "Efficient AI runs everywhere now",
-                "caption": "Efficient open-weight AI models are making smart tools faster and cheaper worldwide.\n\n• Runs smoothly on everyday phones\n• Better support for non-English speakers\n\nFollow @yantraq.ai for daily AI insights!\nThe Geometry of Possibility.\n\n#OpenSourceAI #FutureTech #AIResearch #GenZTech #YantraQAI",
-                "source": "Public Open-Source AI Updates",
-                "suggested_song": "Clean Futuristic Lo-Fi Beat",
-            },
         ]
     }
-    for idx, pspec in enumerate(batch.get("posts", [])[:2]):
+    for idx, pspec in enumerate(batch.get("posts", [])[:1]):
         png_rel = f"media/daily_{ts}_post{idx+1}.png"
         render_viral_cover_and_post(
             os.path.join(ROOT, png_rel),
@@ -661,7 +655,7 @@ def run_daily():
             "date": today,
             "title": clean_text(pspec.get("title", f"AI Update {idx+1}")),
             "format": "Feed Post (1080x1350 PNG)",
-            "pillar": "AI & Tech Updates",
+            "pillar": "India & Global AI",
             "language": "English",
             "status": "pending",
             "source": clean_text(pspec.get("source", "Public AI Research")),
@@ -672,8 +666,8 @@ def run_daily():
             "reel_media": "",
         })
 
-    # 2. EVERY 3 DAYS (ONLY after all 8 Dhwani V2 languages complete!): 1 ~40s Informational Gemini Reel
-    if all8_done and (now_ist.timetuple().tm_yday % 3 == 0):
+    # 2. Auto Reels disabled per Rajeev's rule (photos/posters ONLY unless Rajeev explicitly requests a video!)
+    if False and all8_done and (now_ist.timetuple().tm_yday % 3 == 0):
         ai_spec = gemini_json(
             "Create 1 engaging ~38-42s informational Instagram Reel storyboard based on the freshest headline below, using one of our proven viral hook formulas! "
             f"FRESH HEADLINES:\n{json.dumps(live_news[:6], ensure_ascii=False)}\n"
