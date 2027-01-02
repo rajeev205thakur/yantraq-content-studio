@@ -1,8 +1,38 @@
 {
-  "updated_at": "2027-01-02T16:29:55+05:30",
+  "updated_at": "2027-01-02T17:10:21+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
+    {
+      "id": "daily_20270102_1710_p2",
+      "date": "2027-01-02",
+      "title": "Agentic AI Robotics",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Futuristic Synth Wave",
+      "caption": "What happens when you give an LLM direct physical control over a robot in simulation environments? New workflows are turning simple text prompts into real physical action using advanced agentic control on hardware. The future of autonomous robotics is arriving right now.\n\nSource: Hugging Face Blog",
+      "media": "media/daily_20270102_1710_post2.png",
+      "reel_media": ""
+    },
+    {
+      "id": "daily_20270102_1710_p1",
+      "date": "2027-01-02",
+      "title": "India AI Breakthrough",
+      "format": "Feed Post (1080x1350 PNG)",
+      "pillar": "AI & Tech Updates",
+      "language": "English",
+      "status": "pending",
+      "source": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
+      "cta_url": "https://yantraqai.com",
+      "suggested_song": "Upbeat Tech Background",
+      "caption": "India's AI ecosystem just leveled up in a major way with the launch of the Chariot-1 Foundation Models supported by the India AI Mission. Local open-source innovation is accelerating faster than ever before. What happens when open-source foundation models finally match big tech? Let us break it down.\n\nSource: Google News AI India",
+      "media": "media/daily_20270102_1710_post1.png",
+      "reel_media": ""
+    },
     {
       "id": "daily_20270101_1832_p2",
       "date": "2027-01-01",
