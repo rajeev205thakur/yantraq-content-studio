@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:31:29+05:30",
+  "updated_at": "2027-01-02T16:29:55+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -398,6 +398,36 @@
   ],
   "research": [
     {
+      "id": "res_20270102_1629_2",
+      "date": "2027-01-02",
+      "score": 90,
+      "category": "Hardware & Efficiency",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "angle": "Running large foundation models on local hardware just got 4.5x faster.",
+      "source": "Hugging Face Blog - https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270102_1629_1",
+      "date": "2027-01-02",
+      "score": 92,
+      "category": "Open-Source AI Models India",
+      "title": "Sarvam AI Open-Sources Sarvam 30B & 105B Models",
+      "angle": "India's indigenous foundation models are now open source. What this means for local voice and data applications.",
+      "source": "Sarvam AI - https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270102_1629_0",
+      "date": "2027-01-02",
+      "score": 95,
+      "category": "Local AI Marketing Trends",
+      "title": "Tiger T37 moment-marketing wave in Chennai",
+      "angle": "How Chennai businesses turned a viral zoo escape into massive organic reach using GenAI reels.",
+      "source": "Moneycontrol.com - https://news.google.com/rss/articles/CBMi5gFBVV95cUxOaUJudDBKWkJaTjQwWVVvcUc5UldjY2FDVC1oNTJVOWZ6VlZ4Y1dOZk84NHhIX21zN3Q5NV83S2MxdnB1NURtSGd5NV9rQ2I3WDYxcVZFek5NSmFWdUo5NjhGaEllbzdBMmNoVXIzdl9URXNKVTJaY0lJQkxnNjUxYm50enlsdDhoVDdhSW1fN3NfemppN1ZXMEp4czdVYl9QVk9wM3Bsdm50UjZZcGFKa2ZDaVJwNjFSS210VUtIcXN5aWNpLVNmTFEtbGNyYmRManAwZ3dmQ0lFckQ2WDB3VE5LT2ZMUdIB6wFBVV95cUxPU0lVMFRJb2p3Zmd3ejktUGRrck1qZDJQX052RWxKRldfNlZxUWJpRHVqdlJPcDItTHNiVE1fOGs1QXdSVDV3WnRzRllLTjBiMmpJcnZrZUk0WDNJTHNpOW85NVZTZG5fVFhYalpQclFiS0N4M212MkVhcDRPempoZkFJSTN1R3JkNmNPQWpQaFRTMlgwcVB2d0FJcXZBMFhPSjlmb2RxMmJIUTlQNTFQOEJQVG5oazZTZ2dwUTQ0WDJQVDFsS05JOFNsTlhhWWVtOWVEQlFNZmJUczNOVEU5U1k4c3JhcVA0VHVB",
+      "status": "idea"
+    },
+    {
       "id": "res_20270102_0631_2",
       "date": "2027-01-02",
       "score": 90,
@@ -666,36 +696,6 @@
       "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
       "source": "Hugging Face Blog | https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "status": "idea"
-    },
-    {
-      "id": "res_20261230_0632_2",
-      "date": "2026-12-30",
-      "score": 90,
-      "category": "Hugging Face Blog",
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
-      "source": "Hugging Face Blog | https://huggingface.co/blog/qwen4-harness-adapters",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261230_0632_1",
-      "date": "2026-12-30",
-      "score": 90,
-      "category": "Hugging Face Blog",
-      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
-      "source": "Hugging Face Blog | https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261230_0632_0",
-      "date": "2026-12-30",
-      "score": 90,
-      "category": "Hugging Face Blog",
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
-      "source": "Hugging Face Blog | https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -740,27 +740,29 @@
       "url": "https://openai.com/index/openai-safety-cases-update"
     },
     {
-      "source": "arXiv Speech/NLP",
-      "title": "Do Structured Rationale Prompts Improve Probability Estimates? A Retrospective Metaculus Study",
-      "url": "https://arxiv.org/abs/2612.49225"
-    },
-    {
-      "source": "arXiv Speech/NLP",
-      "title": "TokenDSP: Training-Free Prompt Compression via Spectral Residual and Information-Theoretic Analysis of Token Embeddings",
-      "url": "https://arxiv.org/abs/2612.49230"
-    },
-    {
-      "source": "arXiv Speech/NLP",
-      "title": "CIMA: Toolkit for Circuit Investigation and Model Analysis",
-      "url": "https://arxiv.org/abs/2612.49266"
-    },
-    {
       "source": "Google News AI India",
       "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities - www.pib.gov.in",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "Open-sourcing Sarvam 30B & 105B models - Sarvam AI",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2UlItdkdVWlhMSTdPM1VEOHpPRV9yUmJENnVncUNoVDZSWGFMNEM1QVpOOElBczRmYTBORTNrZUpIc1BNZjJqR2NCSHBsbWRJd2RXazJB?oc=5"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "LLM Pricing: Top 15+ Providers Compared - AIMultiple",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFA4dVE0RldwT1lSTFpaYUh5eWhacWtnc3ZnTjdBam5KRXRsdk9qSmpxU0pEVWNpWFlENV8xM2djUnJxR2FTSjdvYkVn?oc=5"
+    },
+    {
+      "source": "Google News AI India",
+      "title": "How to run AI workloads on mixed GPUs quickly and affordably - IBM Research",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aQXU2djF5UjRFc3FCdDlhNjM0YkdtdEI0MmE4aWEwbjlvZnBHUGptVXFXaTdybkxkMm5rekVFYVc2bUxHd3plc0prTzllalhJb1BkM3U2SDNqZ2xXLVRrb2NmdmU5Zw?oc=5"
     }
   ],
   "reel_hooks_bank": [
+    "What happens when open-source foundation models finally match big tech? Let's break it down.",
+    "Stop scrolling if your local business isn't using AI trendjacking yet...",
     "What happens when you give an LLM direct physical control over a robot...",
     "Stop scrolling if you are still building AI apps the old way in [Year]...",
     "Most brands missed this massive generative AI shift, but here is how to use it today...",
@@ -778,8 +780,6 @@
     "Forget everything you know about prompt engineering. Changing just one token completely rewrites how this model thinks.",
     "Most brands missed this exact AI wave, but here is how local businesses turned a viral moment into instant sales.",
     "Big tech just dropped a massive foundational update, but nobody is talking about this hidden flaw.",
-    "Most voice AI models completely break when they hear this accent. Here is why.",
-    "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone.",
-    "Most engineers missed this open-source breakthrough, but it changes everything for edge devices."
+    "Most voice AI models completely break when they hear this accent. Here is why."
   ]
 }
