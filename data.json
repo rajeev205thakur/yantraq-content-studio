@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T01:06:53+05:30",
+  "updated_at": "2027-01-02T06:31:29+05:30",
   "account": "@yantraq.ai",
   "tagline": "The Geometry of Possibility.",
   "posts": [
@@ -398,6 +398,36 @@
   ],
   "research": [
     {
+      "id": "res_20270102_0631_2",
+      "date": "2027-01-02",
+      "score": 90,
+      "category": "Research & Language Models",
+      "title": "Structured Rationale Prompts",
+      "angle": "Do structured prompts actually fix AI probability estimates? We tested the data.",
+      "source": "arXiv Speech/NLP - https://arxiv.org/abs/2612.49225",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270102_0631_1",
+      "date": "2027-01-02",
+      "score": 92,
+      "category": "Robotics & Edge AI",
+      "title": "Prompt to Action with Microduck",
+      "angle": "Watch real AI agents control hardware instantly on Jetson Orin Nano.",
+      "source": "Hugging Face Blog - https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "status": "idea"
+    },
+    {
+      "id": "res_20270102_0631_0",
+      "date": "2027-01-02",
+      "score": 95,
+      "category": "Indigenous AI",
+      "title": "India AI Mission Chariot-1 Models",
+      "angle": "How India's new Chariot-1 Foundation Models are rewriting local AI capabilities.",
+      "source": "Google News AI India - https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
+      "status": "idea"
+    },
+    {
       "id": "res_20270102_0106_2",
       "date": "2027-01-02",
       "score": 90,
@@ -666,36 +696,6 @@
       "angle": "Turn this fresh public update into a crisp 3-point carousel or 40s explainer!",
       "source": "Hugging Face Blog | https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "status": "idea"
-    },
-    {
-      "id": "res_20261230_0055_2",
-      "date": "2026-12-30",
-      "score": 89,
-      "category": "Enterprise AI & Finance",
-      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "angle": "Financial tech gets an upgrade with GPT-6.3 Astra powering smart enterprise workflows",
-      "source": "OpenAI News - https://openai.com/index/chatgpt-financial-services-updates",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261230_0055_1",
-      "date": "2026-12-30",
-      "score": 92,
-      "category": "Indian AI & Foundation Models",
-      "title": "India AI Mission-supported Chariot-1 Foundation Models Launched, Strengthening India's Indigenous AI Capabilities",
-      "angle": "India is building its own indigenous foundation layer under the India AI Mission",
-      "source": "Press Information Bureau - https://news.google.com/rss/articles/CBMiaEFVX3lxTFBSNnotSC1HM0g3YUVoc0picWpXY3BNaExCcllWN1UtNlgtNzlaSmhudzR5SWZ6VlJSci1EczVRUURiTEx2TDlqcVc3Yk9kbzhWZ0ZSQk1fX09UQlpZUElscGtFZF9IUTJa?oc=5",
-      "status": "idea"
-    },
-    {
-      "id": "res_20261230_0055_0",
-      "date": "2026-12-30",
-      "score": 95,
-      "category": "AI Research & Speech",
-      "title": "Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers",
-      "angle": "Why western AI voice models still fail South Asian accents and how local engineering fixes it",
-      "source": "arXiv Speech/NLP - https://arxiv.org/abs/2612.41478",
-      "status": "idea"
     }
   ],
   "live_intel": [
@@ -761,6 +761,8 @@
     }
   ],
   "reel_hooks_bank": [
+    "What happens when you give an LLM direct physical control over a robot...",
+    "Stop scrolling if you are still building AI apps the old way in [Year]...",
     "Most brands missed this massive generative AI shift, but here is how to use it today...",
     "Stop scrolling if you build AI applications, because this changes everything about...",
     "What happens when you let local hardware run models 4x faster...",
@@ -778,8 +780,6 @@
     "Big tech just dropped a massive foundational update, but nobody is talking about this hidden flaw.",
     "Most voice AI models completely break when they hear this accent. Here is why.",
     "Stop renting expensive cloud GPUs when this new technique runs 4.5x faster on your phone.",
-    "Most engineers missed this open-source breakthrough, but it changes everything for edge devices.",
-    "Big tech is hiding how fast sovereign AI models are actually scaling in India.",
-    "Most brands are missing this exact local AI trend while it prints views."
+    "Most engineers missed this open-source breakthrough, but it changes everything for edge devices."
   ]
 }
